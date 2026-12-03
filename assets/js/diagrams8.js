@@ -163,11 +163,11 @@
       /* 拉 */
       ['关注 1', '关注 2', '关注 3', '关注 4'].forEach(function (f, k) {
         var cx = 351 + k * 62;
-        g.rect(cx - 27, 62, 54, 34, '#a5f3fc', { rx: 8 });
+        g.rect(cx - 27, 62, 54, 34, '#a5f3fc', { rx: 8, fill: '#a5f3fc' });
         g.text(cx, 83, f, 'dg-label', { fill: '#083344', maxWidth: 50 });
         g.arrow(cx, 98, 450, 174, { c: '#22d3ee' });
       });
-      g.rect(390, 176, 120, 36, '#a5f3fc', { rx: 10 });
+      g.rect(390, 176, 120, 36, '#a5f3fc', { rx: 10, fill: '#a5f3fc' });
       g.text(450, 198, '首页:归并排序', 'dg-label', { fill: '#083344' });
       g.text(450, 240, '读 M 次(M = 关注数)', 'dg-label', { fill: '#a5f3fc' });
       g.text(450, 262, '发布:只写 1 次发件箱', 'dg-label', { fill: '#e2e8f0' });

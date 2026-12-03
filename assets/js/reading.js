@@ -6,10 +6,19 @@
   function set(key, value) { try { localStorage.setItem(key, value); } catch (_) {} }
   function fitDiagram(svg) {
     // Keep the authored node geometry. Fit text inside its node; retain full labels in titles.
+    // The same SVG can be fitted again (route changes, resize, zoom): always start from the authored
+    // viewBox, the authored label text and the authored font size so repeated fits change nothing.
+    if (!svg.getAttribute('data-authored-vb')) svg.setAttribute('data-authored-vb', svg.getAttribute('viewBox'));
+    svg.setAttribute('viewBox', svg.getAttribute('data-authored-vb'));
     svg.querySelectorAll('text').forEach(function (text) {
-      if (!text.textContent.trim()) return;
+      var oldTitle = text.querySelector('title');
+      if (oldTitle) text.removeChild(oldTitle);
       var original = text.getAttribute('data-full-text') || text.textContent;
       text.setAttribute('data-full-text', original);
+      if (!text.getAttribute('data-full-size')) text.setAttribute('data-full-size', getComputedStyle(text).fontSize);
+      text.style.fontSize = text.getAttribute('data-full-size');
+      text.textContent = original;
+      if (!original.trim()) return;
       var max = Number(text.getAttribute('data-max-width'));
       if (!max) {
         var tx = Number(text.getAttribute('x')), ty = Number(text.getAttribute('y'));

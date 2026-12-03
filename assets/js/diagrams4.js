@@ -17,7 +17,7 @@
       g.line2(80, 60, 740, 60, '#334155');
       g.text(80, 52, '高地址', 'dg-sub', { anchor: 'start' });
       var rows = [
-        ['调用者栈帧(上一函数)', '局部变量 / 保存的寄存器', '#334155', 44],
+        ['调用者栈帧(上一函数)', '局部变量 / 保存的寄存器', '#7c8ba1', 44],
         ['参数(arguments)', '第 7 个起的参数 / 溢出参数', '#22d3ee', 56],
         ['返回地址 return address', 'call 指令压入:函数执行完回哪', '#fb7185', 56],
         ['保存的 rbp', 'push rbp:调用者的栈底', '#c084fc', 56],
@@ -49,7 +49,7 @@
       g.text(300, 26, 'PE 文件布局(从文件头到尾部)', 'dg-title');
       var parts = [
         ['MS-DOS 头(DOS Header)', '魔数 MZ(0x4D5A),指向 PE 头的偏移', '#94a3b8', 52],
-        ['DOS Stub', '"This program cannot be run in DOS mode"', '#64748b', 40],
+        ['DOS Stub', '"This program cannot be run in DOS mode"', '#7c8ba1', 40],
         ['NT 头(PE Header)', 'PE\\0\\0 签名 + FileHeader + OptionalHeader(入口 RVA)', '#22d3ee', 62],
         ['节表 Section Table', '每个节的名称/大小/文件偏移/内存偏移', '#818cf8', 54],
         ['.text 代码节', '汇编指令(最常被逆向的部分)', '#34d399', 54],

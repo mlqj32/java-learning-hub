@@ -222,7 +222,8 @@
       g.uml(675, 170, 120, 'FanB 粉丝乙', [], ['update() 📱'], '#a3e635');
       g.arrow(600, 170, 620, 135, { hollow: true, dash: true });
       g.arrow(735, 170, 700, 135, { hollow: true, dash: true });
-      g.arrow(540, 240, 500, 240, { c: '#c084fc', t: 'notify 📢' });
+      g.arrow(500, 240, 538, 240, { c: '#c084fc' });
+      g.text(430, 274, 'notify → 逐个调用 update()', 'dg-label', { fill: '#c084fc', weight: 700 });
       g.chip(60, 210, '注册即订阅,取关即 detach', '#fbbf24');
       g.chip(60, 250, 'Spring 事件机制就是它', '#34d399');
       g.text(430, 300, '一对多的变化通知:发布者不需要认识具体粉丝是谁', 'dg-sub');
@@ -308,7 +309,7 @@
       g.box(30, 260, 120, 46, { c: '#c084fc', t: 'Sentinel 🛡️', e: '👀' });
       g.box(180, 260, 120, 46, { c: '#c084fc', t: 'Sentinel 🛡️' });
       g.box(330, 260, 120, 46, { c: '#c084fc', t: 'Sentinel 🛡️' });
-      g.arrow(90, 260, 330, 86, { c: '#c084fc', dash: true, sw: 1, t: 'PING 每秒' });
+      g.arrow(240, 258, 385, 212, { c: '#c084fc', dash: true, sw: 1, t: 'PING 每秒' });
       g.arrow(450, 290, 620, 214, { c: '#34d399', sw: 1.4, t: '故障转移:晋升新主 🎉' });
       g.chip(560, 270, 'quorum=2:两个哨兵说挂了才算数', '#c084fc');
       g.chip(560, 305, '客户端订阅 +switch-master', '#22d3ee');

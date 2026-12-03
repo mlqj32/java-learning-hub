@@ -21,14 +21,14 @@
       g.text(225, 330, '测量不改变值;可以任意复制', 'dg-sub');
       g.rect(490, 70, 370, 300, '#22d3ee', { rx: 14 });
       g.text(675, 106, '量子比特', 'dg-title', { fill: '#e2e8f0' });
-      g.text(675, 132, 'α|0⟩ + β|1⟩,|α|²+|β|²=1', 'dg-sub');
+      g.text(675, 124, 'α|0⟩ + β|1⟩,|α|²+|β|²=1', 'dg-sub');
       g.raw('<circle cx="675" cy="235" r="86" fill="rgba(34,211,238,.06)" stroke="#22d3ee" stroke-width="2"/>');
       g.raw('<ellipse cx="675" cy="235" rx="86" ry="30" fill="none" stroke="#475569" stroke-dasharray="5,4"/>');
       g.raw('<line x1="675" y1="142" x2="675" y2="328" stroke="#475569"/>');
       g.raw('<line x1="582" y1="235" x2="768" y2="235" stroke="#475569"/>');
       g.raw('<line x1="675" y1="235" x2="735" y2="178" stroke="#c084fc" stroke-width="3"/>');
       g.raw('<circle cx="735" cy="178" r="7" fill="#c084fc"/>');
-      g.text(675, 136, '|0⟩', 'dg-label', { fill: '#22d3ee' });
+      g.text(675, 146, '|0⟩', 'dg-label', { fill: '#22d3ee' });
       g.text(675, 348, '|1⟩', 'dg-label', { fill: '#22d3ee' });
       g.text(675, 390, '测量得到 0/1;未知态不可克隆', 'dg-sub');
       return g.done();

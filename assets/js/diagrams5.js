@@ -29,10 +29,10 @@
         g.rect(x - 52, cy - 26, 104, 52, n[3], { rx: 10, fill: 'rgba(13,20,40,.95)' });
         g.text(x, cy - 4, n[0], 'dg-label', { fill: n[3], weight: 700 });
         g.text(x, cy + 14, n[1], 'dg-sub');
-        g.text(x, cy + (up ? -38 : 44), n[2].split('\n')[0], 'dg-sub');
-        if (n[2].split('\n')[1]) g.text(x, cy + (up ? -22 : 60), n[2].split('\n')[1], 'dg-sub');
+        g.text(x, cy + (up ? -56 : 44), n[2].split('\n')[0], 'dg-sub');
+        if (n[2].split('\n')[1]) g.text(x, cy + (up ? -40 : 60), n[2].split('\n')[1], 'dg-sub');
       });
-      g.text(450, 300, 'Sun(1995–2010) → Oracle(2010–) · OpenJDK 开源 · LTS 每两年一个', 'dg-sub');
+      g.text(450, 30, 'Sun(1995–2010) → Oracle(2010–) · OpenJDK 开源 · LTS 每两年一个', 'dg-sub');
       return g.done();
     })()
   };
@@ -53,7 +53,7 @@
       g.arrow(306, 188, 306, 206, { sw: 1.2 });
       g.box(216, 210, 180, 46, { c: '#c084fc', t: 'Context / Wrapper', sub: '按 URL 找 Servlet' });
       g.arrow(306, 256, 306, 274, { sw: 1.2 });
-      g.box(216, 278, 180, 40, { c: '#34d399', t: 'Servlet 实例', sub: '单实例,多线程' });
+      g.box(216, 278, 180, 46, { c: '#34d399', t: 'Servlet 实例', sub: '单实例,多线程' });
       /* 生命周期 */
       g.box(470, 60, 180, 60, { c: '#34d399', t: 'init()', sub: '只执行一次' });
       g.box(470, 150, 180, 80, { c: '#fbbf24', t: 'service()', sub: '每个请求一次\ndoGet / doPost' });
@@ -70,35 +70,33 @@
   /* 3. 微服务拓扑 */
   DIAGRAMS['d-microservice'] = {
     title: '微服务全景:一个请求穿过哪些组件',
-    caption: '外部流量先到 Nginx(边缘),再进 Gateway(应用网关);Gateway 做鉴权后路由到具体服务;服务之间用 Feign 调用,统一在 Nacos 注册发现,Sentinel 兜底保护。',
+    caption: '外部流量先到 Nginx(边缘),再进 Gateway(应用网关);Gateway 做鉴权后路由到具体服务;服务之间用 Feign 调用,统一在 Nacos 注册发现,Sentinel 兜底保护;每个服务只写自己的库。',
     svg: (function () {
-      var g = D(880, 420);
+      var g = D(880, 430);
       g.box(20, 160, 110, 56, { c: '#94a3b8', t: '客户端', e: '📱' });
       g.arrow(130, 188, 166, 188, { t: 'HTTPS' });
       g.box(172, 150, 120, 76, { c: '#2dd4bf', t: 'Nginx', sub: '边缘反代/负载' });
       g.arrow(292, 188, 328, 188, { t: '转发' });
       g.box(334, 150, 130, 76, { c: '#c026d3', t: 'Gateway', sub: '路由+JWT鉴权' });
-      /* 服务 */
-      var svcs = [
-        ['用户服务', '#22d3ee', 40], ['订单服务', '#34d399', 150], ['库存服务', '#fbbf24', 260]
-      ];
+      /* 服务:并列一排,各自只写自己的库 */
+      var svcs = [['用户服务', '#22d3ee', 24], ['订单服务', '#34d399', 186], ['库存服务', '#fbbf24', 348]];
       svcs.forEach(function (s) {
-        g.box(120, 280 + s[2] * 0.25, 180, 56, { c: s[1], t: s[0], sub: 'Spring Boot' });
+        g.box(s[2], 320, 150, 52, { c: s[1], t: s[0], sub: 'Spring Boot' });
+        g.arrow(399, 228, s[2] + 75, 318, { sw: 1.1, dash: true });
       });
-      g.arrow(400, 226, 210, 296, { sw: 1.1, dash: true });
-      g.arrow(400, 226, 210, 336, { sw: 1.1, dash: true });
-      g.arrow(400, 226, 210, 376, { sw: 1.1, dash: true });
-      g.box(560, 50, 150, 56, { c: '#818cf8', t: 'Nacos', sub: '注册 + 配置中心' });
-      g.box(560, 130, 150, 56, { c: '#fb7185', t: 'Sentinel', sub: '限流/熔断/降级' });
-      g.box(560, 210, 150, 56, { c: '#60a5fa', t: 'OpenFeign', sub: '声明式服务调用' });
-      g.box(560, 290, 150, 56, { c: '#a3e635', t: '链路追踪', sub: 'Sleuth/SkyWalking' });
-      g.arrow(470, 170, 556, 84, { dash: true, sw: 1 });
-      g.arrow(470, 186, 556, 158, { dash: true, sw: 1 });
-      g.arrow(470, 202, 556, 232, { dash: true, sw: 1 });
-      g.arrow(470, 218, 556, 312, { dash: true, sw: 1 });
-      g.box(740, 130, 120, 76, { c: '#38bdf8', t: 'MySQL', sub: '各自独立库' });
-      g.arrow(470, 300, 736, 186, { dash: true, sw: 1, t: '写库' });
-      g.chip(40, 380, '拆服务先拆数据库边界;跨服务事务用 Seata/消息最终一致', '#c026d3');
+      /* 支撑组件:与 Gateway 平级的一列 */
+      var comps = [
+        ['Nacos', '注册 + 配置中心', '#818cf8', 40],
+        ['Sentinel', '限流/熔断/降级', '#fb7185', 112],
+        ['OpenFeign', '声明式服务调用', '#60a5fa', 184],
+        ['链路追踪', 'Sleuth/SkyWalking', '#a3e635', 256],
+        ['MySQL', '各服务各自独立库', '#38bdf8', 328]
+      ];
+      comps.forEach(function (c, i) {
+        g.box(560, c[3], 150, 56, { c: c[2], t: c[0], sub: c[1] });
+        if (i < 4) g.arrow(466, 170 + i * 16, 556, c[3] + 28, { dash: true, sw: 1 });
+      });
+      g.chip(24, 392, '拆服务先拆数据库边界;跨服务事务用 Seata/消息最终一致', '#d946ef');
       return g.done();
     })()
   };
@@ -113,7 +111,7 @@
         ['区块 N-2', 'hash 0x9f2a', '#94a3b8'],
         ['区块 N-1', 'hash 0x4c7d', '#818cf8'],
         ['区块 N', 'hash 0xa1e8', '#22d3ee'],
-        ['新区块', '待打包', '#64748b']
+        ['新区块', '待打包', '#7c8ba1']
       ];
       blocks.forEach(function (b, i) {
         var x = 40 + i * 205;

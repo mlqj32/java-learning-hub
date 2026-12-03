@@ -40,7 +40,8 @@
       },
       text: function (x, y, t, cls, o) {
         o = o || {};
-        p.push('<text x="' + x + '" y="' + y + '" text-anchor="' + (o.anchor || 'middle') + '" class="' + (cls || 'dg-label') + '"' + (o.fill ? ' fill="' + o.fill + '"' : '') + (o.weight ? ' font-weight="' + o.weight + '"' : '') + (o.maxWidth ? ' data-max-width="' + o.maxWidth + '"' : '') + '>' + esc(t) + '</text>');
+        // An inline style: the .dg-* class rules set `fill`, and a class rule beats a presentation attribute.
+        p.push('<text x="' + x + '" y="' + y + '" text-anchor="' + (o.anchor || 'middle') + '" class="' + (cls || 'dg-label') + '"' + (o.fill ? ' style="fill:' + o.fill + '"' : '') + (o.weight ? ' font-weight="' + o.weight + '"' : '') + (o.maxWidth ? ' data-max-width="' + o.maxWidth + '"' : '') + '>' + esc(t) + '</text>');
         return api;
       },
       emoji: function (x, y, e, size) {
@@ -204,17 +205,17 @@
       g.arrow(182, 398, 140, 361, { hollow: true });
       g.arrow(289, 398, 180, 361, { hollow: true, dash: true });
       g.uml(346, 400, 82, 'HashSet', ['哈希表'], ['最常用'], '#c084fc');
-      g.uml(440, 400, 96, 'LinkedHashSet', ['+双向链表'], ['保插入序'], '#c084fc');
-      g.uml(548, 400, 82, 'TreeSet', ['红黑树'], ['自动排序'], '#c084fc');
+      g.uml(436, 400, 118, 'LinkedHashSet', ['+双向链表'], ['保插入序'], '#c084fc');
+      g.uml(566, 400, 82, 'TreeSet', ['红黑树'], ['自动排序'], '#c084fc');
       g.arrow(387, 398, 405, 344, { hollow: true });
-      g.arrow(488, 398, 445, 344, { hollow: true });
-      g.arrow(589, 398, 480, 344, { hollow: true });
-      g.uml(650, 400, 140, 'HashMap', ['数组+链表+树'], ['面试宇宙中心'], '#34d399');
-      g.arrow(720, 398, 690, 361, { hollow: true });
+      g.arrow(495, 398, 445, 344, { hollow: true });
+      g.arrow(607, 398, 480, 344, { hollow: true });
+      g.uml(660, 400, 140, 'HashMap', ['数组+链表+树'], ['面试宇宙中心'], '#34d399');
+      g.arrow(730, 398, 690, 361, { hollow: true });
       /* 注解 */
       g.chip(30, 520, 'Collection:一组元素', '#818cf8');
       g.chip(300, 520, 'Map:键值对,不继承 Collection', '#34d399');
-      g.chip(600, 520, 'Set 依赖 equals/hashCode 去重', '#c084fc');
+      g.chip(578, 520, 'Set 依赖 equals/hashCode 去重', '#c084fc');
       return g.done();
     })()
   };
@@ -364,7 +365,9 @@
       g.arrow(340, 122, 340, 82, { c: '#34d399' });
       g.arrow(300, 82, 300, 122, { c: '#fb7185', dash: true, t: '② 搞不定,退回' });
       g.arrow(260, 174, 260, 214, { dash: true });
-      g.arrow(220, 214, 220, 266, { dash: true, t: '③ 自己上', tc: '#fbbf24' });
+      g.arrow(220, 214, 220, 266, { dash: true });
+      // The label sits left of the Application box: inside the box its width would be squeezed to a few px.
+      g.text(190, 238, '③ 自己上', 'dg-label', { anchor: 'end', fill: '#fbbf24' });
       g.chip(30, 30, '应用不得定义 java.*', '#fb7185');
       g.chip(30, 62, 'java.lang.String 假货 ❌', '#fb7185');
       return g.done();
@@ -382,9 +385,10 @@
       g.box(70, 85, 300, 130, { c: '#fbbf24', t: 'Eden 伊甸园(8/10)', sub: 'new 出来先住这 🍼', e: '🍼' });
       g.box(390, 85, 130, 55, { c: '#34d399', t: 'Survivor From', sub: '1/10' });
       g.box(390, 160, 130, 55, { c: '#34d399', t: 'Survivor To', sub: '1/10(轮流住)' });
-      g.arrow(370, 150, 390, 112, { c: '#34d399', t: 'Minor GC', dx: -30 });
+      g.arrow(370, 150, 390, 112, { c: '#34d399' });
+      g.text(455, 80, 'Minor GC', 'dg-label', { fill: '#34d399' });
       g.arrow(455, 140, 455, 160, { c: '#34d399', sw: 1.2 });
-      g.text(455, 245, '每次 GC 存活 → 年龄+1,From/To 换岗', 'dg-sub');
+      g.text(290, 243, '每次 GC 存活 → 年龄+1,From/To 换岗', 'dg-sub');
       g.rect(570, 40, 200, 220, '#fb7185', { rx: 14, fill: 'rgba(251,113,133,.05)' });
       g.text(670, 64, '老年代 Old', 'dg-title', { fill: '#fb7185' });
       g.box(595, 90, 150, 60, { c: '#fb7185', t: '满足条件后晋升 🎓', sub: '年龄 / 空间等条件' });
@@ -474,7 +478,8 @@
       g.box(320, 160, 220, 90, { c: '#fbbf24', t: '二级缓存 earlySingleton', sub: '提前暴露的半成品' });
       g.box(560, 160, 230, 90, { c: '#818cf8', t: '三级缓存 factory', sub: '造半成品的工厂(存 lambda)' });
       g.arrow(400, 110, 430, 160, { c: '#fbbf24', t: 'A 先挂二级缓存', dx: 60 });
-      g.arrow(600, 250, 620, 110, { dash: true, t: 'B 拿到引用就能继续' });
+      g.arrow(600, 250, 620, 110, { dash: true });
+      g.text(640, 268, 'B 拿到引用就能继续', 'dg-label', { fill: '#818cf8' });
       g.chip(150, 280, '为什么是三级不是两级? → 为 AOP 代理延迟生成留后门(第 4 章追问)', '#c084fc');
       return g.done();
     })()

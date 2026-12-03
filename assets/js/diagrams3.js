@@ -101,7 +101,7 @@
       g.arrow(198, 300, 660, 300, { c: '#fb7185', t: 'FIN seq=u', dx: -20 });
       g.text(205, 292, 'FIN_WAIT_1', 'dg-label', { anchor: 'start', fill: '#fb7185' });
       g.arrow(662, 344, 200, 344, { c: '#fb7185', t: 'ACK(服务端可能还有数据要发)', dx: 40 });
-      g.text(500, 336, 'CLOSE_WAIT', 'dg-label', { anchor: 'start', fill: '#fb7185' });
+      g.text(664, 336, 'CLOSE_WAIT', 'dg-label', { anchor: 'start', fill: '#fb7185' });
       g.arrow(662, 388, 200, 388, { c: '#fb7185', t: 'FIN seq=w', dx: 10 });
       g.text(205, 380, 'FIN_WAIT_2', 'dg-label', { anchor: 'start', fill: '#fb7185' });
       g.arrow(198, 432, 660, 432, { c: '#fb7185', t: 'ACK ack=w+1', dx: -20 });
@@ -150,13 +150,13 @@
       g.box(470, 120, 160, 90, { c: '#fbbf24', t: '物理内存', sub: '页框 Frame 📦' });
       g.box(690, 120, 150, 90, { c: '#34d399', t: '取到数据', sub: '返回 CPU ✅' });
       g.arrow(170, 150, 226, 100, { t: '① 查 TLB', sw: 1.4 });
-      g.arrow(170, 180, 226, 210, { t: '② 未命中查页表', sw: 1.4, dash: true });
+      g.arrow(170, 180, 226, 210, { t: '② 查页表', sw: 1.4, dash: true });
       g.arrow(400, 220, 466, 180, { t: '③ 得到帧号', sw: 1.4 });
       g.arrow(400, 80, 466, 130, { t: 'TLB 命中直达', sw: 1.2, dash: true, c: '#34d399' });
       g.arrow(630, 165, 686, 165, { sw: 1.4 });
-      g.chip(20, 250, '缺页中断:页表项无效 → 内核从磁盘换入 → 再重试指令', '#fb7185');
-      g.chip(20, 288, '局部性原理:TLB 命中率通常 > 99%,所以虚拟内存不慢', '#22d3ee');
-      g.chip(560, 288, '页面置换:LRU/Clock 淘汰不常用页', '#fbbf24');
+      g.chip(20, 280, '缺页中断:页表项无效 → 内核从磁盘换入 → 再重试指令', '#fb7185');
+      g.chip(20, 318, '局部性原理:TLB 命中率通常 > 99%,所以虚拟内存不慢', '#22d3ee');
+      g.chip(560, 318, '页面置换:LRU/Clock 淘汰不常用页', '#fbbf24');
       return g.done();
     })()
   };

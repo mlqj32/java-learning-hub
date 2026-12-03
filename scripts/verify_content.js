@@ -42,7 +42,21 @@ const callout = context.MD.render('> [!tip] Example\n> ```java\n> int x = 1;\n> 
 if (!callout.includes('code-wrap') || callout.includes('&gt;')) throw Error('Callout code did not render');
 const pipeTable = context.MD.render('| A | B |\n| --- | --- |\n| `a|b` | a \\| b |').html;
 if (!pipeTable.includes('a|b') || !pipeTable.includes('a | b')) throw Error('Table pipe escaped incorrectly');
+// The .dg-* class rules set `fill`, and a class rule silently beats a presentation attribute: text colours on
+// those classes must come from an inline style, or dark labels render light grey on bright bands.
+let diagramTexts = 0;
+for (const [id, diagram] of Object.entries(context.DIAGRAMS)) {
+  // Some diagram groups build their SVG lazily; the pattern UML renderer has its own classes and is not checked here.
+  let svg;
+  try { svg = typeof diagram.svg === 'function' ? diagram.svg() : diagram.svg; } catch (_) { continue; }
+  if (typeof svg !== 'string' || !/class="dg-/.test(svg)) continue;
+  for (const tag of svg.match(/<text[^>]*>/g) || []) {
+    if (!/\bclass="dg-/.test(tag)) continue;
+    diagramTexts++;
+    if (/\sfill="[^"]*"/.test(tag)) throw Error('Diagram ' + id + ' colours text with an overridden fill attribute: ' + tag);
+  }
+}
 const stats = { scripts, modules: Object.keys(context.CONTENT).length, chapters, exercises, chars, demoRefs, diagramRefs,
-  registeredDemos: Object.keys(context.DEMOS).length, registeredDiagrams: Object.keys(context.DIAGRAMS).length };
+  registeredDemos: Object.keys(context.DEMOS).length, registeredDiagrams: Object.keys(context.DIAGRAMS).length, diagramTexts };
 console.log(JSON.stringify(stats, null, 2));
 if (process.argv[2]) fs.writeFileSync(process.argv[2], JSON.stringify(context.CONTENT, null, 2));
