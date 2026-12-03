@@ -1,6 +1,6 @@
-/* Lesson sources are the single source of truth. This check regenerates both modules, then really executes
-   every runnable code block in lessons/design and lessons/astro and compares stdout with the adjacent
-   ```output block. Java needs javac/java (JDK 17+ on PATH, compiled with --release 8), Python needs
+/* Lesson sources are the single source of truth. This check regenerates the generated content files, then really
+   executes every runnable code block in lessons/design, lessons/astro and lessons/reverse and compares stdout with
+   the adjacent ```output block. Java needs javac/java (JDK 17+ on PATH, compiled with --release 8), Python needs
    `python` on PATH; SQL uses the very sql.js build the website bundles. No browser needed. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -11,7 +11,9 @@ const { spawnSync } = require('node:child_process');
 const root = path.resolve(__dirname, '..');
 const SETS = [
   { build: 'build_design_module.js', target: 'assets/js/content/design.js', dir: 'lessons/design' },
-  { build: 'build_astro_lessons.js', target: 'assets/js/content/cosmos_astro.js', dir: 'lessons/astro' }
+  { build: 'build_astro_lessons.js', target: 'assets/js/content/cosmos_astro.js', dir: 'lessons/astro' },
+  // The reverse chapter is appended to the hand-written module, so the manifest holds only the generated chapters.
+  { build: 'build_reverse_lesson.js', target: 'assets/js/content/reverse_phishing.js', dir: 'lessons/reverse' }
 ];
 const RUNNABLE = ['java', 'python', 'sql', 'javascript'];
 const ACTIVE = SETS.filter(set => {

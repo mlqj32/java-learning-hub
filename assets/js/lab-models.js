@@ -86,5 +86,45 @@
     frames.push({ line: 2, note: '对结果再次 XOR 同一密钥，恢复原字节。XOR 编码不提供现代密码学安全性。', state: { '完整结果': hex(encoded), '恢复文本': decoded } });
     return { code: ['把文本编码为 UTF-8 字节', 'out[i] = input[i] XOR key', '再 XOR 同一个 key 恢复'], frames: frames, encoded: encoded, decoded: decoded };
   }
-  window.HUB_MODELS = { copy: copy, hex: hex, unhex: unhex, bytecode: bytecode, assembly: assembly, inspectBinary: inspectBinary, binarySample: binarySample, encodeMessages: encodeMessages, protocol: protocol, xor: xor };
+  /* Static triage of a suspicious script: string matching only, the sample is never executed. */
+  var TRIAGE_SAMPLE = [
+    'const KEY="K3yX9yQzL2pR8sV1",iv=KEY.substring(0,16);',
+    'const token=C.AES.encrypt(e,C.enc.Utf8.parse(KEY),{iv:C.enc.Utf8.parse(iv),mode:C.mode.CBC,padding:C.pad.Pkcs7}).toString();',
+    'const api={cfg:"index/config",msg:"member/sendMessage",poll:"member/ipinfo"};',
+    'const box={get:k=>localStorage.getItem(k),set:(k,v)=>localStorage.setItem(k,v)};',
+    'p.key="dev@2024";p.visitor=(await F.load()).get().visitorId;',
+    'http.create({baseURL:"https://api.example.invalid/api.php/"});',
+    'E=setInterval(C,1e3);',
+    'if(/Mobi|Android/i.test(ua)&&!/iPad|Tablet/i.test(ua))showApp();else show("请使用手机浏览");',
+    'if(c.t_jump==1&&Math.random()<c.t_jump_gv)location.replace(c.t_jump_site);',
+    'onInput:()=>{commit("set",["formData",f]);post(f)}'
+  ].join('\n');
+  var TRIAGE_RULES = [
+    ['硬编码密钥', /["']([A-Za-z0-9]{16})["']/g, function (m) { return m[1]; }, '密钥随网页下发,任何人都能看到'],
+    ['加密模式', /AES\.encrypt|mode\.CBC|pad\.Pkcs7/g, function (m) { return m[0]; }, '只是混淆流量,不提供保密性'],
+    ['外部接口域名', /https?:\/\/([a-z0-9.-]+)/gi, function (m) { return m[1]; }, '数据最终发往哪里'],
+    ['接口路径', /["']((?:member|index)\/[a-z]+)["']/gi, function (m) { return m[1]; }, '后台提供了哪些动作'],
+    ['轮询定时器', /setInterval\(([^)]+)\)/g, function (m) { return m[1]; }, '页面持续向后台取指令'],
+    ['设备指纹', /visitorId|FingerprintJS|\.load\(\)\)\.get\(\)/g, function (m) { return m[0]; }, '给设备打标签,便于记住和拉黑'],
+    ['设备门槛', /Mobi\|Android|Tablet/g, function (m) { return m[0]; }, '桌面浏览器被拒之门外'],
+    ['按概率跳转', /Math\.random\(\)\s*<|location\.replace/g, function (m) { return m[0]; }, '把一部分访客分流到别的站点'],
+    ['本地存储', /localStorage/g, function (m) { return m[0]; }, '数据留在浏览器里,刷新后可以续填'],
+    ['输入即上传', /onInput[^{]*\{[^}]*post\(/g, function (m) { return m[0].slice(0, 60); }, '没点“提交”也已经发出去']
+  ];
+  function scriptTriage(text) {
+    if (typeof text !== 'string' || !text.trim()) throw Error('请粘贴一段脚本文本。');
+    if (text.length > 20000) throw Error('文本最多 20000 个字符。');
+    var frames = [{ line: -1, note: '先看输入的规模,再逐条规则核对;这里只做字符串匹配。', state: { '字符数': text.length, '行数': text.split('\n').length, '执行样本': '否' } }];
+    TRIAGE_RULES.forEach(function (rule, i) {
+      var hits = [], match;
+      rule[1].lastIndex = 0;
+      while ((match = rule[1].exec(text)) && hits.length < 50) { hits.push(rule[2](match)); if (!match[0].length) rule[1].lastIndex++; }
+      rule[1].lastIndex = 0;
+      frames.push({ line: i, note: hits.length ? '规则“' + rule[0] + '”命中 ' + hits.length + ' 处:' + rule[3] + '。' : '规则“' + rule[0] + '”没有命中;未发现不代表不存在,样本可以压缩、拆分或运行时拼接。', state: { '规则': rule[0], '命中数': hits.length, '示例': hits.slice(0, 3).join(', ') || '—', '意味着': rule[3] } });
+    });
+    frames.push({ line: -1, note: '以上只是字符串层面的线索;没有执行样本,不能据此断言它的实际行为。', state: { '可报告': '命中的字符串与它们的位置', '不能报告': '仅凭关键词认定恶意或安全' } });
+    // The code list is the ten rules themselves (the view numbers them); the sample text is only read, never run.
+    return { code: TRIAGE_RULES.map(function (rule) { return rule[0] + '  /' + rule[1].source + '/g'; }), frames: frames };
+  }
+  window.HUB_MODELS = { copy: copy, hex: hex, unhex: unhex, bytecode: bytecode, assembly: assembly, inspectBinary: inspectBinary, binarySample: binarySample, encodeMessages: encodeMessages, protocol: protocol, xor: xor, scriptTriage: scriptTriage, triageSample: TRIAGE_SAMPLE };
 })();

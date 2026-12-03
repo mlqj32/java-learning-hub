@@ -10,7 +10,8 @@
     r11: ['hook', '自有样本插桩：参数与返回值的区别'], r12: ['protocol', '协议缓冲区：拆包、粘包与残帧'],
     r13: ['xor', '算法还原：按字节 XOR 与恢复'], r14: ['triage', '防御分析：证据与结论分开'],
     r15: ['scam-quiz', '反诈识别：先判断，再看证据'], r16: ['bytecode', 'BytecodeLab：输入、栈与边界'],
-    r17: ['binary', '文件头检查器：真实解析人工字节'], r18: ['protocol', '离线协议：逐段喂入真实字节']
+    r17: ['binary', '文件头检查器：真实解析人工字节'], r18: ['protocol', '离线协议：逐段喂入真实字节'],
+    r19: ['script-triage', '脚本静态分诊：只读字符串，不执行样本']
   };
   function plainModel(code, frames) { return { code: code, frames: [{ line: -1, note: '先看初始条件，再沿步骤核对状态。', state: { '状态': '准备' } }].concat(frames) }; }
   function branchModel(value, debug) {
@@ -71,6 +72,12 @@
       var bytes = U.field(host, '样本字节（十六进制）', M.binarySample('class'), true), output = U.el('pre', 'runtime-console'), alive = true;
       host.appendChild(U.button('读取证据与 SHA-256', async function () { try { var data = M.unhex(bytes.value), result = M.inspectBinary(bytes.value), digest = await crypto.subtle.digest('SHA-256', data); if (!alive || !host.isConnected) return; output.textContent = '格式线索：' + result.format + '\n字节数：' + data.length + '\nSHA-256：' + M.hex(new Uint8Array(digest)).replace(/ /g, '') + '\n事实：以上字节的头部与摘要。\n未知：完整文件是否可执行、是否安全。'; } catch (err) { output.textContent = err.message; } })); host.appendChild(output); return function () { alive = false; };
     }
+    if (kind === 'script-triage') {
+      var scriptInput;
+      var stopTriage = U.configurable(host, '对粘贴进来的文本做字符串匹配，按步骤看每类线索命中在哪里。只分析字符串，不执行样本，也不计算“恶意概率”；未命中不代表不存在。', function (settings) { scriptInput = U.field(settings, '可疑脚本文本（本章样本已脱敏）', M.triageSample, true); scriptInput.rows = 8; return scriptInput; }, function (input) { return M.scriptTriage(input.value); });
+      var triageControls = U.el('div', 'lab-controls'); [['载入本章样本', M.triageSample], ['清空后自己粘贴', '']].forEach(function (item) { triageControls.appendChild(U.button(item[0], function () { scriptInput.value = item[1]; })); });
+      host.insertBefore(triageControls, host.children[1]); return stopTriage;
+    }
     throw Error('未注册的实验类型：' + kind);
   }
   var cleanups = new Set();
@@ -94,7 +101,8 @@
     r15: ['证据核实', '练习识别反诈线索与核实证据，不对应资金流向文本图。'],
     r16: ['第二步：把描述符', '对应 BytecodeLab 的 score(n)：观察六条字节码与 int 边界。'],
     r17: ['第一步：实现', '与文件头检查器共用读取边界原理；这里解析输入字节，不执行全部 Python 测试文件。'],
-    r18: ['实现：缓冲', '对应本章两字节大端长度前缀协议：观察缓冲、解码和残帧。']
+    r18: ['实现：缓冲', '对应本章两字节大端长度前缀协议：观察缓冲、解码和残帧。'],
+    r19: ['静态分诊', '对粘贴进来的文本做字符串匹配，按步骤看每类线索命中在哪里；不执行样本。']
   };
   function attach(root, chapter) {
     var profile = profiles[chapter.id]; if (!profile) return;

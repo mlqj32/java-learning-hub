@@ -61,7 +61,26 @@ assert.throws(()=>M.protocol('00 01 ff',3));
 assert.throws(()=>M.protocol('00 00',0));
 for (const key of [0,1,42,255]) assert.equal(M.xor('你好 Java',key).decoded,'你好 Java');
 assert.throws(()=>M.xor('x',256));
-assert.equal(Object.keys(context.HUB_REVERSE_LABS.profiles).length,18);
+assert.equal(Object.keys(context.HUB_REVERSE_LABS.profiles).length,19);
+const triageText=M.triageSample;
+const triage=M.scriptTriage(triageText);
+assert.equal(triage.frames.length,12);
+assert.equal(triage.frames[0].state['执行样本'],'否');
+assert.equal(triage.frames[1].state['命中数'],1);
+assert.equal(triage.frames[1].state['示例'],'K3yX9yQzL2pR8sV1');
+assert.equal(triage.frames[5].state['示例'],'C,1e3');
+assert.equal(triage.frames[10].state['命中数'],1);
+assert.equal(M.scriptTriage('let a = 1;').frames.filter(f=>f.state['命中数']===0).length,10);
+assert.equal(M.scriptTriage('x').code.length,10);
+assert.throws(()=>M.scriptTriage('   '));
+assert.throws(()=>M.scriptTriage('x'.repeat(20001)));
+assert.deepEqual(plain(M.scriptTriage(triageText)),plain(triage));
+// The lab sample is the real kit with its key and host replaced: only the stand-ins may appear.
+assert.ok(!/matayr|kaifa|cyou/.test(triageText));
+assert.equal(/const KEY="([^"]+)"/.exec(triageText)[1], 'K3yX9yQzL2pR8sV1');
+assert.ok(triageText.includes('https://api.example.invalid/api.php/'));
+assert.equal(triage.frames[3].state['示例'],'api.example.invalid');
+assert.equal(triage.frames[4].state['命中数'],3);
 for (const id of Object.keys(context.DEMOS)) assert.ok(context.HUB_DEMO_SYSTEM.guides[id], 'Missing interaction guide: '+id);
 for (const chapter of context.CONTENT.reverse.chapters) assert.ok(context.HUB_REVERSE_LABS.profiles[chapter.id], 'Missing reverse lab: '+chapter.id);
 function decode(s) { return s.replace(/&quot;/g,'"').replace(/&gt;/g,'>').replace(/&lt;/g,'<').replace(/&amp;/g,'&'); }
@@ -81,6 +100,6 @@ for(const module of Object.values(context.CONTENT)) for(const chapter of module.
 }
 assert.ok(blocks.length>500);
 const chapters=Object.values(context.CONTENT).flatMap(m=>m.chapters.map(c=>({id:m.id+'/'+c.id,title:c.title,url:'#/m/'+m.id+'/'+c.id,chapterLab:m.id==='reverse'?{kind:context.HUB_REVERSE_LABS.profiles[c.id][0],section:context.HUB_REVERSE_LABS.placements[c.id][0]}:null})));
-const report={ date:'2026-11-15', fencedBlocks:blocks.length, codeBlocks:blocks.filter(b=>b.reading).length, textBlocks:blocks.filter(b=>!b.reading).length, categories:counts, reverseChapters:18, demos:28, sortChecks, note:'TEXT 仅展示与复制；代码/配置提供逐行释义。原理实验每章一个，在对应小节展开，与任意源码的执行入口分开。类别不保证依赖片段完整可运行。', chapters, blocks };
+const report={ date:'2026-11-15', fencedBlocks:blocks.length, codeBlocks:blocks.filter(b=>b.reading).length, textBlocks:blocks.filter(b=>!b.reading).length, categories:counts, reverseChapters:Object.keys(context.HUB_REVERSE_LABS.profiles).length, demos:Object.keys(context.DEMOS).length, sortChecks, note:'TEXT 仅展示与复制；代码/配置提供逐行释义。原理实验每章一个，在对应小节展开，与任意源码的执行入口分开。类别不保证依赖片段完整可运行。', chapters, blocks };
 fs.writeFileSync(path.join(root,'docs/simulation-coverage.json'),JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({ ...report, chapters:chapters.length, blocks:undefined },null,2));

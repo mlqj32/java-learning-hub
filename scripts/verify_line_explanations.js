@@ -58,5 +58,5 @@ for (const module of Object.values(context.CONTENT)) for (const chapter of modul
     }
   }
 }
-assert.equal(mappedChapters,18);
+assert.equal(mappedChapters,19);
 console.log('PASS: signature construction, keyword/string distinction, Java controls/templates, SQL, comments; '+explained+' source lines and '+mappedChapters+' explicit chapter placements.');

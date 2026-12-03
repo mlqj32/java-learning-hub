@@ -1,19 +1,19 @@
 {
   "date": "2026-11-15",
-  "fencedBlocks": 1120,
-  "codeBlocks": 881,
-  "textBlocks": 239,
+  "fencedBlocks": 1132,
+  "codeBlocks": 890,
+  "textBlocks": 242,
   "categories": {
-    "网站虚拟运行": 492,
+    "网站虚拟运行": 500,
     "结构阅读": 273,
-    "文本展示": 239,
+    "文本展示": 242,
     "框架集成阅读": 88,
     "JDK 源码阅读": 3,
     "图形窗口模型": 6,
-    "浏览器执行": 19
+    "浏览器执行": 20
   },
-  "reverseChapters": 18,
-  "demos": 28,
+  "reverseChapters": 19,
+  "demos": 62,
   "sortChecks": 4384,
   "note": "TEXT 仅展示与复制；代码/配置提供逐行释义。原理实验每章一个，在对应小节展开，与任意源码的执行入口分开。类别不保证依赖片段完整可运行。",
   "chapters": [
@@ -825,6 +825,15 @@
       "chapterLab": {
         "kind": "protocol",
         "section": "实现：缓冲"
+      }
+    },
+    {
+      "id": "reverse/r19",
+      "title": "钓鱼网站的识别:解剖一个冒充官方的\"补贴申领\"站点",
+      "url": "#/m/reverse/r19",
+      "chapterLab": {
+        "kind": "script-triage",
+        "section": "静态分诊"
       }
     },
     {
@@ -11717,6 +11726,186 @@
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/reverse/r18"
+    },
+    {
+      "chapter": "reverse/r19",
+      "example": 1,
+      "language": "python",
+      "file": "idcard.py",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "phish-drill",
+        "url-anatomy",
+        "phish-spread",
+        "pig-ledger"
+      ],
+      "url": "#/m/reverse/r19"
+    },
+    {
+      "chapter": "reverse/r19",
+      "example": 2,
+      "language": "text",
+      "file": "",
+      "category": "文本展示",
+      "reading": false,
+      "chapterDemos": [
+        "phish-drill",
+        "url-anatomy",
+        "phish-spread",
+        "pig-ledger"
+      ],
+      "url": "#/m/reverse/r19"
+    },
+    {
+      "chapter": "reverse/r19",
+      "example": 3,
+      "language": "javascript",
+      "file": "triage.js",
+      "category": "浏览器执行",
+      "reading": true,
+      "chapterDemos": [
+        "phish-drill",
+        "url-anatomy",
+        "phish-spread",
+        "pig-ledger"
+      ],
+      "url": "#/m/reverse/r19"
+    },
+    {
+      "chapter": "reverse/r19",
+      "example": 4,
+      "language": "text",
+      "file": "",
+      "category": "文本展示",
+      "reading": false,
+      "chapterDemos": [
+        "phish-drill",
+        "url-anatomy",
+        "phish-spread",
+        "pig-ledger"
+      ],
+      "url": "#/m/reverse/r19"
+    },
+    {
+      "chapter": "reverse/r19",
+      "example": 5,
+      "language": "python",
+      "file": "url_check.py",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "phish-drill",
+        "url-anatomy",
+        "phish-spread",
+        "pig-ledger"
+      ],
+      "url": "#/m/reverse/r19"
+    },
+    {
+      "chapter": "reverse/r19",
+      "example": 6,
+      "language": "python",
+      "file": "homoglyph.py",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "phish-drill",
+        "url-anatomy",
+        "phish-spread",
+        "pig-ledger"
+      ],
+      "url": "#/m/reverse/r19"
+    },
+    {
+      "chapter": "reverse/r19",
+      "example": 7,
+      "language": "java",
+      "file": "UrlGuard.java",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "phish-drill",
+        "url-anatomy",
+        "phish-spread",
+        "pig-ledger"
+      ],
+      "url": "#/m/reverse/r19"
+    },
+    {
+      "chapter": "reverse/r19",
+      "example": 8,
+      "language": "text",
+      "file": "",
+      "category": "文本展示",
+      "reading": false,
+      "chapterDemos": [
+        "phish-drill",
+        "url-anatomy",
+        "phish-spread",
+        "pig-ledger"
+      ],
+      "url": "#/m/reverse/r19"
+    },
+    {
+      "chapter": "reverse/r19",
+      "example": 9,
+      "language": "python",
+      "file": "spread.py",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "phish-drill",
+        "url-anatomy",
+        "phish-spread",
+        "pig-ledger"
+      ],
+      "url": "#/m/reverse/r19"
+    },
+    {
+      "chapter": "reverse/r19",
+      "example": 10,
+      "language": "python",
+      "file": "header_check.py",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "phish-drill",
+        "url-anatomy",
+        "phish-spread",
+        "pig-ledger"
+      ],
+      "url": "#/m/reverse/r19"
+    },
+    {
+      "chapter": "reverse/r19",
+      "example": 11,
+      "language": "python",
+      "file": "pig_ledger.py",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "phish-drill",
+        "url-anatomy",
+        "phish-spread",
+        "pig-ledger"
+      ],
+      "url": "#/m/reverse/r19"
+    },
+    {
+      "chapter": "reverse/r19",
+      "example": 12,
+      "language": "sql",
+      "file": "losses.sql",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "phish-drill",
+        "url-anatomy",
+        "phish-spread",
+        "pig-ledger"
+      ],
+      "url": "#/m/reverse/r19"
     },
     {
       "chapter": "engineering/e01",
