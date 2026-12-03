@@ -32,7 +32,9 @@
     users: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
     lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
     flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3 2.5.5 5 2.24 5 5a4 4 0 0 1-8 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 .5 2.5z"/><path d="M12 2c3 3 6 5.5 6 10a6 6 0 0 1-12 0c0-2.5 1-4.5 2.5-6C10 4.5 11 3.5 12 2z"/>',
-    target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>'
+    target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+    flow: '<rect x="2" y="3" width="6" height="5" rx="1.2"/><rect x="16" y="3" width="6" height="5" rx="1.2"/><rect x="9" y="16" width="6" height="5" rx="1.2"/><path d="M5 8v4h14V8M12 12v4"/>',
+    orbit: '<circle cx="12" cy="12" r="2.2"/><ellipse cx="12" cy="12" rx="10" ry="4.4" transform="rotate(-32 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.4" transform="rotate(32 12 12)"/>'
   };
   function icon(name, size) {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' + (size ? ' style="width:' + size + 'px;height:' + size + 'px"' : '') + '>' + (ICONS[name] || ICONS.code) + '</svg>';
@@ -44,7 +46,7 @@
   function esc(s) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
-  var MOD_ORDER = ['javase', 'engineering', 'javahistory', 'datastructure', 'network', 'os', 'mysql', 'javaweb', 'jvm', 'spring', 'redis', 'mq', 'linux', 'cloud', 'patterns', 'frontier', 'reverse', 'world', 'cosmos'];
+  var MOD_ORDER = ['javase', 'engineering', 'javahistory', 'datastructure', 'network', 'os', 'mysql', 'javaweb', 'jvm', 'spring', 'redis', 'mq', 'linux', 'cloud', 'patterns', 'design', 'frontier', 'reverse', 'world', 'cosmos'];
   function mod(id) { return window.CONTENT && window.CONTENT[id]; }
   function allMods() { return MOD_ORDER.map(mod).filter(Boolean); }
 
@@ -71,7 +73,7 @@
   /* ═══════════ 顶部导航 ═══════════ */
   function buildTopnav(active) {
     var el = $('#topnav');
-    var SHORT = { javase: 'JavaSE', javahistory: 'Java史', datastructure: '数据结构', network: '网络', os: 'OS', javaweb: '原生Web', jvm: 'JVM', spring: 'Spring', cloud: '微服务', mysql: 'MySQL', redis: 'Redis', mq: 'MQ', linux: 'Linux', patterns: '设计模式', frontier: '前沿', engineering: '工程实践', reverse: '逆向', world: '真实世界', cosmos: '量子' };
+    var SHORT = { javase: 'JavaSE', javahistory: 'Java史', datastructure: '数据结构', network: '网络', os: 'OS', javaweb: '原生Web', jvm: 'JVM', spring: 'Spring', cloud: '微服务', mysql: 'MySQL', redis: 'Redis', mq: 'MQ', linux: 'Linux', patterns: '设计模式', design: '系统设计', frontier: '前沿', engineering: '工程实践', reverse: '逆向', world: '真实世界', cosmos: '量子·天文' };
     var links = [
       { href: '#/home', label: '首页', key: 'home', ic: 'home' },
       { href: '#/roadmap', label: '学习路线', key: 'roadmap', ic: 'map' }
@@ -180,7 +182,7 @@
       '<div class="hero-left">' +
       '<div class="hero-badge"><span class="pulse-dot"></span>为星薇Star定制的 Java 后端系统学习平台 · 已加载 ' + total + ' 章</div>' +
       '<h1 class="hero-title">把后端八股,<span class="grad-text">炼成真功夫</span></h1>' +
-      '<p class="hero-sub">从 <strong>Java 入门与工程工具</strong>出发，走过计算机基础、Web、JVM、Spring、数据库与中间件，再探索设计模式、逆向工程、医疗航天与量子编程。<strong>十九大模块，每章都有动手检验</strong>；用代码、图解与交互实验，把概念变成能解释的结果。</p>' +
+      '<p class="hero-sub">从 <strong>Java 入门与工程工具</strong>出发，走过计算机基础、Web、JVM、Spring、数据库与中间件，再实战系统设计场景题，探索设计模式、逆向工程、医疗航天，以及量子编程与天文学。<strong>二十大模块，每章都有动手检验</strong>；用代码、图解与交互实验，把概念变成能解释的结果。</p>' +
       '<div class="hero-typing" id="hero-typing"><span class="typing-text"></span><span class="cursor"></span></div>' +
       '<div class="hero-cta">' +
       '<a class="btn-primary" href="#/roadmap" data-nav>' + icon('map') + ' 开始修炼之旅</a>' +
@@ -199,7 +201,7 @@
       '</div>' +
       '</section>';
 
-    html += '<section class="sec-head reveal"><div class="sec-kicker">TRAINING MODULES · 修炼模块</div><h2>十九大模块，一步步学会</h2><p>入门 → 工具与计算机基础 → SQL → Web 与框架 → 中间件与工程交付。工程项目按阶段推进；历史、前沿、逆向、真实世界与量子编程可按兴趣选修。</p></section>';
+    html += '<section class="sec-head reveal"><div class="sec-kicker">TRAINING MODULES · 修炼模块</div><h2>二十大模块，一步步学会</h2><p>入门 → 工具与计算机基础 → SQL → Web 与框架 → 中间件与工程交付 → 系统设计场景实战。工程项目按阶段推进；历史、前沿、逆向、真实世界与量子编程可按兴趣选修。</p></section>';
     html += '<div class="mod-grid">';
     allMods().forEach(function (m, i) {
       var done = m.chapters.filter(function (c) { return store.has(chapterKey(m.id, c.id)); }).length;
@@ -380,7 +382,7 @@
   var catalogCleanup = null;
   function pageSimulations() {
     buildTopnav('simulations'); buildSidebar(null); view.className = 'view';
-    view.innerHTML = '<article class="doc"><header class="doc-header"><div class="doc-kicker">BROWSER LABS · 模拟实验总览</div><h1 class="doc-title">点一下，让过程发生。</h1><p>28 个知识演示与逆向 18 章实验入口。排序、字节码、文件头、协议和 XOR 根据输入计算；工具流程是注明边界的教学模型。全部免装目标软件。</p></header><div class="lab-browser"><label class="lab-field">选择一个实验<select aria-label="选择一个实验"></select></label><div class="catalog-stage"></div></div></article>';
+    view.innerHTML = '<article class="doc"><header class="doc-header"><div class="doc-kicker">BROWSER LABS · 模拟实验总览</div><h1 class="doc-title">点一下，让过程发生。</h1><p>' + Object.keys(window.DEMOS).length + ' 个知识演示与逆向 ' + Object.keys(window.HUB_REVERSE_LABS.profiles).length + ' 章实验入口。排序、字节码、文件头、协议和 XOR 根据输入计算；工具流程是注明边界的教学模型。全部免装目标软件。</p></header><div class="lab-browser"><label class="lab-field">选择一个实验<select aria-label="选择一个实验"></select></label><div class="catalog-stage"></div></div></article>';
     var select = view.querySelector('select'), stage = view.querySelector('.catalog-stage');
     Object.keys(window.DEMOS).forEach(function (name) { var option = document.createElement('option'); option.value = 'demo/' + name; option.textContent = window.DEMOS[name].title; select.appendChild(option); });
     Object.keys(window.HUB_REVERSE_LABS.profiles).forEach(function (id) { var p = window.HUB_REVERSE_LABS.profiles[id], option = document.createElement('option'); option.value = 'reverse/' + id; option.textContent = '逆向 ' + id.slice(1) + ' · ' + p[1]; select.appendChild(option); });
@@ -405,7 +407,7 @@
     view.className = 'view';
     var stages = [
       { sc: '#38bdf8', title: '兴趣入口 · 编程与真实世界', tag: '零基础可读', desc: '从心脏起搏器、千年虫与航天事故，走向外星生命探索和文明记忆。15 个网页虚拟实验，把代码与生活连起来。', mod: 'world' },
-      { sc: '#22d3ee', title: '选修 · 量子编程', tag: '科普 · 14 章', desc: '量子计算机为什么能并行?量子程序到底在写什么?从量子比特、纠缠、量子门与测量,到 Grover、Shor、QFT、变分算法、Qiskit/Cirq/Q#、硬件、纠错与后量子密码,用代码和工程视角建立完整知识图谱。', mod: 'cosmos' },
+      { sc: '#22d3ee', title: '选修 · 量子编程与天文学', tag: '科普 · 23 章', desc: '量子计算机为什么能并行?量子程序到底在写什么?从量子比特、纠缠、量子门与测量,到 Grover、Shor、QFT、变分算法与纠错;再用天文学篇把镜头拉远:太阳系、银河系、可观测宇宙与视界之外,地球生命史,最近的宜居行星有多远、人类多久能到,以及宇宙里有没有第二个文明。', mod: 'cosmos' },
       { sc: '#f97316', title: '阶段 01 · 语言根基', tag: '里程碑 01', desc: 'JavaSE 是一切的地基:语法、面向对象、集合源码、并发编程。面试 60% 的问题从这来。', mod: 'javase' },
       { sc: '#eab308', title: '阶段 02 · Java 生态全景', tag: '里程碑 02', desc: 'Java 三十年简史、ME/SE/EE 三兄弟、Java ME 的兴衰、功能机游戏与现代 Java 游戏、Swing/JavaFX 初体验。', mod: 'javahistory' },
       { sc: '#22d3ee', title: '阶段 03 · 数据结构与算法', tag: '里程碑 03', desc: '复杂度分析、线性结构、哈希与树、图、排序与动态规划 —— 手撕代码题的底层语言。', mod: 'datastructure' },
@@ -420,7 +422,8 @@
       { sc: '#2dd4bf', title: '阶段 12 · 工程实战', tag: '里程碑 12', desc: 'Linux 常用命令、性能排查、Shell 脚本与部署 —— 服务器是你的主战场。', mod: 'linux' },
       { sc: '#7dd3fc', title: '工程实践 · 从代码到交付', tag: '贯穿主线', desc: 'Git、Maven、调试、测试与订单项目。先学工具,随后随 JavaSE、数据库和 Spring 分阶段完成项目验收。', mod: 'engineering' },
       { sc: '#f472b6', title: '阶段 13 · 内功收束', tag: '里程碑 13', desc: '设计模式六大原则 + 23 种模式,结合 Spring/JDK 源码场景理解,最后冲刺面试题库。', mod: 'patterns', mod2: '_interview' },
-      { sc: '#f59e0b', title: '第十四阶段 · 前沿技术', tag: '选修', desc: '区块链原理与 Web3j、AI 编程工具、如何选模型、AI 时代还要不要手搓代码。', mod: 'frontier' },
+      { sc: '#d946ef', title: '阶段 14 · 系统设计与场景实战', tag: '面试冲刺 · 8 章', desc: '短链、秒杀、红包、排行榜、扫码登录、支付回调、检索:用五步框架拆解七个高频场景题,每个场景先给 Spring Boot 3 生产写法,再给能在网页里真实运行的内核程序。', mod: 'design' },
+      { sc: '#f59e0b', title: '选修 · 前沿技术', tag: '选修', desc: '区块链原理与 Web3j、AI 编程工具、如何选模型、AI 时代还要不要手搓代码。', mod: 'frontier' },
       { sc: '#a3e635', title: '番外篇 · 逆向工程全解', tag: '选修 · 15 章', desc: '汇编与文件格式、IDA/Ghidra、动态调试、Android 脱壳、Hook、抓包、CTF、恶意分析、社会工程学与反诈。', mod: 'reverse' }
     ];
     var html = '<section class="mod-hero"><div class="mod-hero-inner">' +

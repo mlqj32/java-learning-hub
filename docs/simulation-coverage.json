@@ -1,14 +1,16 @@
 {
   "date": "2026-11-15",
-  "fencedBlocks": 1044,
-  "codeBlocks": 799,
-  "textBlocks": 245,
+  "fencedBlocks": 1120,
+  "codeBlocks": 881,
+  "textBlocks": 239,
   "categories": {
-    "网站虚拟运行": 521,
-    "结构阅读": 268,
-    "文本展示": 245,
+    "网站虚拟运行": 492,
+    "结构阅读": 273,
+    "文本展示": 239,
+    "框架集成阅读": 88,
+    "JDK 源码阅读": 3,
     "图形窗口模型": 6,
-    "浏览器执行": 4
+    "浏览器执行": 19
   },
   "reverseChapters": 18,
   "demos": 28,
@@ -854,6 +856,276 @@
       "title": "贯穿项目：把订单系统从命令行做到可验收接口",
       "url": "#/m/engineering/e05",
       "chapterLab": null
+    },
+    {
+      "id": "world/w01",
+      "title": "从电梯到恒温箱：代码怎样改变物理世界",
+      "url": "#/m/world/w01",
+      "chapterLab": null
+    },
+    {
+      "id": "world/w02",
+      "title": "一个回车与一次心跳：医疗设备如何执行命令",
+      "url": "#/m/world/w02",
+      "chapterLab": null
+    },
+    {
+      "id": "world/w03",
+      "title": "Therac-25 的警示：竞态、互锁与系统责任",
+      "url": "#/m/world/w03",
+      "chapterLab": null
+    },
+    {
+      "id": "world/w04",
+      "title": "千年虫与 2038：时间为什么会欺骗程序",
+      "url": "#/m/world/w04",
+      "chapterLab": null
+    },
+    {
+      "id": "world/w05",
+      "title": "阿丽亚娜 501：一个转换如何穿透多层防线",
+      "url": "#/m/world/w05",
+      "chapterLab": null
+    },
+    {
+      "id": "world/w06",
+      "title": "火星气候轨道器：单位错误怎样变成航迹偏差",
+      "url": "#/m/world/w06",
+      "chapterLab": null
+    },
+    {
+      "id": "world/w07",
+      "title": "时间差一点，位置差很远：长期运行的数值误差",
+      "url": "#/m/world/w07",
+      "chapterLab": null
+    },
+    {
+      "id": "world/w08",
+      "title": "阿波罗报警与航空控制：来不及算比算错更隐蔽",
+      "url": "#/m/world/w08",
+      "chapterLab": null
+    },
+    {
+      "id": "world/w09",
+      "title": "隔着光速写程序：深空通信与自主探测",
+      "url": "#/m/world/w09",
+      "chapterLab": null
+    },
+    {
+      "id": "world/w10",
+      "title": "宇宙射线会改写代码吗：位翻转与纠错",
+      "url": "#/m/world/w10",
+      "chapterLab": null
+    },
+    {
+      "id": "world/w11",
+      "title": "寻找另一颗地球：数据、概率与生命迹象",
+      "url": "#/m/world/w11",
+      "chapterLab": null
+    },
+    {
+      "id": "world/w12",
+      "title": "宇宙来电还是微波炉：SETI 与频谱推理",
+      "url": "#/m/world/w12",
+      "chapterLab": null
+    },
+    {
+      "id": "world/w13",
+      "title": "如果人类灭绝：宇宙会遗忘编程吗",
+      "url": "#/m/world/w13",
+      "chapterLab": null
+    },
+    {
+      "id": "world/w14",
+      "title": "造一艘教学探测器：把知识变成工程证据",
+      "url": "#/m/world/w14",
+      "chapterLab": null
+    },
+    {
+      "id": "cosmos/q01",
+      "title": "量子计算是什么:比特、量子比特与概率幅",
+      "url": "#/m/cosmos/q01",
+      "chapterLab": null
+    },
+    {
+      "id": "cosmos/q02",
+      "title": "量子态、线性代数与纠缠",
+      "url": "#/m/cosmos/q02",
+      "chapterLab": null
+    },
+    {
+      "id": "cosmos/q03",
+      "title": "量子门与量子电路:从 H 门到 CNOT",
+      "url": "#/m/cosmos/q03",
+      "chapterLab": null
+    },
+    {
+      "id": "cosmos/q04",
+      "title": "测量、噪声与退相干:量子程序为什么会错",
+      "url": "#/m/cosmos/q04",
+      "chapterLab": null
+    },
+    {
+      "id": "cosmos/q05",
+      "title": "量子算法入门:Deutsch、Bernstein-Vazirani 与 Simon",
+      "url": "#/m/cosmos/q05",
+      "chapterLab": null
+    },
+    {
+      "id": "cosmos/q06",
+      "title": "Grover 搜索与振幅放大",
+      "url": "#/m/cosmos/q06",
+      "chapterLab": null
+    },
+    {
+      "id": "cosmos/q07",
+      "title": "QFT、Shor 与密码危机",
+      "url": "#/m/cosmos/q07",
+      "chapterLab": null
+    },
+    {
+      "id": "cosmos/q08",
+      "title": "变分算法、QAOA、VQE 与量子机器学习",
+      "url": "#/m/cosmos/q08",
+      "chapterLab": null
+    },
+    {
+      "id": "cosmos/q09",
+      "title": "量子编程环境:Qiskit、Cirq、PennyLane、Q# 与 OpenQASM",
+      "url": "#/m/cosmos/q09",
+      "chapterLab": null
+    },
+    {
+      "id": "cosmos/q10",
+      "title": "量子硬件:超导、离子阱、光量子与中性原子",
+      "url": "#/m/cosmos/q10",
+      "chapterLab": null
+    },
+    {
+      "id": "cosmos/q11",
+      "title": "量子纠错、表面码与容错计算",
+      "url": "#/m/cosmos/q11",
+      "chapterLab": null
+    },
+    {
+      "id": "cosmos/q12",
+      "title": "工程落地:量子计算能解决什么问题",
+      "url": "#/m/cosmos/q12",
+      "chapterLab": null
+    },
+    {
+      "id": "cosmos/q13",
+      "title": "后量子密码与安全迁移",
+      "url": "#/m/cosmos/q13",
+      "chapterLab": null
+    },
+    {
+      "id": "cosmos/q14",
+      "title": "学习路线、实验清单与面试题",
+      "url": "#/m/cosmos/q14",
+      "chapterLab": null
+    },
+    {
+      "id": "cosmos/a01",
+      "title": "宇宙的尺子:光年、天文单位与对数思维",
+      "url": "#/m/cosmos/a01",
+      "chapterLab": null
+    },
+    {
+      "id": "cosmos/a02",
+      "title": "太阳系:八颗行星、三层边界与旅行者 1 号",
+      "url": "#/m/cosmos/a02",
+      "chapterLab": null
+    },
+    {
+      "id": "cosmos/a03",
+      "title": "银河系:两千亿颗恒星里的一个地址",
+      "url": "#/m/cosmos/a03",
+      "chapterLab": null
+    },
+    {
+      "id": "cosmos/a04",
+      "title": "可观测宇宙:距离阶梯与哈勃定律",
+      "url": "#/m/cosmos/a04",
+      "chapterLab": null
+    },
+    {
+      "id": "cosmos/a05",
+      "title": "视界之外:膨胀、暴胀与科学的边界",
+      "url": "#/m/cosmos/a05",
+      "chapterLab": null
+    },
+    {
+      "id": "cosmos/a06",
+      "title": "地球生命简史:46 亿年压缩成一年",
+      "url": "#/m/cosmos/a06",
+      "chapterLab": null
+    },
+    {
+      "id": "cosmos/a07",
+      "title": "第二颗宜居星球有多远:宜居带与系外行星",
+      "url": "#/m/cosmos/a07",
+      "chapterLab": null
+    },
+    {
+      "id": "cosmos/a08",
+      "title": "人类现在能飞多远:速度、能量与时间",
+      "url": "#/m/cosmos/a08",
+      "chapterLab": null
+    },
+    {
+      "id": "cosmos/a09",
+      "title": "宇宙里有没有第二个文明:德雷克方程与费米悖论",
+      "url": "#/m/cosmos/a09",
+      "chapterLab": null
+    },
+    {
+      "id": "design/s01",
+      "title": "场景题怎么答:五步框架与容量估算",
+      "url": "#/m/design/s01",
+      "chapterLab": null
+    },
+    {
+      "id": "design/s02",
+      "title": "短链系统:发号、跳转与缓存",
+      "url": "#/m/design/s02",
+      "chapterLab": null
+    },
+    {
+      "id": "design/s03",
+      "title": "秒杀系统:限流、预扣库存、异步与兜底",
+      "url": "#/m/design/s03",
+      "chapterLab": null
+    },
+    {
+      "id": "design/s04",
+      "title": "微信红包:拆分算法、原子扣款与一致性",
+      "url": "#/m/design/s04",
+      "chapterLab": null
+    },
+    {
+      "id": "design/s05",
+      "title": "排行榜与 Feed 流:ZSet、推模式与拉模式",
+      "url": "#/m/design/s05",
+      "chapterLab": null
+    },
+    {
+      "id": "design/s06",
+      "title": "扫码登录与支付回调:轮询、验签与幂等",
+      "url": "#/m/design/s06",
+      "chapterLab": null
+    },
+    {
+      "id": "design/s07",
+      "title": "检索场景:什么时候该上 Elasticsearch",
+      "url": "#/m/design/s07",
+      "chapterLab": null
+    },
+    {
+      "id": "design/s08",
+      "title": "综合演练:从单机到分布式的演进",
+      "url": "#/m/design/s08",
+      "chapterLab": null
     }
   ],
   "blocks": [
@@ -1422,7 +1694,7 @@
       "example": 7,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/redis/ch07"
@@ -1522,7 +1794,7 @@
       "example": 10,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/redis/ch08"
@@ -1542,7 +1814,7 @@
       "example": 12,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/redis/ch08"
@@ -1802,7 +2074,7 @@
       "example": 1,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "JDK 源码阅读",
       "reading": true,
       "chapterDemos": [
         "concat-bench"
@@ -1813,7 +2085,7 @@
       "chapter": "javase/ch03",
       "example": 2,
       "language": "java",
-      "file": "",
+      "file": "StringImmutableDemo.java",
       "category": "网站虚拟运行",
       "reading": true,
       "chapterDemos": [
@@ -1873,7 +2145,7 @@
       "chapter": "javase/ch03",
       "example": 7,
       "language": "java",
-      "file": "EqualsHashCodeDemo.java",
+      "file": "",
       "category": "网站虚拟运行",
       "reading": true,
       "chapterDemos": [
@@ -1885,7 +2157,7 @@
       "chapter": "javase/ch03",
       "example": 8,
       "language": "java",
-      "file": "ShallowCopyDemo.java",
+      "file": "EqualsHashCodeDemo.java",
       "category": "网站虚拟运行",
       "reading": true,
       "chapterDemos": [
@@ -1897,7 +2169,7 @@
       "chapter": "javase/ch03",
       "example": 9,
       "language": "java",
-      "file": "DeepCopyBySerialize.java",
+      "file": "ShallowCopyDemo.java",
       "category": "网站虚拟运行",
       "reading": true,
       "chapterDemos": [
@@ -1909,7 +2181,7 @@
       "chapter": "javase/ch03",
       "example": 10,
       "language": "java",
-      "file": "NaturalOrder.java",
+      "file": "DeepCopyBySerialize.java",
       "category": "网站虚拟运行",
       "reading": true,
       "chapterDemos": [
@@ -1921,7 +2193,7 @@
       "chapter": "javase/ch03",
       "example": 11,
       "language": "java",
-      "file": "MultiFieldSort.java",
+      "file": "NaturalOrder.java",
       "category": "网站虚拟运行",
       "reading": true,
       "chapterDemos": [
@@ -1933,7 +2205,7 @@
       "chapter": "javase/ch03",
       "example": 12,
       "language": "java",
-      "file": "RegexDemo.java",
+      "file": "MultiFieldSort.java",
       "category": "网站虚拟运行",
       "reading": true,
       "chapterDemos": [
@@ -1945,7 +2217,7 @@
       "chapter": "javase/ch03",
       "example": 13,
       "language": "java",
-      "file": "GreedyDemo.java",
+      "file": "RegexDemo.java",
       "category": "网站虚拟运行",
       "reading": true,
       "chapterDemos": [
@@ -1956,6 +2228,18 @@
     {
       "chapter": "javase/ch03",
       "example": 14,
+      "language": "java",
+      "file": "GreedyDemo.java",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "concat-bench"
+      ],
+      "url": "#/m/javase/ch03"
+    },
+    {
+      "chapter": "javase/ch03",
+      "example": 15,
       "language": "java",
       "file": "ReplaceDemo.java",
       "category": "网站虚拟运行",
@@ -2250,7 +2534,7 @@
       "example": 2,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "JDK 源码阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/javase/ch07"
@@ -2260,7 +2544,7 @@
       "example": 3,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "JDK 源码阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/javase/ch07"
@@ -3517,7 +3801,7 @@
       "example": 6,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/network/ch05"
@@ -4029,7 +4313,7 @@
       "example": 7,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/javahistory/ch02"
@@ -4659,7 +4943,7 @@
       "example": 4,
       "language": "java",
       "file": "OrderApplication.java",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/cloud/ch02"
@@ -4729,7 +5013,7 @@
       "example": 6,
       "language": "java",
       "file": "InstanceQueryService.java",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/cloud/ch03"
@@ -4749,7 +5033,7 @@
       "example": 8,
       "language": "java",
       "file": "OrderProperties.java",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/cloud/ch03"
@@ -4769,7 +5053,7 @@
       "example": 2,
       "language": "java",
       "file": "OrderClient.java",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/cloud/ch04"
@@ -4779,7 +5063,7 @@
       "example": 3,
       "language": "java",
       "file": "OrderFeignConfig.java",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/cloud/ch04"
@@ -4789,7 +5073,7 @@
       "example": 4,
       "language": "java",
       "file": "OrderController.java",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/cloud/ch04"
@@ -4829,7 +5113,7 @@
       "example": 3,
       "language": "java",
       "file": "JwtAuthFilter.java",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/cloud/ch05"
@@ -4879,7 +5163,7 @@
       "example": 3,
       "language": "java",
       "file": "OrderService.java",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/cloud/ch06"
@@ -4899,7 +5183,7 @@
       "example": 5,
       "language": "java",
       "file": "OrderTxService.java",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/cloud/ch06"
@@ -5137,7 +5421,7 @@
       "example": 1,
       "language": "java",
       "file": "CouponService.java",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/frontier/ch05"
@@ -5157,7 +5441,7 @@
       "example": 3,
       "language": "java",
       "file": "CouponService.java",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/frontier/ch05"
@@ -6077,7 +6361,7 @@
       "example": 5,
       "language": "java",
       "file": "HelloController.java",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/spring/ch00"
@@ -6117,7 +6401,7 @@
       "example": 2,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/spring/ch01"
@@ -6157,7 +6441,7 @@
       "example": 6,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/spring/ch01"
@@ -6167,7 +6451,7 @@
       "example": 7,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/spring/ch01"
@@ -6177,7 +6461,7 @@
       "example": 8,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/spring/ch01"
@@ -6197,7 +6481,7 @@
       "example": 10,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/spring/ch01"
@@ -6237,7 +6521,7 @@
       "example": 3,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/spring/ch02"
@@ -6247,7 +6531,7 @@
       "example": 4,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/spring/ch02"
@@ -6257,7 +6541,7 @@
       "example": 5,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/spring/ch02"
@@ -6277,7 +6561,7 @@
       "example": 7,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/spring/ch02"
@@ -6287,7 +6571,7 @@
       "example": 8,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/spring/ch02"
@@ -6297,7 +6581,7 @@
       "example": 9,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/spring/ch02"
@@ -6317,7 +6601,7 @@
       "example": 11,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/spring/ch02"
@@ -6327,7 +6611,7 @@
       "example": 12,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/spring/ch02"
@@ -6337,7 +6621,7 @@
       "example": 13,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/spring/ch02"
@@ -6347,7 +6631,7 @@
       "example": 1,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/spring/ch03"
@@ -6357,7 +6641,7 @@
       "example": 2,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/spring/ch03"
@@ -6387,7 +6671,7 @@
       "example": 5,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/spring/ch03"
@@ -6397,7 +6681,7 @@
       "example": 6,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/spring/ch03"
@@ -6419,7 +6703,7 @@
       "example": 2,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [
         "aop-proxy"
@@ -6443,7 +6727,7 @@
       "example": 4,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [
         "aop-proxy"
@@ -6455,7 +6739,7 @@
       "example": 5,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [
         "aop-proxy"
@@ -6467,7 +6751,7 @@
       "example": 1,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [
         "tx-rollback"
@@ -6479,7 +6763,7 @@
       "example": 2,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [
         "tx-rollback"
@@ -6491,7 +6775,7 @@
       "example": 3,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [
         "tx-rollback"
@@ -6535,7 +6819,7 @@
       "example": 3,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/spring/ch06"
@@ -6555,7 +6839,7 @@
       "example": 5,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/spring/ch06"
@@ -6565,7 +6849,7 @@
       "example": 6,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/spring/ch06"
@@ -6605,7 +6889,7 @@
       "example": 10,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/spring/ch06"
@@ -6625,7 +6909,7 @@
       "example": 12,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/spring/ch06"
@@ -6695,7 +6979,7 @@
       "example": 6,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/spring/ch07"
@@ -6725,7 +7009,7 @@
       "example": 9,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/spring/ch07"
@@ -6765,7 +7049,7 @@
       "example": 13,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/spring/ch07"
@@ -6795,7 +7079,7 @@
       "example": 16,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/spring/ch07"
@@ -6805,7 +7089,7 @@
       "example": 17,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/spring/ch07"
@@ -6885,7 +7169,7 @@
       "example": 8,
       "language": "java",
       "file": "StartupRunners.java",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/spring/ch07a"
@@ -6945,7 +7229,7 @@
       "example": 4,
       "language": "java",
       "file": "ReqLogAutoConfiguration.java",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/spring/ch07b"
@@ -7005,7 +7289,7 @@
       "example": 2,
       "language": "java",
       "file": "StorageConfig.java",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/spring/ch07c"
@@ -7085,7 +7369,7 @@
       "example": 3,
       "language": "java",
       "file": "OrderApiTest.java",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/spring/ch07d"
@@ -7095,7 +7379,7 @@
       "example": 4,
       "language": "java",
       "file": "OrderControllerTest.java",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/spring/ch07d"
@@ -7105,7 +7389,7 @@
       "example": 5,
       "language": "java",
       "file": "WebConfig.java",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/spring/ch07d"
@@ -7125,7 +7409,7 @@
       "example": 7,
       "language": "java",
       "file": "CacheConfig.java",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/spring/ch07d"
@@ -8469,7 +8753,7 @@
       "example": 3,
       "language": "java",
       "file": "RabbitConfig.java",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/mq/ch02"
@@ -8489,7 +8773,7 @@
       "example": 5,
       "language": "java",
       "file": "OrderConsumer.java",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/mq/ch02"
@@ -8499,7 +8783,7 @@
       "example": 6,
       "language": "java",
       "file": "RabbitConfirmConfig.java",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/mq/ch02"
@@ -8509,7 +8793,7 @@
       "example": 7,
       "language": "java",
       "file": "DeadLetterConfig.java",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/mq/ch02"
@@ -8529,7 +8813,7 @@
       "example": 9,
       "language": "java",
       "file": "OrderDelayConfig.java",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/mq/ch02"
@@ -8549,7 +8833,7 @@
       "example": 11,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/mq/ch02"
@@ -8579,7 +8863,7 @@
       "example": 14,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/mq/ch02"
@@ -8639,7 +8923,7 @@
       "example": 3,
       "language": "java",
       "file": "OrderedProducer.java",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/mq/ch03"
@@ -8659,7 +8943,7 @@
       "example": 5,
       "language": "java",
       "file": "OrderListener.java",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/mq/ch03"
@@ -8739,7 +9023,7 @@
       "example": 3,
       "language": "java",
       "file": "IdempotentConsumer.java",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/mq/ch04"
@@ -8769,7 +9053,7 @@
       "example": 6,
       "language": "java",
       "file": "LocalMessageTable.java",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/mq/ch04"
@@ -9587,10 +9871,10 @@
     {
       "chapter": "patterns/pat2",
       "example": 1,
-      "language": "text",
+      "language": "java",
       "file": "",
-      "category": "文本展示",
-      "reading": false,
+      "category": "网站虚拟运行",
+      "reading": true,
       "chapterDemos": [],
       "url": "#/m/patterns/pat2"
     },
@@ -9637,16 +9921,6 @@
     {
       "chapter": "patterns/pat2",
       "example": 6,
-      "language": "java",
-      "file": "",
-      "category": "网站虚拟运行",
-      "reading": true,
-      "chapterDemos": [],
-      "url": "#/m/patterns/pat2"
-    },
-    {
-      "chapter": "patterns/pat2",
-      "example": 7,
       "language": "text",
       "file": "",
       "category": "文本展示",
@@ -9656,7 +9930,7 @@
     },
     {
       "chapter": "patterns/pat2",
-      "example": 8,
+      "example": 7,
       "language": "java",
       "file": "",
       "category": "网站虚拟运行",
@@ -9666,7 +9940,7 @@
     },
     {
       "chapter": "patterns/pat2",
-      "example": 9,
+      "example": 8,
       "language": "java",
       "file": "ComposeDemo.java",
       "category": "网站虚拟运行",
@@ -9676,7 +9950,7 @@
     },
     {
       "chapter": "patterns/pat2",
-      "example": 10,
+      "example": 9,
       "language": "java",
       "file": "LifecycleDemo.java",
       "category": "网站虚拟运行",
@@ -9685,22 +9959,12 @@
       "url": "#/m/patterns/pat2"
     },
     {
-      "chapter": "patterns/pat2",
-      "example": 11,
-      "language": "text",
-      "file": "",
-      "category": "文本展示",
-      "reading": false,
-      "chapterDemos": [],
-      "url": "#/m/patterns/pat2"
-    },
-    {
       "chapter": "patterns/pat3",
       "example": 1,
-      "language": "text",
+      "language": "java",
       "file": "",
-      "category": "文本展示",
-      "reading": false,
+      "category": "网站虚拟运行",
+      "reading": true,
       "chapterDemos": [],
       "url": "#/m/patterns/pat3"
     },
@@ -9827,10 +10091,10 @@
     {
       "chapter": "patterns/pat3",
       "example": 14,
-      "language": "text",
+      "language": "java",
       "file": "",
-      "category": "文本展示",
-      "reading": false,
+      "category": "网站虚拟运行",
+      "reading": true,
       "chapterDemos": [],
       "url": "#/m/patterns/pat3"
     },
@@ -9877,10 +10141,10 @@
     {
       "chapter": "patterns/pat3",
       "example": 19,
-      "language": "text",
+      "language": "java",
       "file": "",
-      "category": "文本展示",
-      "reading": false,
+      "category": "网站虚拟运行",
+      "reading": true,
       "chapterDemos": [],
       "url": "#/m/patterns/pat3"
     },
@@ -9895,52 +10159,12 @@
       "url": "#/m/patterns/pat3"
     },
     {
-      "chapter": "patterns/pat3",
-      "example": 21,
-      "language": "java",
-      "file": "",
-      "category": "网站虚拟运行",
-      "reading": true,
-      "chapterDemos": [],
-      "url": "#/m/patterns/pat3"
-    },
-    {
-      "chapter": "patterns/pat3",
-      "example": 22,
-      "language": "java",
-      "file": "",
-      "category": "网站虚拟运行",
-      "reading": true,
-      "chapterDemos": [],
-      "url": "#/m/patterns/pat3"
-    },
-    {
-      "chapter": "patterns/pat3",
-      "example": 23,
-      "language": "text",
-      "file": "",
-      "category": "文本展示",
-      "reading": false,
-      "chapterDemos": [],
-      "url": "#/m/patterns/pat3"
-    },
-    {
-      "chapter": "patterns/pat3",
-      "example": 24,
-      "language": "java",
-      "file": "",
-      "category": "网站虚拟运行",
-      "reading": true,
-      "chapterDemos": [],
-      "url": "#/m/patterns/pat3"
-    },
-    {
       "chapter": "patterns/pat4",
       "example": 1,
-      "language": "text",
+      "language": "java",
       "file": "",
-      "category": "文本展示",
-      "reading": false,
+      "category": "网站虚拟运行",
+      "reading": true,
       "chapterDemos": [],
       "url": "#/m/patterns/pat4"
     },
@@ -9967,10 +10191,10 @@
     {
       "chapter": "patterns/pat4",
       "example": 4,
-      "language": "text",
+      "language": "java",
       "file": "",
-      "category": "文本展示",
-      "reading": false,
+      "category": "网站虚拟运行",
+      "reading": true,
       "chapterDemos": [],
       "url": "#/m/patterns/pat4"
     },
@@ -10007,10 +10231,10 @@
     {
       "chapter": "patterns/pat4",
       "example": 8,
-      "language": "text",
+      "language": "java",
       "file": "",
-      "category": "文本展示",
-      "reading": false,
+      "category": "网站虚拟运行",
+      "reading": true,
       "chapterDemos": [],
       "url": "#/m/patterns/pat4"
     },
@@ -10037,46 +10261,6 @@
     {
       "chapter": "patterns/pat4",
       "example": 11,
-      "language": "text",
-      "file": "",
-      "category": "文本展示",
-      "reading": false,
-      "chapterDemos": [],
-      "url": "#/m/patterns/pat4"
-    },
-    {
-      "chapter": "patterns/pat4",
-      "example": 12,
-      "language": "java",
-      "file": "",
-      "category": "网站虚拟运行",
-      "reading": true,
-      "chapterDemos": [],
-      "url": "#/m/patterns/pat4"
-    },
-    {
-      "chapter": "patterns/pat4",
-      "example": 13,
-      "language": "java",
-      "file": "",
-      "category": "网站虚拟运行",
-      "reading": true,
-      "chapterDemos": [],
-      "url": "#/m/patterns/pat4"
-    },
-    {
-      "chapter": "patterns/pat4",
-      "example": 14,
-      "language": "java",
-      "file": "",
-      "category": "网站虚拟运行",
-      "reading": true,
-      "chapterDemos": [],
-      "url": "#/m/patterns/pat4"
-    },
-    {
-      "chapter": "patterns/pat4",
-      "example": 15,
       "language": "java",
       "file": "",
       "category": "网站虚拟运行",
@@ -10087,10 +10271,10 @@
     {
       "chapter": "patterns/pat5",
       "example": 1,
-      "language": "text",
+      "language": "java",
       "file": "",
-      "category": "文本展示",
-      "reading": false,
+      "category": "网站虚拟运行",
+      "reading": true,
       "chapterDemos": [],
       "url": "#/m/patterns/pat5"
     },
@@ -10129,7 +10313,7 @@
       "example": 5,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/patterns/pat5"
@@ -10159,7 +10343,7 @@
       "example": 8,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/patterns/pat5"
@@ -10219,7 +10403,7 @@
       "example": 14,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/patterns/pat5"
@@ -10265,16 +10449,6 @@
       "url": "#/m/patterns/pat5"
     },
     {
-      "chapter": "patterns/pat5",
-      "example": 19,
-      "language": "java",
-      "file": "",
-      "category": "网站虚拟运行",
-      "reading": true,
-      "chapterDemos": [],
-      "url": "#/m/patterns/pat5"
-    },
-    {
       "chapter": "patterns/pat6",
       "example": 1,
       "language": "java",
@@ -10329,7 +10503,7 @@
       "example": 1,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/patterns/pat7"
@@ -10349,7 +10523,7 @@
       "example": 3,
       "language": "java",
       "file": "",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/patterns/pat7"
@@ -11569,7 +11743,7 @@
       "example": 3,
       "language": "java",
       "file": "src/main/java/lab/DemoApplication.java",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/engineering/e01"
@@ -11579,7 +11753,7 @@
       "example": 4,
       "language": "java",
       "file": "src/main/java/lab/HelloController.java",
-      "category": "网站虚拟运行",
+      "category": "框架集成阅读",
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/engineering/e01"
@@ -11693,6 +11867,1008 @@
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/engineering/e05"
+    },
+    {
+      "chapter": "world/w01",
+      "example": 1,
+      "language": "javascript",
+      "file": "",
+      "category": "浏览器执行",
+      "reading": true,
+      "chapterDemos": [
+        "world-boot",
+        "world-control"
+      ],
+      "url": "#/m/world/w01"
+    },
+    {
+      "chapter": "world/w01",
+      "example": 2,
+      "language": "javascript",
+      "file": "",
+      "category": "浏览器执行",
+      "reading": true,
+      "chapterDemos": [
+        "world-boot",
+        "world-control"
+      ],
+      "url": "#/m/world/w01"
+    },
+    {
+      "chapter": "world/w02",
+      "example": 1,
+      "language": "javascript",
+      "file": "",
+      "category": "浏览器执行",
+      "reading": true,
+      "chapterDemos": [
+        "world-pacer"
+      ],
+      "url": "#/m/world/w02"
+    },
+    {
+      "chapter": "world/w03",
+      "example": 1,
+      "language": "javascript",
+      "file": "",
+      "category": "浏览器执行",
+      "reading": true,
+      "chapterDemos": [
+        "world-interlock"
+      ],
+      "url": "#/m/world/w03"
+    },
+    {
+      "chapter": "world/w04",
+      "example": 1,
+      "language": "javascript",
+      "file": "",
+      "category": "浏览器执行",
+      "reading": true,
+      "chapterDemos": [
+        "world-calendar"
+      ],
+      "url": "#/m/world/w04"
+    },
+    {
+      "chapter": "world/w05",
+      "example": 1,
+      "language": "javascript",
+      "file": "",
+      "category": "浏览器执行",
+      "reading": true,
+      "chapterDemos": [
+        "world-overflow"
+      ],
+      "url": "#/m/world/w05"
+    },
+    {
+      "chapter": "world/w06",
+      "example": 1,
+      "language": "javascript",
+      "file": "",
+      "category": "浏览器执行",
+      "reading": true,
+      "chapterDemos": [
+        "world-units"
+      ],
+      "url": "#/m/world/w06"
+    },
+    {
+      "chapter": "world/w07",
+      "example": 1,
+      "language": "javascript",
+      "file": "",
+      "category": "浏览器执行",
+      "reading": true,
+      "chapterDemos": [
+        "world-clock"
+      ],
+      "url": "#/m/world/w07"
+    },
+    {
+      "chapter": "world/w08",
+      "example": 1,
+      "language": "javascript",
+      "file": "",
+      "category": "浏览器执行",
+      "reading": true,
+      "chapterDemos": [
+        "world-scheduler"
+      ],
+      "url": "#/m/world/w08"
+    },
+    {
+      "chapter": "world/w09",
+      "example": 1,
+      "language": "javascript",
+      "file": "",
+      "category": "浏览器执行",
+      "reading": true,
+      "chapterDemos": [
+        "world-link"
+      ],
+      "url": "#/m/world/w09"
+    },
+    {
+      "chapter": "world/w10",
+      "example": 1,
+      "language": "javascript",
+      "file": "",
+      "category": "浏览器执行",
+      "reading": true,
+      "chapterDemos": [
+        "world-radiation"
+      ],
+      "url": "#/m/world/w10"
+    },
+    {
+      "chapter": "world/w11",
+      "example": 1,
+      "language": "javascript",
+      "file": "",
+      "category": "浏览器执行",
+      "reading": true,
+      "chapterDemos": [
+        "world-transit"
+      ],
+      "url": "#/m/world/w11"
+    },
+    {
+      "chapter": "world/w12",
+      "example": 1,
+      "language": "javascript",
+      "file": "",
+      "category": "浏览器执行",
+      "reading": true,
+      "chapterDemos": [
+        "world-spectrum"
+      ],
+      "url": "#/m/world/w12"
+    },
+    {
+      "chapter": "world/w13",
+      "example": 1,
+      "language": "javascript",
+      "file": "",
+      "category": "浏览器执行",
+      "reading": true,
+      "chapterDemos": [
+        "world-archive"
+      ],
+      "url": "#/m/world/w13"
+    },
+    {
+      "chapter": "world/w14",
+      "example": 1,
+      "language": "javascript",
+      "file": "",
+      "category": "浏览器执行",
+      "reading": true,
+      "chapterDemos": [
+        "world-mission"
+      ],
+      "url": "#/m/world/w14"
+    },
+    {
+      "chapter": "cosmos/q01",
+      "example": 1,
+      "language": "python",
+      "file": "",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "qubit-bloch"
+      ],
+      "url": "#/m/cosmos/q01"
+    },
+    {
+      "chapter": "cosmos/q02",
+      "example": 1,
+      "language": "python",
+      "file": "",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [],
+      "url": "#/m/cosmos/q02"
+    },
+    {
+      "chapter": "cosmos/q03",
+      "example": 1,
+      "language": "text",
+      "file": "",
+      "category": "文本展示",
+      "reading": false,
+      "chapterDemos": [],
+      "url": "#/m/cosmos/q03"
+    },
+    {
+      "chapter": "cosmos/q04",
+      "example": 1,
+      "language": "python",
+      "file": "",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [],
+      "url": "#/m/cosmos/q04"
+    },
+    {
+      "chapter": "cosmos/q05",
+      "example": 1,
+      "language": "python",
+      "file": "",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [],
+      "url": "#/m/cosmos/q05"
+    },
+    {
+      "chapter": "cosmos/q06",
+      "example": 1,
+      "language": "python",
+      "file": "",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "grover-amp"
+      ],
+      "url": "#/m/cosmos/q06"
+    },
+    {
+      "chapter": "cosmos/q08",
+      "example": 1,
+      "language": "python",
+      "file": "",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [],
+      "url": "#/m/cosmos/q08"
+    },
+    {
+      "chapter": "cosmos/q09",
+      "example": 1,
+      "language": "python",
+      "file": "",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [],
+      "url": "#/m/cosmos/q09"
+    },
+    {
+      "chapter": "cosmos/q09",
+      "example": 2,
+      "language": "python",
+      "file": "",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [],
+      "url": "#/m/cosmos/q09"
+    },
+    {
+      "chapter": "cosmos/q09",
+      "example": 3,
+      "language": "python",
+      "file": "",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [],
+      "url": "#/m/cosmos/q09"
+    },
+    {
+      "chapter": "cosmos/q09",
+      "example": 4,
+      "language": "qsharp",
+      "file": "",
+      "category": "结构阅读",
+      "reading": true,
+      "chapterDemos": [],
+      "url": "#/m/cosmos/q09"
+    },
+    {
+      "chapter": "cosmos/q11",
+      "example": 1,
+      "language": "python",
+      "file": "",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [],
+      "url": "#/m/cosmos/q11"
+    },
+    {
+      "chapter": "cosmos/a01",
+      "example": 1,
+      "language": "python",
+      "file": "light_time.py",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "cosmic-scale"
+      ],
+      "url": "#/m/cosmos/a01"
+    },
+    {
+      "chapter": "cosmos/a01",
+      "example": 2,
+      "language": "python",
+      "file": "orders.py",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "cosmic-scale"
+      ],
+      "url": "#/m/cosmos/a01"
+    },
+    {
+      "chapter": "cosmos/a02",
+      "example": 1,
+      "language": "java",
+      "file": "Kepler.java",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [],
+      "url": "#/m/cosmos/a02"
+    },
+    {
+      "chapter": "cosmos/a02",
+      "example": 2,
+      "language": "python",
+      "file": "escape.py",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [],
+      "url": "#/m/cosmos/a02"
+    },
+    {
+      "chapter": "cosmos/a03",
+      "example": 1,
+      "language": "python",
+      "file": "rotation.py",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [],
+      "url": "#/m/cosmos/a03"
+    },
+    {
+      "chapter": "cosmos/a03",
+      "example": 2,
+      "language": "python",
+      "file": "share.py",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [],
+      "url": "#/m/cosmos/a03"
+    },
+    {
+      "chapter": "cosmos/a04",
+      "example": 1,
+      "language": "python",
+      "file": "candle.py",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "hubble-fit"
+      ],
+      "url": "#/m/cosmos/a04"
+    },
+    {
+      "chapter": "cosmos/a04",
+      "example": 2,
+      "language": "text",
+      "file": "",
+      "category": "文本展示",
+      "reading": false,
+      "chapterDemos": [
+        "hubble-fit"
+      ],
+      "url": "#/m/cosmos/a04"
+    },
+    {
+      "chapter": "cosmos/a04",
+      "example": 3,
+      "language": "python",
+      "file": "hubble.py",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "hubble-fit"
+      ],
+      "url": "#/m/cosmos/a04"
+    },
+    {
+      "chapter": "cosmos/a05",
+      "example": 1,
+      "language": "python",
+      "file": "horizons.py",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [],
+      "url": "#/m/cosmos/a05"
+    },
+    {
+      "chapter": "cosmos/a06",
+      "example": 1,
+      "language": "python",
+      "file": "earth_year.py",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "earth-calendar"
+      ],
+      "url": "#/m/cosmos/a06"
+    },
+    {
+      "chapter": "cosmos/a07",
+      "example": 1,
+      "language": "python",
+      "file": "habitable.py",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "habitable-zone"
+      ],
+      "url": "#/m/cosmos/a07"
+    },
+    {
+      "chapter": "cosmos/a07",
+      "example": 2,
+      "language": "python",
+      "file": "detect.py",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "habitable-zone"
+      ],
+      "url": "#/m/cosmos/a07"
+    },
+    {
+      "chapter": "cosmos/a07",
+      "example": 3,
+      "language": "python",
+      "file": "spacing.py",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "habitable-zone"
+      ],
+      "url": "#/m/cosmos/a07"
+    },
+    {
+      "chapter": "cosmos/a08",
+      "example": 1,
+      "language": "text",
+      "file": "",
+      "category": "文本展示",
+      "reading": false,
+      "chapterDemos": [
+        "voyage-calc"
+      ],
+      "url": "#/m/cosmos/a08"
+    },
+    {
+      "chapter": "cosmos/a08",
+      "example": 2,
+      "language": "java",
+      "file": "RocketEquation.java",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "voyage-calc"
+      ],
+      "url": "#/m/cosmos/a08"
+    },
+    {
+      "chapter": "cosmos/a08",
+      "example": 3,
+      "language": "python",
+      "file": "travel.py",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "voyage-calc"
+      ],
+      "url": "#/m/cosmos/a08"
+    },
+    {
+      "chapter": "cosmos/a08",
+      "example": 4,
+      "language": "python",
+      "file": "energy.py",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "voyage-calc"
+      ],
+      "url": "#/m/cosmos/a08"
+    },
+    {
+      "chapter": "cosmos/a09",
+      "example": 1,
+      "language": "text",
+      "file": "",
+      "category": "文本展示",
+      "reading": false,
+      "chapterDemos": [
+        "drake-calc"
+      ],
+      "url": "#/m/cosmos/a09"
+    },
+    {
+      "chapter": "cosmos/a09",
+      "example": 2,
+      "language": "python",
+      "file": "drake.py",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "drake-calc"
+      ],
+      "url": "#/m/cosmos/a09"
+    },
+    {
+      "chapter": "cosmos/a09",
+      "example": 3,
+      "language": "python",
+      "file": "kardashev.py",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "drake-calc"
+      ],
+      "url": "#/m/cosmos/a09"
+    },
+    {
+      "chapter": "cosmos/a09",
+      "example": 4,
+      "language": "python",
+      "file": "message.py",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "drake-calc"
+      ],
+      "url": "#/m/cosmos/a09"
+    },
+    {
+      "chapter": "design/s01",
+      "example": 1,
+      "language": "java",
+      "file": "CapacityEstimator.java",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "capacity-est"
+      ],
+      "url": "#/m/design/s01"
+    },
+    {
+      "chapter": "design/s02",
+      "example": 1,
+      "language": "java",
+      "file": "SnowflakeId.java",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "bloom-filter"
+      ],
+      "url": "#/m/design/s02"
+    },
+    {
+      "chapter": "design/s02",
+      "example": 2,
+      "language": "java",
+      "file": "TinyUrlCache.java",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "bloom-filter"
+      ],
+      "url": "#/m/design/s02"
+    },
+    {
+      "chapter": "design/s02",
+      "example": 3,
+      "language": "sql",
+      "file": "",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "bloom-filter"
+      ],
+      "url": "#/m/design/s02"
+    },
+    {
+      "chapter": "design/s02",
+      "example": 4,
+      "language": "text",
+      "file": "",
+      "category": "文本展示",
+      "reading": false,
+      "chapterDemos": [
+        "bloom-filter"
+      ],
+      "url": "#/m/design/s02"
+    },
+    {
+      "chapter": "design/s02",
+      "example": 5,
+      "language": "java",
+      "file": "ShortUrlController.java",
+      "category": "框架集成阅读",
+      "reading": true,
+      "chapterDemos": [
+        "bloom-filter"
+      ],
+      "url": "#/m/design/s02"
+    },
+    {
+      "chapter": "design/s02",
+      "example": 6,
+      "language": "java",
+      "file": "ShortUrlService.java",
+      "category": "框架集成阅读",
+      "reading": true,
+      "chapterDemos": [
+        "bloom-filter"
+      ],
+      "url": "#/m/design/s02"
+    },
+    {
+      "chapter": "design/s03",
+      "example": 1,
+      "language": "java",
+      "file": "RateLimiter.java",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "seckill-flow"
+      ],
+      "url": "#/m/design/s03"
+    },
+    {
+      "chapter": "design/s03",
+      "example": 2,
+      "language": "java",
+      "file": "SeckillKernel.java",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "seckill-flow"
+      ],
+      "url": "#/m/design/s03"
+    },
+    {
+      "chapter": "design/s03",
+      "example": 3,
+      "language": "sql",
+      "file": "",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "seckill-flow"
+      ],
+      "url": "#/m/design/s03"
+    },
+    {
+      "chapter": "design/s03",
+      "example": 4,
+      "language": "lua",
+      "file": "",
+      "category": "结构阅读",
+      "reading": true,
+      "chapterDemos": [
+        "seckill-flow"
+      ],
+      "url": "#/m/design/s03"
+    },
+    {
+      "chapter": "design/s03",
+      "example": 5,
+      "language": "java",
+      "file": "SeckillService.java",
+      "category": "框架集成阅读",
+      "reading": true,
+      "chapterDemos": [
+        "seckill-flow"
+      ],
+      "url": "#/m/design/s03"
+    },
+    {
+      "chapter": "design/s03",
+      "example": 6,
+      "language": "java",
+      "file": "SeckillOrderConsumer.java",
+      "category": "框架集成阅读",
+      "reading": true,
+      "chapterDemos": [
+        "seckill-flow"
+      ],
+      "url": "#/m/design/s03"
+    },
+    {
+      "chapter": "design/s03",
+      "example": 7,
+      "language": "java",
+      "file": "SeckillOrderService.java",
+      "category": "框架集成阅读",
+      "reading": true,
+      "chapterDemos": [
+        "seckill-flow"
+      ],
+      "url": "#/m/design/s03"
+    },
+    {
+      "chapter": "design/s04",
+      "example": 1,
+      "language": "java",
+      "file": "RedPacketSplit.java",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "red-packet"
+      ],
+      "url": "#/m/design/s04"
+    },
+    {
+      "chapter": "design/s04",
+      "example": 2,
+      "language": "java",
+      "file": "RedPacketGrab.java",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "red-packet"
+      ],
+      "url": "#/m/design/s04"
+    },
+    {
+      "chapter": "design/s04",
+      "example": 3,
+      "language": "sql",
+      "file": "",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "red-packet"
+      ],
+      "url": "#/m/design/s04"
+    },
+    {
+      "chapter": "design/s04",
+      "example": 4,
+      "language": "lua",
+      "file": "",
+      "category": "结构阅读",
+      "reading": true,
+      "chapterDemos": [
+        "red-packet"
+      ],
+      "url": "#/m/design/s04"
+    },
+    {
+      "chapter": "design/s04",
+      "example": 5,
+      "language": "java",
+      "file": "RedPacketService.java",
+      "category": "框架集成阅读",
+      "reading": true,
+      "chapterDemos": [
+        "red-packet"
+      ],
+      "url": "#/m/design/s04"
+    },
+    {
+      "chapter": "design/s05",
+      "example": 1,
+      "language": "shell",
+      "file": "",
+      "category": "结构阅读",
+      "reading": true,
+      "chapterDemos": [
+        "feed-push-pull"
+      ],
+      "url": "#/m/design/s05"
+    },
+    {
+      "chapter": "design/s05",
+      "example": 2,
+      "language": "java",
+      "file": "LeaderBoardDemo.java",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "feed-push-pull"
+      ],
+      "url": "#/m/design/s05"
+    },
+    {
+      "chapter": "design/s05",
+      "example": 3,
+      "language": "lua",
+      "file": "",
+      "category": "结构阅读",
+      "reading": true,
+      "chapterDemos": [
+        "feed-push-pull"
+      ],
+      "url": "#/m/design/s05"
+    },
+    {
+      "chapter": "design/s05",
+      "example": 4,
+      "language": "java",
+      "file": "FeedMerge.java",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "feed-push-pull"
+      ],
+      "url": "#/m/design/s05"
+    },
+    {
+      "chapter": "design/s05",
+      "example": 5,
+      "language": "sql",
+      "file": "",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "feed-push-pull"
+      ],
+      "url": "#/m/design/s05"
+    },
+    {
+      "chapter": "design/s05",
+      "example": 6,
+      "language": "java",
+      "file": "FeedService.java",
+      "category": "框架集成阅读",
+      "reading": true,
+      "chapterDemos": [
+        "feed-push-pull"
+      ],
+      "url": "#/m/design/s05"
+    },
+    {
+      "chapter": "design/s05",
+      "example": 7,
+      "language": "java",
+      "file": "",
+      "category": "框架集成阅读",
+      "reading": true,
+      "chapterDemos": [
+        "feed-push-pull"
+      ],
+      "url": "#/m/design/s05"
+    },
+    {
+      "chapter": "design/s06",
+      "example": 1,
+      "language": "java",
+      "file": "QrLogin.java",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "idempotent-callback"
+      ],
+      "url": "#/m/design/s06"
+    },
+    {
+      "chapter": "design/s06",
+      "example": 2,
+      "language": "java",
+      "file": "QrLoginController.java",
+      "category": "框架集成阅读",
+      "reading": true,
+      "chapterDemos": [
+        "idempotent-callback"
+      ],
+      "url": "#/m/design/s06"
+    },
+    {
+      "chapter": "design/s06",
+      "example": 3,
+      "language": "java",
+      "file": "IdempotentNotify.java",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "idempotent-callback"
+      ],
+      "url": "#/m/design/s06"
+    },
+    {
+      "chapter": "design/s06",
+      "example": 4,
+      "language": "sql",
+      "file": "",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "idempotent-callback"
+      ],
+      "url": "#/m/design/s06"
+    },
+    {
+      "chapter": "design/s06",
+      "example": 5,
+      "language": "sql",
+      "file": "",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "idempotent-callback"
+      ],
+      "url": "#/m/design/s06"
+    },
+    {
+      "chapter": "design/s06",
+      "example": 6,
+      "language": "java",
+      "file": "PayNotifyController.java",
+      "category": "框架集成阅读",
+      "reading": true,
+      "chapterDemos": [
+        "idempotent-callback"
+      ],
+      "url": "#/m/design/s06"
+    },
+    {
+      "chapter": "design/s06",
+      "example": 7,
+      "language": "java",
+      "file": "PayNotifyService.java",
+      "category": "框架集成阅读",
+      "reading": true,
+      "chapterDemos": [
+        "idempotent-callback"
+      ],
+      "url": "#/m/design/s06"
+    },
+    {
+      "chapter": "design/s07",
+      "example": 1,
+      "language": "sql",
+      "file": "",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "inverted-index"
+      ],
+      "url": "#/m/design/s07"
+    },
+    {
+      "chapter": "design/s07",
+      "example": 2,
+      "language": "java",
+      "file": "MiniSearchDemo.java",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "inverted-index"
+      ],
+      "url": "#/m/design/s07"
+    },
+    {
+      "chapter": "design/s07",
+      "example": 3,
+      "language": "java",
+      "file": "ProductSearchService.java",
+      "category": "框架集成阅读",
+      "reading": true,
+      "chapterDemos": [
+        "inverted-index"
+      ],
+      "url": "#/m/design/s07"
+    },
+    {
+      "chapter": "design/s08",
+      "example": 1,
+      "language": "java",
+      "file": "GrowthPlanner.java",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [],
+      "url": "#/m/design/s08"
     }
   ]
 }

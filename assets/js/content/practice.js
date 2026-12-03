@@ -186,8 +186,13 @@
   };
   Object.keys(exercises).forEach(function (id) {
     var module = window.CONTENT[id], rows = exercises[id];
-    if (!module || module.chapters.length !== rows.length) throw new Error('练习与章节数量不一致: ' + id);
+    // Chapters appended by a generated file (lessons/astro) bring their own practice; every chapter needs exactly one.
+    if (!module || rows.length > module.chapters.length) throw new Error('练习与章节数量不一致: ' + id);
     module.chapters.forEach(function (chapter, index) {
+      if (index >= rows.length) {
+        if (!chapter.practice || !chapter.practice.task) throw new Error('章节缺少动手检验: ' + id + '/' + chapter.id);
+        return;
+      }
       var row = rows[index];
       chapter.practice = {
         task: row[0],
