@@ -13,7 +13,9 @@ const SETS = [
   { build: 'build_design_module.js', target: 'assets/js/content/design.js', dir: 'lessons/design' },
   { build: 'build_astro_lessons.js', target: 'assets/js/content/cosmos_astro.js', dir: 'lessons/astro' },
   // The reverse chapter is appended to the hand-written module, so the manifest holds only the generated chapters.
-  { build: 'build_reverse_lesson.js', target: 'assets/js/content/reverse_phishing.js', dir: 'lessons/reverse' }
+  { build: 'build_reverse_lesson.js', target: 'assets/js/content/reverse_phishing.js', dir: 'lessons/reverse' },
+  // Same for the Agent context-economics chapter in the frontier module.
+  { build: 'build_ai_lesson.js', target: 'assets/js/content/frontier_ai.js', dir: 'lessons/ai' }
 ];
 const RUNNABLE = ['java', 'python', 'sql', 'javascript'];
 const ACTIVE = SETS.filter(set => {

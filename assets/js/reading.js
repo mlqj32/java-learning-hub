@@ -29,7 +29,8 @@
         }).sort(function (a, b) { return Number(a.getAttribute('width')) - Number(b.getAttribute('width')); });
         if (boxes.length) {
           var box = boxes[0], x = Number(box.getAttribute('x')), w = Number(box.getAttribute('width'));
-          max = text.getAttribute('text-anchor') === 'start' ? x + w - tx - 7 : Math.min(tx - x, x + w - tx) * 2 - 12;
+          var anchor = text.getAttribute('text-anchor') || 'middle';
+          max = anchor === 'start' ? x + w - tx - 7 : anchor === 'end' ? tx - x - 7 : Math.min(tx - x, x + w - tx) * 2 - 12;
         }
       }
       if (max > 12 && text.getComputedTextLength() > max) {

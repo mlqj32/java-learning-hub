@@ -1,19 +1,19 @@
 {
   "date": "2026-11-15",
-  "fencedBlocks": 1132,
-  "codeBlocks": 890,
-  "textBlocks": 242,
+  "fencedBlocks": 1138,
+  "codeBlocks": 893,
+  "textBlocks": 245,
   "categories": {
-    "网站虚拟运行": 500,
+    "网站虚拟运行": 503,
     "结构阅读": 273,
-    "文本展示": 242,
+    "文本展示": 245,
     "框架集成阅读": 88,
     "JDK 源码阅读": 3,
     "图形窗口模型": 6,
     "浏览器执行": 20
   },
   "reverseChapters": 19,
-  "demos": 62,
+  "demos": 63,
   "sortChecks": 4384,
   "note": "TEXT 仅展示与复制；代码/配置提供逐行释义。原理实验每章一个，在对应小节展开，与任意源码的执行入口分开。类别不保证依赖片段完整可运行。",
   "chapters": [
@@ -381,6 +381,12 @@
       "id": "frontier/ch05",
       "title": "AI 时代,还需要手搓代码吗?",
       "url": "#/m/frontier/ch05",
+      "chapterLab": null
+    },
+    {
+      "id": "frontier/ch06",
+      "title": "Agent 的上下文经济学:缓存命中、压缩与省 Token",
+      "url": "#/m/frontier/ch06",
       "chapterLab": null
     },
     {
@@ -5474,6 +5480,78 @@
       "reading": true,
       "chapterDemos": [],
       "url": "#/m/frontier/ch05"
+    },
+    {
+      "chapter": "frontier/ch06",
+      "example": 1,
+      "language": "text",
+      "file": "",
+      "category": "文本展示",
+      "reading": false,
+      "chapterDemos": [
+        "token-budget"
+      ],
+      "url": "#/m/frontier/ch06"
+    },
+    {
+      "chapter": "frontier/ch06",
+      "example": 2,
+      "language": "python",
+      "file": "cache_cost.py",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "token-budget"
+      ],
+      "url": "#/m/frontier/ch06"
+    },
+    {
+      "chapter": "frontier/ch06",
+      "example": 3,
+      "language": "java",
+      "file": "PromptPrefix.java",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "token-budget"
+      ],
+      "url": "#/m/frontier/ch06"
+    },
+    {
+      "chapter": "frontier/ch06",
+      "example": 4,
+      "language": "python",
+      "file": "compact.py",
+      "category": "网站虚拟运行",
+      "reading": true,
+      "chapterDemos": [
+        "token-budget"
+      ],
+      "url": "#/m/frontier/ch06"
+    },
+    {
+      "chapter": "frontier/ch06",
+      "example": 5,
+      "language": "text",
+      "file": "",
+      "category": "文本展示",
+      "reading": false,
+      "chapterDemos": [
+        "token-budget"
+      ],
+      "url": "#/m/frontier/ch06"
+    },
+    {
+      "chapter": "frontier/ch06",
+      "example": 6,
+      "language": "text",
+      "file": "HANDOFF.md",
+      "category": "文本展示",
+      "reading": false,
+      "chapterDemos": [
+        "token-budget"
+      ],
+      "url": "#/m/frontier/ch06"
     },
     {
       "chapter": "jvm/ch00",

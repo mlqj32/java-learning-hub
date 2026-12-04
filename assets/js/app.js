@@ -423,7 +423,7 @@
       { sc: '#7dd3fc', title: '工程实践 · 从代码到交付', tag: '贯穿主线', desc: 'Git、Maven、调试、测试与订单项目。先学工具,随后随 JavaSE、数据库和 Spring 分阶段完成项目验收。', mod: 'engineering' },
       { sc: '#f472b6', title: '阶段 13 · 内功收束', tag: '里程碑 13', desc: '设计模式六大原则 + 23 种模式,结合 Spring/JDK 源码场景理解,最后冲刺面试题库。', mod: 'patterns', mod2: '_interview' },
       { sc: '#d946ef', title: '阶段 14 · 系统设计与场景实战', tag: '面试冲刺 · 8 章', desc: '短链、秒杀、红包、排行榜、扫码登录、支付回调、检索:用五步框架拆解七个高频场景题,每个场景先给 Spring Boot 3 生产写法,再给能在网页里真实运行的内核程序。', mod: 'design' },
-      { sc: '#f59e0b', title: '选修 · 前沿技术', tag: '选修', desc: '区块链原理与 Web3j、AI 编程工具、如何选模型、AI 时代还要不要手搓代码。', mod: 'frontier' },
+      { sc: '#f59e0b', title: '选修 · 前沿技术', tag: '选修', desc: '区块链原理与 Web3j、AI 编程工具、如何选模型、AI 时代还要不要手搓代码，以及 Agent 的上下文经济学与省 Token 实操。', mod: 'frontier' },
       { sc: '#a3e635', title: '番外篇 · 逆向工程全解', tag: '选修 · 19 章', desc: '汇编与文件格式、IDA/Ghidra、动态调试、Android 脱壳、Hook、抓包、CTF、恶意分析、社会工程学与反诈、钓鱼网站识别与一次真实样本的静态解剖。', mod: 'reverse' }
     ];
     var html = '<section class="mod-hero"><div class="mod-hero-inner">' +

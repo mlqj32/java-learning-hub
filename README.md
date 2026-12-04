@@ -1,12 +1,14 @@
 # Java 后端修炼场 · 阅读与实验版
 
-零构建的 Java 后端学习站，阅读和代码运行均在浏览器内完成，只需 HTTP(S) 静态托管。当前为 **20 个模块、177 章、177 个对应练习、约 136 万正文字符、389 道面试题**。页面注册了 95 张 SVG 图解和 62 个知识交互演示，另有 6 个课程窗口模型和逆向 19 章免环境实验入口；课程正文使用其中 92 处图解引用、61 处知识演示引用，注册数量与引用数量并不相同。
+零构建的 Java 后端学习站，阅读和代码运行均在浏览器内完成，只需 HTTP(S) 静态托管。当前为 **20 个模块、178 章、178 个对应练习、约 137 万正文字符、394 道面试题**。页面注册了 98 张 SVG 图解和 63 个知识交互演示，另有 6 个课程窗口模型和逆向 19 章免环境实验入口；课程正文使用其中 95 处图解引用、62 处知识演示引用，注册数量与引用数量并不相同。
 
 > **2026-12-03 更新**：新增 **8 章“系统设计与场景实战”**（容量估算、布隆过滤器、短链系统、秒杀、红包、Feed 流、幂等回调、扫码登录、倒排索引与架构演进，配 8 张图解、7 个交互演示和 26 道面试题）；原“量子编程”模块扩展并更名为 **“量子编程与天文学”（23 章）**：前 14 章讲量子计算，后 9 章用可运行的 Python 与 Java 丈量太阳系、银河系、可观测宇宙与视界之外，追溯地球生命史，估算最近的宜居行星有多远、人类多久能到，并认真回答“宇宙里有没有第二个文明”，配 10 张图解和 6 个交互演示。逆向工程新增第 19 章 **“钓鱼网站的识别”**：以本地反诈演练和一个冒充官方的“补贴申领”站点为素材，带读者把 32 个前端文件当文本摆上解剖台（不执行样本），学会用 URL 解剖识破伪装，回答“同事被盗号后钓鱼链接会不会由他发出来”“杀猪盘中招有多严重”“被迷晕带到缅甸是否属实”，配 3 张图解、4 个交互演示、1 个静态分诊实验和 5 道面试题。本页截图与模块预览图已同步更新。
 
 > **2026-11-22 更新**：原“宇宙航行”模块重构为 **14 章“量子编程”**，覆盖量子比特、量子门、测量与噪声、Grover/Shor/QFT、变分算法、Qiskit/Cirq/Q#、硬件、纠错与后量子密码；同步新增 Bloch 球与 Grover 交互演示、3 张量子图解。
 
 > **2026-12-04 修复**：图解里作者指定的文字颜色被 `.dg-*` 类样式覆盖，导致亮色块上的深色字被渲染成浅灰而看不清（例如场景题五步框架的序号与时间条、宇宙尺度的序号圆圈、生命时间线）。绘图函数改为内联样式输出颜色后，逐一复查了全部 95 张图解：修正 7 处被截断成“…”的标签、3 处文字重叠、1 处箭头穿过框图，并让图解的重复适配变成幂等（不再累积悬停标题、不再逐次撑大画框）。`verify_content.js` 增加回归检查，禁止图解文字再用会被覆盖的 `fill` 属性上色。
+
+> **2026-12-05 更新**：前沿技术模块新增第 6 章 **“Agent 的上下文经济学”**：讲清一次请求里 system、工具、历史、新增各占多少，prompt caching 为什么只认连续相同的前缀、写 1.25× 读 0.1× 与哪些操作会让缓存失效，上下文压缩的四种做法与有损代价，Agent 工具结果怎样随轮数重复计费，以及“超长会话能不能一直用”“新需求该不该新开会话”的判定顺序与交接文件模板。配 3 张图解（每轮重发与缓存前缀、省/费两种用法的对话示例、会话决策树）、1 个可调轮数与命中率的账单模拟器、2 段可运行的计费与压缩模型代码和 1 段 Java 前缀指纹程序，另加 5 道面试题。
 
 ## 界面截图
 
@@ -38,7 +40,7 @@
 | **Nginx 与 Spring Cloud**（6 章） | [![Nginx 与 Spring Cloud](docs/screenshots/modules/thumbs/cloud.jpg)](docs/screenshots/modules/cloud.png) |
 | **设计模式心法**（7 章） | [![设计模式心法](docs/screenshots/modules/thumbs/patterns.jpg)](docs/screenshots/modules/patterns.png) |
 | **系统设计与场景实战**（8 章） | [![系统设计与场景实战](docs/screenshots/modules/thumbs/design.jpg)](docs/screenshots/modules/design.png) |
-| **前沿技术：区块链与 AI 编程**（5 章） | [![前沿技术](docs/screenshots/modules/thumbs/frontier.jpg)](docs/screenshots/modules/frontier.png) |
+| **前沿技术：区块链与 AI 编程**（6 章） | [![前沿技术](docs/screenshots/modules/thumbs/frontier.jpg)](docs/screenshots/modules/frontier.png) |
 | **逆向工程全解**（19 章） | [![逆向工程全解](docs/screenshots/modules/thumbs/reverse.jpg)](docs/screenshots/modules/reverse.png) |
 | **编程与真实世界**（14 章） | [![编程与真实世界](docs/screenshots/modules/thumbs/world.jpg)](docs/screenshots/modules/world.png) |
 | **量子编程与天文学**（23 章） | [![量子编程与天文学](docs/screenshots/modules/thumbs/cosmos.jpg)](docs/screenshots/modules/cosmos.png) |
@@ -96,7 +98,7 @@
 | Nginx 与 Spring Cloud | 6 | 代理、注册配置、服务调用、网关、熔断与事务 |
 | 设计模式 | 7 | 原则、创建/结构/行为模式与源码应用 |
 | 系统设计与场景实战 | 8 | 容量估算、布隆过滤器、短链、秒杀、红包、Feed 流、幂等回调、扫码登录、倒排索引、架构演进 |
-| 前沿技术 | 5 | 区块链、Web3j、AI 工具与验证 |
+| 前沿技术 | 6 | 区块链与 Web3j、AI 工具与选型、Agent 上下文经济学 |
 | 逆向工程 | 19 | 汇编与格式、静态/动态、Java/Android、协议、防御、三套自制样本实验，以及钓鱼网站的识别与反诈 |
 | 编程与真实世界 | 14 | 医疗与起搏器、千年虫、航天事故、深空自治、生命探索、文明与代码传承 |
 | **量子编程与天文学** | **23** | 前 14 章：量子比特、线性代数、量子门与测量、Deutsch/Grover/Shor、QFT、变分算法、Qiskit/Cirq/Q#、硬件、纠错、后量子密码与工程落地；后 9 章：宇宙尺度、太阳系、银河系、可观测宇宙、视界之外、地球生命史、宜居带与系外行星、航行时间、德雷克方程与费米悖论 |
@@ -106,6 +108,12 @@
 ## 系统设计与场景实战
 
 入口 `#/m/design`：8 章，每章按“先估算、再选结构、再看并发、最后落到数据库”的顺序推进，覆盖容量估算、布隆过滤器、短链系统、秒杀、微信红包、Feed 流、支付回调幂等、扫码登录、倒排索引与架构演进。可运行的 Java、Python 与 SQL 代码块都能在网页里直接运行，输出与正文逐字一致；依赖 Spring 等外部环境的片段标注为仅阅读。7 个交互演示分别展示估算流程、布隆过滤器的误判、秒杀各层放行数量、两种红包算法、推拉结合的写入量、幂等写法的入账次数，以及倒排索引的构建与打分。可读源在 `lessons/design/*.md`，修改后运行 `node scripts/build_design_module.js`。
+
+## 前沿技术：区块链与 AI 编程
+
+入口 `#/m/frontier`：6 章。前两章讲区块链的账本、哈希链、共识，以及智能合约与 Java 的 Web3j 接入；后四章讲 AI 辅助开发：补全、对话与 Agent 三代形态，七类工具的边界，选模型的决策表，提示工程的写法，以及 AI 时代还需要哪些手写能力。
+
+第 6 章 **“Agent 的上下文经济学”**（入口 `#/m/frontier/ch06`）回答的是用 Agent 时最容易被忽略的问题：钱和上下文到底花在哪。它先拆开一次请求——system、工具定义、历史消息、本轮新增、输出各占多少、哪部分每轮重发；再讲 prompt caching 只认“从第一个 token 起连续相同的前缀”，写入约 1.25 倍、读取约 0.1 倍、TTL 与缓存按模型隔离，并用一张表列出会让缓存失效的操作；然后用四种做法（截断、摘要、检索、外置）讲上下文压缩，配一个“12 条事实压缩后只剩 5 条”的模型说明有损代价；接着算 Agent 工具结果的钱：一个 3 万 token 的工具结果在剩余 10 轮里会被重复发送 10 次。最后回答两个高频问题：超长会话能继续但不划算（成本随轮数近似平方增长、质量随长度退化、压缩两次以上就该收尾），新需求按“换目标就新开、换文件看情况、追问小修接着聊”的顺序判断，并给出 HANDOFF 交接模板。本章配 3 张图解、1 个可调轮数/前缀/命中率的账单模拟器、2 段 Python 模型代码和 1 段 Java 前缀指纹程序，全部输出与真实运行一致。可读源是 `lessons/ai/ch06.md`，修改后运行 `node scripts/build_ai_lesson.js`。
 
 ## 量子编程与天文学
 
@@ -117,7 +125,7 @@
 - 专注阅读、章内目录、章节进度、练习自检进度，以及全文关键词搜索。
 - 代码、输出、表格、图解独立横向滚动，避免撑宽整页；提示框内部支持代码块与表格。
 - 图解文字按节点宽度适配；省略标签保留完整悬停提示；可打开独立缩放窗口，支持 Esc 关闭与焦点恢复。
-- 从“模块”菜单进入图解总览 `#/atlas`，集中浏览全部 95 张图解。
+- 从“模块”菜单进入图解总览 `#/atlas`，集中浏览全部 98 张图解。
 - 遵守系统减少动态效果设置，保留键盘焦点提示。
 
 ## 逆向篇补强
@@ -149,9 +157,9 @@ node scripts/verify_browser_labs.js
 node scripts/verify_scenario_lessons.js
 ```
 
-`verify_content.js` 检查 68 个页面脚本语法、章节结构、Markdown 渲染、练习数量和图解/演示引用。`verify_labs.py` 是维护者的课程源码检查，需要 JDK 17、Python 3 与 Maven：验证新增独立 Java 程序、Python 实验、文档中的 Maven 工程和 JUnit 测试；访客网页运行无需这些环境。虚拟运行器检查源码预处理、资源哈希与纯浏览器架构；逐行释义检查语义回归，高亮检查五种语言的着色、原文保留与转义；静态服务器检查无执行 API、WASM 类型与缓存。浏览器执行记录见运行能力报告；模拟检查覆盖课程窗口、排序、字节码、文件头、协议、XOR 与代码覆盖清单。验证在临时目录创建文件，不污染课程目录。
+`verify_content.js` 检查 71 个页面脚本语法、章节结构、Markdown 渲染、练习数量和图解/演示引用。`verify_labs.py` 是维护者的课程源码检查，需要 JDK 17、Python 3 与 Maven：验证新增独立 Java 程序、Python 实验、文档中的 Maven 工程和 JUnit 测试；访客网页运行无需这些环境。虚拟运行器检查源码预处理、资源哈希与纯浏览器架构；逐行释义检查语义回归，高亮检查五种语言的着色、原文保留与转义；静态服务器检查无执行 API、WASM 类型与缓存。浏览器执行记录见运行能力报告；模拟检查覆盖课程窗口、排序、字节码、文件头、协议、XOR 与代码覆盖清单。验证在临时目录创建文件，不污染课程目录。
 
-`verify_scenario_lessons.js` 专门守卫系统设计、天文学与逆向反诈三篇的可读源：它先重新生成 `content/design.js`、`content/cosmos_astro.js` 与 `content/reverse_phishing.js` 并断言与仓库中的文件一致（源文件改了却没重新生成就报错），再用 JDK 17 以 `--release 8` 编译运行每一块可运行的 Java、用 Python 3 运行每一块 Python、用随站的 sql.js 运行每一块 SQL，把真实输出与正文里的输出块逐字节比对。
+`verify_scenario_lessons.js` 专门守卫系统设计、天文学、逆向反诈与 Agent 上下文四篇的可读源：它先重新生成 `content/design.js`、`content/cosmos_astro.js`、`content/reverse_phishing.js` 与 `content/frontier_ai.js` 并断言与仓库中的文件一致（源文件改了却没重新生成就报错），再用 JDK 17 以 `--release 8` 编译运行每一块可运行的 Java、用 Python 3 运行每一块 Python、用随站的 sql.js 运行每一块 SQL，把真实输出与正文里的输出块逐字节比对。
 
 新增课程的可读编辑源保存在 `scripts/build_learning_content.py`、`scripts/build_reverse_labs.py`，修改后重新生成：
 
@@ -160,12 +168,13 @@ python scripts/build_learning_content.py
 python scripts/build_reverse_labs.py
 ```
 
-系统设计、天文学与逆向反诈篇的可读源是 Markdown：
+系统设计、天文学、逆向反诈与 Agent 上下文篇的可读源是 Markdown：
 
 ```shell
 node scripts/build_design_module.js
 node scripts/build_astro_lessons.js
 node scripts/build_reverse_lesson.js
+node scripts/build_ai_lesson.js
 ```
 
 网站运行不需要执行生成脚本。`verify_domain_example.py` 是维护者回归检查,验证域名示例的实际输出与正文一致,并覆盖形近字符、全角、大小写及伪装后缀等 14 种输入；网页仍使用内置 Pyodide 执行。字体来源与许可证见 `assets/fonts/README.md`；新增文字后可用 `scripts/subset_font.py` 重建字集（需要 fonttools 和 brotli）。
