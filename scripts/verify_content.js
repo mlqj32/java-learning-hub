@@ -20,8 +20,28 @@ let chapters = 0, chars = 0, exercises = 0, demoRefs = 0, diagramRefs = 0, secti
 // material: a section that opens with one of them has skipped the concept for a reader starting from zero.
 const CODE_LANGS = new Set(['java', 'python', 'sql', 'javascript', 'js', 'shell', 'bash', 'sh', 'yaml', 'yml',
   'json', 'xml', 'html', 'css', 'groovy', 'c', 'cpp', 'go', 'kotlin', 'scala', 'properties', 'ini', 'dockerfile',
-  'toml', 'console']);
+  'toml', 'console', 'lua']);
 const SKIP_SECTION = /^(本章小结|面试|思考与讨论)/;
+// Textbook balance: explanation (prose, tables, outputs) must account for at least half of each chapter.
+// Code listings are still welcome, but they may not be the majority of what a chapter contains.
+function measureChapter(content) {
+  let explanation = 0, code = 0, fence = null, buf = [];
+  for (const line of content.split('\n')) {
+    if (line.startsWith('```')) {
+      if (fence === null) { fence = (line.slice(3).trim().split(/\s+/)[0] || '').toLowerCase(); buf = []; }
+      else {
+        const body = buf.join('\n');
+        if (CODE_LANGS.has(fence)) code += body.length; else explanation += body.length;
+        fence = null; buf = [];
+      }
+      continue;
+    }
+    if (fence !== null) { buf.push(line); continue; }
+    if (line.trim()) explanation += line.trim().replace(/^#+\s*/, '').length;
+  }
+  return { explanation, code, total: explanation + code };
+}
+let totalExplanation = 0, totalCode = 0;
 const ids = new Set();
 for (const module of Object.values(context.CONTENT)) {
   for (const chapter of module.chapters) {
@@ -84,10 +104,21 @@ for (const module of Object.values(context.CONTENT)) {
       if (!firstBlock) firstBlock = line.startsWith('|') ? 'table' : 'other';
     }
     checkSection();
+    const balance = measureChapter(chapter.content);
+    totalExplanation += balance.explanation;
+    totalCode += balance.code;
+    const share = balance.explanation / Math.max(1, balance.total);
+    if (share < 0.5) {
+      throw Error('Chapter ' + key + ' is only ' + (share * 100).toFixed(1) + '% explanation: add conceptual prose around the code (target 50%)');
+    }
     chapters++;
     chars += chapter.content.length;
     exercises += !!chapter.practice;
   }
+}
+const globalShare = totalExplanation / Math.max(1, totalExplanation + totalCode);
+if (globalShare < 0.6) {
+  throw Error('The corpus is only ' + (globalShare * 100).toFixed(1) + '% explanation: keep conceptual prose above 60% overall');
 }
 const callout = context.MD.render('> [!tip] Example\n> ```java\n> int x = 1;\n> ```').html;
 if (!callout.includes('code-wrap') || callout.includes('&gt;')) throw Error('Callout code did not render');
@@ -107,7 +138,8 @@ for (const [id, diagram] of Object.entries(context.DIAGRAMS)) {
     if (/\sfill="[^"]*"/.test(tag)) throw Error('Diagram ' + id + ' colours text with an overridden fill attribute: ' + tag);
   }
 }
-const stats = { scripts, modules: Object.keys(context.CONTENT).length, chapters, exercises, chars, sections, demoRefs, diagramRefs,
+const stats = { scripts, modules: Object.keys(context.CONTENT).length, chapters, exercises, chars, sections,
+  explanationShare: +(globalShare * 100).toFixed(1), demoRefs, diagramRefs,
   registeredDemos: Object.keys(context.DEMOS).length, registeredDiagrams: Object.keys(context.DIAGRAMS).length, diagramTexts };
 console.log(JSON.stringify(stats, null, 2));
 if (process.argv[2]) fs.writeFileSync(process.argv[2], JSON.stringify(context.CONTENT, null, 2));

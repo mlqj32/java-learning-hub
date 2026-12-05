@@ -648,6 +648,10 @@ chain.doFilter() 之前:进站检查;之后:出站收尾(计时、清 ThreadLoca
 > @WebFilter 没有 order 属性,多个 Filter 的先后由容器扫描顺序决定,不可控。要固定顺序,要么在 web.xml 里按 filter-mapping 顺序声明,要么在 SpringBoot 里用 FilterRegistrationBean.setOrder() 明确指定。编码过滤器必须排在读取参数之前,这条尤其不能赌。
 ## 编码过滤器:把乱码问题收口到一处
 第 2 章说过 setCharacterEncoding 必须赶在 getParameter 之前。与其在每个 Servlet 里写,不如放进 Filter:
+**编码必须在读取参数之前设定。** 请求体一旦解析，字符集就固定，之后设编码不会改变已解码结果。过滤器在放行前设置编码，控制器才能读到正确字符。
+
+**它管不了查询串。** 请求体编码由过滤器决定，地址栏参数由容器连接器按自己的配置解码；不一致时，表单正常而查询参数乱码。编码过滤器还必须排在读取参数的过滤器之前。
+
 \`\`\`java EncodingFilter.java
 import jakarta.servlet.*;
 import jakarta.servlet.annotation.WebFilter;
@@ -686,6 +690,10 @@ public class EncodingFilter implements Filter {
 \`\`\`
 ## 登录拦截:让每个 Servlet 只关心业务
 登录校验是 Filter 最经典的用法。下面这个版本拦截全站,白名单放行登录页与静态资源:
+**白名单要按规范化路径判断。** 直接比较原始地址，会被大小写、重复斜杠、编码点段绕过；先规范化再匹配，前缀匹配注意目录边界。登录页、静态资源、健康检查要列进去，漏一个就样式丢失或检查失败。
+
+**不要为未登录请求创建会话。** 取会话时用不创建的方式，拿不到即未登录；否则匿名请求也生成会话。拦截后必须立刻返回，否则跳转或写响应后继续走，业务代码仍会执行。
+
 \`\`\`java LoginFilter.java
 import jakarta.servlet.*;
 import jakarta.servlet.annotation.WebFilter;
@@ -1128,6 +1136,12 @@ public void transfer(long fromId, long toId, BigDecimal amount) throws SQLExcept
 > 连接池借出的连接会被下一个人复用。如果你 setAutoCommit(false) 后忘了还原,下一个拿到这条连接的业务可能一直不提交;如果忘了 rollback,未提交事务会占着锁。规范写法是:进入时记下 oldAutoCommit,finally 还原;异常路径必 rollback;所有语句用 try-with-resources 关闭。
 ## DAO 模式:把 SQL 关进一个类
 DAO(Data Access Object)把"怎么查库"与"业务怎么用数据"分开。业务层只依赖接口,换数据库、换框架都不影响调用方:
+**DAO 的边界是数据访问，不是业务。** 它只负责把参数变成 SQL、把结果变成对象；校验、事务、重试、权限都不该放进来。业务层依赖接口而不是实现，换数据库或换框架时，改动被关在实现类里。
+
+**一个 DAO 方法不拥有事务。** 事务应该由服务层开启和提交，因为一次业务往往跨多个 DAO 调用；DAO 自己提交会把一个业务拆成多个不可回滚的片段。
+
+**读实现时看三件事。** SQL 是否全部参数化，结果映射是否处理空结果与列别名，资源是否在异常路径也关闭。
+
 \`\`\`java JdbcUserDao.java
 public class JdbcUserDao implements UserDao {
     private final DataSource dataSource;
