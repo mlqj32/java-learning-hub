@@ -343,6 +343,8 @@ Gateway 应用网关: 路由 / 鉴权 / 限流
 
 ## 最小工程骨架
 
+**先讲概念：** Spring Cloud 微服务是一个个独立启动的 Spring Boot 进程，通过注册中心互相发现，通过 HTTP 或消息通信。最小骨架只需要端口、应用名和注册中心地址。
+
 \`\`\`yml application.yml
 server:
   port: 8080
@@ -471,6 +473,8 @@ mvn -q dependency:tree -Dincludes=org.springframework.cloud:spring-cloud-starter
 | 适用 | 无状态业务服务 | 数据库、DNS 等需要稳定登记的节点 |
 
 ## 把服务接进 Nacos
+
+**先讲概念：** Nacos 同时做注册中心和配置中心：服务启动时登记自己的地址，调用方按服务名拉取实例列表，配置变更还能推送到客户端。接入第一步是加依赖并配置服务器地址。
 
 \`\`\`xml pom.xml
 <dependency>
@@ -660,6 +664,8 @@ Eureka 的**自我保护**:15 分钟内心跳续约比例低于 85% 就不摘实
 
 ## 写一个 Feign 客户端
 
+**先讲概念：** OpenFeign 把 HTTP 调用声明成一个 Java 接口：写方法签名和注解，框架生成代理，负责拼 URL、发请求、解响应。调用方像调本地方法，但背后仍是网络请求。
+
 \`\`\`java OrderClient.java
 package com.demo.api;
 
@@ -749,6 +755,8 @@ public class OrderController {
 注意日志里的 URL 是 \`http://order-service/...\` 而不是 IP —— 请求先到负载均衡器,由它把服务名换成实例地址。**服务名必须与注册中心一致**,并且调用方与提供方要在同一个 namespace/group 下,否则实例列表为空。
 
 ## 超时、重试与日志
+
+**先讲概念：** 远程调用必须设超时，否则一个慢服务会拖住调用线程；重试只能用于幂等操作，并且要限制次数、加入退避，避免把故障放大。日志级别用于留下请求与响应的排查线索。
 
 \`\`\`yml application.yml
 spring:
@@ -864,6 +872,8 @@ Spring Cloud OpenFeign 默认 **Retryer.NEVER_RETRY**,不会自动重试;需要�
 
 ## 路由配置实战
 
+**先讲概念：** 网关是所有外部请求的统一入口，按路径、主机或请求头把流量转发到不同服务。路由配置的核心是断言（匹配什么）和过滤器（转发前后做什么）。
+
 \`\`\`yml application.yml
 server:
   port: 9000
@@ -900,6 +910,8 @@ curl -s http://127.0.0.1:9000/actuator/gateway/routes | jq '.[0]'
 \`\`\`
 
 ## 全局过滤器:JWT 统一鉴权
+
+**先讲概念：** JWT 把用户身份签名后放进令牌，服务端验签即可识别用户，不必每次查会话。网关的全局过滤器在转发前统一校验令牌，把解析出的用户信息放进请求头。
 
 \`\`\`java JwtAuthFilter.java
 package com.demo.gateway.filter;
@@ -987,6 +999,8 @@ Content-Type: application/json
 > 它跑在 Netty 上,==不能引入 spring-boot-starter-web==,否则 SpringMVC 与 WebFlux 争抢容器,启动即报错。过滤器里禁止写阻塞代码(JDBC、同步 HTTP、Thread.sleep),要调远程用 WebClient 返回 Mono;一个阻塞调用就能卡住整个事件循环。鉴权通过后写 X-User-Id 时,记得先删掉客户端自带的同名头。
 
 ## 跨域与 Sentinel 集成
+
+**先讲概念：** 跨域是浏览器的同源策略限制，网关要返回正确的 CORS 响应头，并在预检请求时直接放行。Sentinel 则在网关层做限流和熔断，保护后面的服务。
 
 \`\`\`yml application.yml
 spring:

@@ -160,6 +160,8 @@ Query OK, 0 rows affected (0.02 sec)
 
 ## 增删改查:CRUD 四板斧
 
+**先讲概念：** 表是行和列的集合，CRUD 是对应的四种基本操作：INSERT 增、SELECT 查、UPDATE 改、DELETE 删。写之前先确认表结构、字段类型和约束，尤其是主键与唯一键。
+
 \`\`\`sql
 -- 增:一次插三行(生产环境必用批量插入,比三次单插快数倍)
 INSERT INTO users (username, phone, balance) VALUES
@@ -201,6 +203,8 @@ Query OK, 1 row affected (0.00 sec)
 > ==UPDATE users SET status = 0== 会把全表用户禁用。生产上执行前先用同条件 SELECT 确认行数,再开事务执行;大厂规范通常要求 UPDATE/DELETE 必须走审批 + 备份。
 
 ## 排序 · 分页 · 聚合:让数据开口说话
+
+**先讲概念：** ORDER BY 决定行的顺序，LIMIT 截取其中一段，聚合函数把多行压成一个值，GROUP BY 先分组再聚合。逻辑执行顺序是 FROM、WHERE、GROUP BY、HAVING、SELECT、ORDER BY、LIMIT。
 
 \`\`\`sql
 -- 按余额从高到低,取前 2 条(排行榜/分页的基础)
@@ -378,6 +382,8 @@ FROM users u LEFT JOIN orders o ON u.id = o.user_id;
 > 8.0 之前的查询缓存:SQL 完全相同才命中,而且**表里任何一行数据变了,这张表的所有缓存全部失效**。业务写多读少时命中率惨不忍睹,还有并发竞争 —— 所以 8.0 直接砍掉。面试主动提"8.0 移除查询缓存"是版本跟踪能力的加分项。
 
 ## 建立统一示例表(后面七章都用它)
+
+**先讲概念：** 订单表把一次交易拆成用户、金额、状态、时间等列，主键唯一标识一行，索引加速按用户或时间查找。后面讲索引和执行计划都以这张表为样本。
 
 \`\`\`sql
 CREATE TABLE t_order (
@@ -650,6 +656,8 @@ InnoDB 的表本身就是一棵按主键组织的 B+ 树 —— **索引即数�
 
 ## 回表与覆盖索引
 
+**先讲概念：** 二级索引的叶子节点存的是索引列加主键，不包含整行。查询若需要索引里没有的列，就要拿主键回聚簇索引再取一次，这叫回表；只查索引里有的列就是覆盖索引，可以避免回表。
+
 \`\`\`sql
 -- 回表查询:idx_user_id_create_time 里没有 amount,要回主键树取整行
 EXPLAIN SELECT * FROM t_order WHERE user_id = 1001;
@@ -892,6 +900,8 @@ id  select_type  table    type   possible_keys            key                   
 > 很多资料笼统说"范围查询右边的列失效",不准确:==user_id = 1001 AND create_time > 'x'== 中,user_id 等值定位后 create_time 仍继续参与范围定位(key_len=9 为证)。真正失效的是**范围列再右边**的列。
 
 ## 范围查询右侧失效(精确版)
+
+**先讲概念：** 联合索引按列顺序排列，遇到范围查询后，后面的列无法再用索引精确查找。user_id 用了大于，create_time 只能留在索引里做过滤，key_len 会明显变短。
 
 \`\`\`sql
 -- user_id 用了范围,create_time 无法参与定位:key_len 只剩 4
@@ -1249,6 +1259,8 @@ mrr_on  skip_scan_on
 
 ## 第一步:慢查询日志把慢 SQL 抓出来
 
+**先讲概念：** 慢查询日志记录执行时间超过阈值的 SQL，是优化的入口。先开日志、设阈值，再用 mysqldumpslow 或 pt-query-digest 聚合，找出次数多、总耗时高的语句。
+
 \`\`\`sql
 SET GLOBAL slow_query_log = ON;    -- 开慢日志
 SET GLOBAL long_query_time = 0.5;  -- 超过 500ms 记录
@@ -1271,6 +1283,8 @@ Count: 1284  Time=1.86s (2389s)  Lock=0.00s (0s)  Rows=18.2 (23369)
 一条 ORDER BY amount 的查询霸榜,下面就拿它当靶子。
 
 ## EXPLAIN 逐列解读(表格背诵版)
+
+**先讲概念：** EXPLAIN 显示优化器选定的访问路径：用哪个索引、扫描多少行、是否排序或建临时表。重点看 type、key、rows、Extra 四列，它们分别回答“怎么访问、用了谁、扫多少、额外做了什么”。
 
 \`\`\`sql
 EXPLAIN SELECT * FROM t_order WHERE user_id = 1001 AND create_time = '2026-06-01 10:00:00';
@@ -1321,6 +1335,8 @@ type 从好到坏:**system > const > eq_ref > ref > range > index > ALL**。生�
 > 它基于索引**基数(cardinality)的抽样统计**,不是精确数。统计信息太旧会导致优化器选错索引,生产上"同样的 SQL 今天突然不走索引",先执行 ==ANALYZE TABLE t_order== 重新采样。
 
 ## 实战:消灭一次 filesort
+
+**先讲概念：** filesort 是把结果放进排序缓冲区再排，不一定真的写磁盘。当 ORDER BY 的列能被索引顺序直接满足时，Extra 里就不会出现 Using filesort。
 
 \`\`\`sql
 EXPLAIN SELECT * FROM t_order WHERE user_id = 1001 ORDER BY amount DESC LIMIT 10;
@@ -1478,6 +1494,8 @@ u 全扫 100 行(小表驱动),o 每次按索引 ref 精确定位 —— 这就�
 
 ### Hash Join:8.0.18 的无索引等值 join
 
+**先讲概念：** Hash Join 先用小表建哈希表，再扫大表探测，适合没有索引的等值连接。MySQL 8.0.18 引入后，等值 join 不再只能靠嵌套循环。
+
 \`\`\`sql
 -- 明细表 t_order_item 漏给 order_id 建索引(真实生产事故:订单查详情越查越慢)
 EXPLAIN SELECT o.order_no, i.sku_id
@@ -1493,6 +1511,8 @@ id  select_type  table         type  possible_keys  key   key_len  ref   rows   
 原理一句话:**把驱动表整表读进 join buffer 构建哈希表,再扫被驱动表逐行探测哈希表,O(m+n) 一趟完成**,替代 BNL 的多趟扫描。要点:8.0.18 起无索引等值 join 自动走 Hash Join,8.0.20 彻底移除 BNL;8.0.20 起 Hash Join 也扩展到无等值条件、外连接、半连接与反连接等场景,具体以版本和执行计划为准;内存不够会分片落盘(spill)性能骤降 —— 所以结论不变:**等值 join 的关联列必须建索引**。
 
 ### ORDER BY:filesort 单路 vs 双路
+
+**先讲概念：** 单路排序把整行放进排序缓冲区，双路只放排序键和行指针、排完再回表取数据。max_length_for_sort_data 决定走哪条路；双路省内存，但要多一次回表。
 
 \`\`\`sql
 -- 走索引序:idx_user_id_amount (user_id, amount),等值前导 + 排序列正好接上
@@ -2156,6 +2176,8 @@ idx_user_id_create_time  RECORD     X,INSERT_INTENTION    WAITING      1008, 421
 
 ### 两个必背参数与 FOR UPDATE / FOR SHARE
 
+**先讲概念：** InnoDB 的行锁加在索引记录上，没有索引就会退化成锁全表。innodb_lock_wait_timeout 控制等锁时长，innodb_deadlock_detect 控制死锁检测；FOR UPDATE 加排他锁，FOR SHARE 加共享锁。
+
 \`\`\`sql
 SHOW VARIABLES LIKE 'innodb_lock_wait_timeout';
 SHOW STATUS LIKE 'Innodb_row_lock%';
@@ -2411,6 +2433,8 @@ public class BatchDeleteDemo {
 
 ### Online DDL:INSTANT 与 INPLACE
 
+**先讲概念：** Online DDL 尽量在不阻塞读写的情况下改表结构。INSTANT 只改元数据，几乎瞬间完成；INPLACE 要重建或排序数据，但仍允许并发 DML；COPY 则会锁表复制。
+
 \`\`\`sql
 -- 8.0.12+ 加列首选 INSTANT:只改元数据,秒级完成,不碰任何数据行
 ALTER TABLE t_order
@@ -2544,6 +2568,8 @@ public class SnowflakeId {
 
 ### 连接池 Druid 与 wait_timeout 断连
 
+**先讲概念：** 连接池里的连接可能被数据库的 wait_timeout 或中间件静默断开。要配置保活检测和最大存活时间，借出前先验活，避免把死连接交给业务。
+
 \`\`\`properties
 # Druid 生产参考配置
 initialSize=5
@@ -2588,6 +2614,8 @@ Query OK, 1 row affected (0.32 sec)
 异步复制像寄平信:主库写完 binlog 就返回,信丢没丢它不管。半同步是挂号信(至少一个从库签收),GTID 给每封信编了全球唯一号,并行复制则让收信方多窗口同时拆信。本节把这四件事一次说透。
 
 ### 半同步复制:至少一个从库确认
+
+**先讲概念：** 半同步复制要求至少一个从库确认收到日志，主库才向客户端提交成功。它在“主库宕机不丢数据”和“等待从库的延迟”之间取折中。
 
 \`\`\`sql
 -- 主库安装插件并开启(从库装 semisync_slave 并开启 rpl_semi_sync_slave_enabled)

@@ -1005,6 +1005,8 @@ Thymeleaf 的写法保留"模板"思路,但页面本身就是合法 HTML,浏览�
 > [!tip] 日常电脑现场 · 公司前台的两部外线电话
 > 每个员工要打外线,都去电信申请一条新线路、等师傅上门装机,打完再拆掉 —— 这就是"每次请求新建数据库连接"。现实做法是前台装两部常开的电话(连接池),谁要打电话就借用,说完挂机归还,下一个人接着用。线路是稀缺资源,复用才划算,但只有两部时,人多就得排队(等待超时)。
 ## JDBC 六步:MyBatis 的底座
+**先讲概念：** JDBC 是 Java 访问关系数据库的标准接口。一次查询固定六步：加载驱动、建连接、建语句、执行、读结果、关资源；连接是昂贵资源，生产环境要交给连接池管理。
+
 \`\`\`java JdbcDemo.java
 import java.sql.*;
 public class JdbcDemo {
@@ -1036,6 +1038,8 @@ public class JdbcDemo {
 | 5 处理结果 | 遍历行、按类型取值 | rs.next/getXxx | 列名写错、类型不匹配 |
 | 6 关闭 | 逆序释放资源 | close / try-with-resources | 只关 Connection 漏 ResultSet |
 ## SQL 注入:字符串拼接的代价
+**先讲概念：** SQL 注入的根源是把用户输入当成 SQL 语法的一部分拼接。输入里的引号和注释能改变原语句结构；用 PreparedStatement 占位符，让数据库先编译语句、再把输入当纯数据绑定。
+
 \`\`\`java VulnerableLogin.java
 public boolean login(Connection conn, String username, String password) throws Exception {
     String sql = "SELECT id, username FROM users WHERE username = '"
@@ -1085,6 +1089,8 @@ SQL = SELECT id, username FROM users WHERE username = ? AND password = ?
 > [!danger] 预编译不是"万能挡箭牌"
 > 表名、列名、ORDER BY 字段不能用 ? 占位,因为它们在编译期必须确定。这类结构成分只能用白名单枚举校验,绝不能直接拼用户输入。MyBatis 的 #{} 走 PreparedStatement 的 ?,是安全的;美元符占位是字符串拼接,只允许白名单场景。这条红线,第 5 章模块已经用事故演示过。
 ## 事务:一组操作要么全成,要么全败
+**先讲概念：** 事务是一组要么全部成功、要么全部回滚的操作，遵守 ACID。转账要先扣款再入账，两步必须放在同一事务；并发时还要靠行锁或条件更新防止丢失更新。
+
 \`\`\`java AccountDao.java
 public void transfer(long fromId, long toId, BigDecimal amount) throws SQLException {
     String debit = "UPDATE account SET balance = balance - ? WHERE id = ? AND balance >= ?";

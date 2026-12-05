@@ -918,6 +918,8 @@ IPv6 地址 128 位,写成 8 组 4 位十六进制,例如 \`2001:0db8:85a3:0000:
 
 ### 第一斧 ping:先确认"人和路"
 
+**先讲概念：** 排障要先分层：物理链路和路由通不通，用 ICMP 回显判断。ping 能通只说明网络层可达，不代表端口和 HTTP 服务正常；不通也要区分超时、丢包还是域名解析失败。
+
 \`\`\`shell
 ping -c 4 api.example.com
 \`\`\`
@@ -937,6 +939,8 @@ rtt min/avg/max/mdev = 12.1/12.3/12.6/0.2 ms
 能 ping 通说明两件事:DNS 解析出了 IP,IP 层往返正常。丢包率大于 0 且 RTT 抖动大,才说明链路质量有问题;RTT 稳定但很大,通常是物理距离。**很多云主机默认禁 ICMP**,ping 不通别急着报网络故障,直接进第二斧。
 
 ### 第二斧 nc / telnet:端口有没有人接
+
+**先讲概念：** 端口探测确认目标主机上有没有进程在监听某个端口。nc -z 只做连接尝试，成功说明 TCP 三次握手能完成；失败则可能是服务没起、防火墙拦截或地址写错。
 
 \`\`\`shell
 nc -zv -w 3 api.example.com 443
@@ -962,6 +966,8 @@ nc: connect to 10.0.0.8 port 8080 (tcp) failed: Connection refused
 \`telnet host port\` 也能做同样的事,只是很多新系统不再预装;\`nc\` 更适合脚本化。容器环境里如果没有 \`nc\`,可以用 \`bash -c 'cat < /dev/tcp/host/port'\` 探测 —— 但注意这是 bash 特性,zsh 不一定支持。
 
 ### 第三斧 curl -v:HTTP 层卡在哪
+
+**先讲概念：** HTTP 层排障要看一次请求卡在哪个阶段：DNS 解析、TCP 连接、TLS 握手、等待首字节还是传输。curl 的 -w 把这些阶段拆成时间指标，-v 则打印请求与响应头。
 
 \`\`\`shell
 curl -v -m 5 -o /dev/null -w 'dns=%{time_namelookup} connect=%{time_connect} tls=%{time_appconnect} ttfb=%{time_starttransfer} total=%{time_total}\\n' https://api.example.com/health
@@ -989,6 +995,8 @@ dns=0.011 connect=0.042 tls=0.098 ttfb=0.152 total=0.153
 读法:DNS 11ms,TCP 31ms,TLS 56ms,服务端首字节 54ms。**如果卡在 connect,是网络或防火墙;卡在 tls,是证书或握手;ttfb 很大,是后端慢。** \`-m 5\` 是总时限,防止命令本身挂死;\`-o /dev/null\` 丢弃 body,只看时序。
 
 ### 第四斧 tcpdump:让证据说话
+
+**先讲概念：** 抓包是在网卡上复制真实往返的数据包，用时间戳、标志位和序列号还原一次会话。先限定接口、主机和端口，避免抓出巨量无关流量。
 
 \`\`\`shell
 sudo tcpdump -i eth0 -nn 'tcp port 8080 and host 10.0.0.12' -c 20

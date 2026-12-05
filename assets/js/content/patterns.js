@@ -281,6 +281,8 @@ public class Cashier {
 
 ## 单一职责 SRP:一个类只有一个变化理由
 
+**先讲概念：** 单一职责是一个类只对一件事负责，也就是只有一个让它变化的原因。判断标准不是方法多少，而是需求变化时，这个类会不会因为两个不相关的理由被修改。
+
 \`\`\`java
 // 反面:算薪与发邮件混在一个类,任何一侧改动都要回归整个类
 class Employee {
@@ -367,6 +369,8 @@ public class DipDemo {
 \`\`\`
 
 ## 接口隔离 ISP:别逼实现类吃胖接口
+
+**先讲概念：** 接口隔离是让接口小而专，调用方只依赖自己真正用到的方法。胖接口会逼实现类写一堆空方法，也让调用方被迫跟着无关的变化重新编译。
 
 \`\`\`java
 interface Workable { void work(); }
@@ -1883,6 +1887,8 @@ public class VisitorDemo {
 
 ## IoC 容器 = 工厂 + 单例注册表
 
+**先讲概念：** IoC 容器可以看成“工厂加单例注册表”：工厂负责按配置创建对象，注册表缓存单例并管理生命周期。调用方只声明需要什么，不再自己 new。
+
 \`\`\`java
 // Spring 环境:AppConfig 是配置类,UserService 是普通 Bean
 org.springframework.context.ApplicationContext ctx =
@@ -1917,6 +1923,8 @@ Spring Boot 2.x+ 默认 proxyTargetClass=true → 全部走 CGLIB
 > 同类中 methodA() 内部调 this.methodB(),走的是 **this 原始对象**,不经过代理 → B 上的 @Transactional/@Async 全部失效。解法:注入自身代理(self 字段)、AopContext.currentProxy(),或把 B 挪到另一个 Bean。"为什么事务失效"十有八九能追到这一条。
 
 ## 事件监听 = 观察者
+
+**先讲概念：** Spring 的事件监听把观察者模式落地：ApplicationEventPublisher 是主题，ApplicationListener 或 @EventListener 是观察者，容器负责维护订阅关系并在发布时逐个调用。
 
 \`\`\`java
 // 定义事件、监听事件(Spring 环境)

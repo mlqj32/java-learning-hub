@@ -270,6 +270,8 @@ JVM 把这些活接了过去:
 
 ### 经典考题:初始化顺序陷阱
 
+**先讲概念：** 类初始化时，静态字段按源码顺序赋值，构造器也在其中执行。若静态字段先 new 了本类，构造器读到的后续静态字段还是默认值；记住“按顺序、只一次”，就不会被输出顺序骗到。
+
 \`\`\`java
 public class ClinitOrder {
     static ClinitOrder instance = new ClinitOrder();  // ① 先执行:构造器里 count 从默认值 0 自增为 1
@@ -403,6 +405,8 @@ jdk.internal.loader.ClassLoaders$AppClassLoader@5e2de80c
 \`\`\`
 
 ## 打破双亲委派实战:可重载的类加载器
+
+**先讲概念：** 双亲委派让类加载先问父加载器，保证核心类不被随意替换。自定义加载器重写 loadClass 或 findClass，就能优先从自己的目录加载同名类，实现热替换或隔离，这也是面试常问的破派方式。
 
 \`\`\`java
 import java.nio.file.*;
@@ -788,6 +792,8 @@ new 对象
 
 ### intern() 实验:同一行代码,两个时代两种答案
 
+**先讲概念：** intern 会去字符串常量池找内容相同的字符串，有就返回池中引用，没有就把当前引用放进去。JDK 7 起池移到堆里，行为与 JDK 6 不同，所以同一行代码在两个版本可能给出不同答案。
+
 \`\`\`java
 public class InternAcrossJdk {
     public static void main(String[] args) {
@@ -872,6 +878,8 @@ directBuf 读出: 42
 | 典型 OOM | Java heap space | Direct buffer memory(第 8 章) |
 
 ### 实测:BIO 与 NIO 文件拷贝差在哪
+
+**先讲概念：** 文件拷贝的本质是把字节从内核缓冲区搬到用户缓冲区再写回。BIO 用普通流加数组缓冲，NIO 用 Channel 加 ByteBuffer 和 transferTo，减少用户态与内核态之间的来回拷贝。
 
 \`\`\`java
 import java.io.IOException;
@@ -999,6 +1007,8 @@ Mark Word 64 位复用设计(synchronized 锁升级就在这块空间上做文�
 | GC 标记 | 空(被 GC 复用) | 11 |
 
 ### 算一算:new Object() 占 16 字节
+
+**先讲概念：** 对象在堆里由对象头、实例数据和对齐填充组成。64 位 JVM 开启指针压缩后，对象头占 12 字节，空对象的实例数据为 0，再补 4 字节对齐到 8 的倍数，所以是 16 字节。
 
 \`\`\`java
 // pom.xml 引入 org.openjdk.jol:jol-core:0.17,一行看穿对象布局
@@ -1548,6 +1558,8 @@ void postWriteBarrier(Object owner, Object newValue) {  // CMS/卡表用
 
 ### 20 行代码复现一次漏标
 
+**先讲概念：** 三色标记把对象分为白、灰、黑：白是未访问，灰是待扫描，黑是扫描完。并发标记时若应用线程把黑色对象新指向白色对象，又删掉灰色到白色的引用，白色对象会被漏标，需要写屏障或增量更新补救。
+
 \`\`\`java
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -1835,6 +1847,8 @@ java -Xms16g -Xmx16g -XX:+UseZGC -XX:+ZGenerational -jar app.jar
 
 ### 开启 GC 日志:JDK17 一条参数
 
+**先讲概念：** GC 日志记录每次收集的原因、代际、耗时和前后容量，是判断收集器行为的直接证据。JDK 9 起用 -Xlog 统一配置，按标签选择输出内容，再把日志落盘供事后分析。
+
 \`\`\`shell
 # JDK9+ 统一日志 = 标签[+子标签]:级别 + 装饰器 + 输出目标
 java -Xlog:gc* -jar app.jar                          # 全量打到控制台,本地先这么看
@@ -1981,6 +1995,8 @@ java -Xms4g -Xmx4g -Xss1m \\
 > 它不是"元空间初始大小",而是**触发元空间扩容(连带一次 Full GC)的水位线**。默认很小,不设置时应用启动后可能连续几次 Full GC 一路扩容。生产经验:设 256m 以上,让应用平稳度过启动期。
 
 ## 命令行四剑客:jps / jstat / jmap / jstack
+
+**先讲概念：** JVM 排障工具各有分工：jps 找进程，jstat 看 GC 与内存统计，jmap 看对象直方图和堆转储，jstack 看线程栈。先用轻量的统计定位方向，再抓代价更高的现场。
 
 \`\`\`shell
 jps -l                    # 1. 先找到目标进程
@@ -2275,6 +2291,8 @@ c.createStatement().execute(sql);   // ④ 未 close,查连接池/netstat
 
 ### ThreadLocal 泄漏:最常考的一个
 
+**先讲概念：** ThreadLocal 的值挂在 Thread 自己的 Map 上，key 是弱引用，value 是强引用。线程池里的线程长期存活，若用完不 remove，key 被回收后 value 仍被线程持有，就形成泄漏。
+
 \`\`\`java
 public class ThreadLocalLeak {
     static ThreadLocal<byte[]> cache = new ThreadLocal<>();
@@ -2300,6 +2318,8 @@ public class ThreadLocalLeak {
 原理:ThreadLocalMap 的 Entry 里,key 是弱引用(ThreadLocal 对象本身可被回收变 null),**value 是强引用**;线程不死 → Entry 一直可达 → value 永远泄漏。规范写法:==finally { cache.remove(); }==。
 
 ### static 集合泄漏的最小复现
+
+**先讲概念：** 静态集合的生命周期与类加载器相同，放进去的对象不会因为“没人用”而被回收。不断往静态 List 里加东西，就是最直观的泄漏复现。
 
 \`\`\`java
 import java.util.ArrayList;
@@ -2331,6 +2351,8 @@ public class StaticLeak {
 > 自己用 Map/List 做缓存 = 自己管理淘汰策略 = 大概率忘。生产一律用 ==Caffeine==(maximumSize + expireAfterWrite),语义清晰还自带命中率统计。
 
 ## dump 分析:泄漏现场的"黑匣子"
+
+**先讲概念：** 堆转储是某一时刻所有对象的快照，包含类型、大小和引用关系。OOM 时自动 dump 能保留现场；分析时先用直方图找数量或占用异常的类，再顺着引用链找是谁抓着不放。
 
 \`\`\`shell
 # 生产标配:OOM 自动 dump,事后有现场
@@ -2365,6 +2387,8 @@ MAT(Memory Analyzer Tool)四步定位法:
 > dump 分析的核心动作只有一个:**从可疑大对象出发,找到通往 GC Root 的引用路径**,路径上那个 static 字段、ThreadLocal 或监听器就是泄漏点。MAT / JProfiler / arthas 的 vmtool 都能干这件事。
 
 ## 线上 CPU 飙高:五步定位法(必背命令链)
+
+**先讲概念：** CPU 飙高先分清是进程还是线程：top 找进程，top -Hp 找线程，再把线程号转成十六进制，去 jstack 输出里搜 nid。找到栈顶方法，就知道它在忙什么。
 
 \`\`\`shell
 top -c                                   # 1. 找到最耗 CPU 的 Java 进程 pid
@@ -2404,6 +2428,8 @@ unable to create native thread → 线程数爆了,查线程池配置与线程�
 > 它表示"GC 快把 CPU 烧完了仍救不回内存",是堆泄漏的另一种报错形态,处理方式与 Java heap space 完全相同 —— 别被名字骗去调 GC 参数。
 
 ## 元空间溢出实战案例
+
+**先讲概念：** 元空间存类的元数据，类加载得多、卸载得少就会持续上涨。用 CGLIB 不停生成新类且不缓存，很快能把 MaxMetaspaceSize 撑爆，异常信息会直接指出元空间不足。
 
 \`\`\`java
 // 用 CGLIB 不带缓存地疯狂生成类,模拟类元数据膨胀(-XX:MaxMetaspaceSize=32m)

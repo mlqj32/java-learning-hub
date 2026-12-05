@@ -452,6 +452,8 @@ JDK 早期给过一套 java.util.Observable / Observer,Java 9 起已标记为废
 
 ### Spring 里的观察者:ApplicationEvent
 
+**先讲概念：** 观察者模式让主题状态变化时自动通知一组订阅者，主题只依赖抽象的观察者接口。Spring 的 ApplicationEvent 就是进程内实现：发布事件，监听器被动接收。
+
 \`\`\`java
 // 1) 事件:携带发布者与业务数据
 public class OrderPaidEvent extends ApplicationEvent {

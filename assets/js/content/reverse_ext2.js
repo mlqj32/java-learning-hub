@@ -98,6 +98,8 @@ JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM *vm, void *reserved) {
 > 一条命令:\`nm -D libxxx.so | grep Java_\`。有就是静态;没有但导出了 \`JNI_OnLoad\`、反汇编里又调用 \`RegisterNatives\`,基本是动态。==静态注册是"名字即地图",动态注册是"指针藏在数据表里"==,后者要做的是找到那张表:64 位下按 24 字节一项解析 \`JNINativeMethod\`,能一次拿到所有 native 入口。
 
 ## so 文件解剖:ELF for ARM64
+**先讲概念：** so 是 Android 的 native 共享库，本质是 ELF 文件，只是目标架构是 ARM。先看 ELF 头和节区，确认指令集与导出符号，再决定用哪种反汇编器。
+
 \`\`\`shell
 file libnative-lib.so
 readelf -h libnative-lib.so | grep -E "Magic|Type|Machine"

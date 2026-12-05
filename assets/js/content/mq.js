@@ -216,6 +216,8 @@ Producer ──(rk=refund.done)──> 无匹配 binding → 消息被直接丢�
 
 ## Spring AMQP:声明、发送、消费三板斧
 
+**先讲概念：** Spring AMQP 把 RabbitMQ 的操作封装成三个角色：声明队列与交换机、用 RabbitTemplate 发送、用 @RabbitListener 消费。配置里写连接信息，业务代码只关心消息内容。
+
 \`\`\`yml application.yml
 spring:
   rabbitmq:
@@ -441,6 +443,8 @@ order.queue   lazy  1850000   1850000
 
 ### 优先级队列:VIP 任务插队
 
+**先讲概念：** 优先级队列让高优先级消息先被消费。RabbitMQ 用 x-max-priority 声明队列，发送时给消息设 priority；只有消息在队列里堆积时，排序才有意义。
+
 \`\`\`java
 @Bean
 public Queue taskQueue() {
@@ -633,6 +637,8 @@ send(order-1002, CREATED) -> partition 0   # 不同 key 可并行
 \`\`\`
 
 ## Spring Kafka 实战:可靠的生产与消费
+
+**先讲概念：** Spring Kafka 用 KafkaTemplate 发送、@KafkaListener 消费，配置里指定序列化器、消费者组和偏移量提交方式。可靠性的关键在确认与提交的时机。
 
 \`\`\`yml application.yml
 spring:
@@ -909,6 +915,8 @@ LAG = LEO - 已提交位点(21 条);注意日志尾部可能有 21 条已写入�
 
 ## 生产端不丢:同步确认 + 失败重试 + 兜底记录
 
+**先讲概念：** 生产端不丢要三步：同步等待 broker 确认、失败重试、仍失败就落本地库兜底。只发不确认，网络抖动时消息就会静默消失。
+
 \`\`\`java ReliableProducer.java
 // kafka 与 failureLog 均由构造注入,import 与字段声明略
 public void send(String topic, String key, String value) {
@@ -935,6 +943,8 @@ public void send(String topic, String key, String value) {
 - **RabbitMQ**:交换机、队列、消息**三者都要持久化** + 消费端手动 ack,缺一不可。
 
 ## 消费端不丢:关闭自动提交,处理完再确认
+
+**先讲概念：** 消费端不丢的核心是“处理完再确认”。关闭自动提交，业务成功后再 ack；失败则 nack 或重试，避免业务还没做完消息就被标记为已消费。
 
 \`\`\`java ManualAckConsumer.java
 // RabbitMQ:成功 basicAck,失败 basicNack 转死信(不重回队列)
@@ -1020,6 +1030,8 @@ public void onMessage(ConsumerRecord<String, String> record, Acknowledgment ack)
 \`\`\`
 
 ## 消息积压:急救 SOP
+
+**先讲概念：** 积压是生产速度长期大于消费速度。急救先看消费者是否卡住、分区是否倾斜，再临时扩容消费者或分流；根本解决要靠容量评估与限流。
 
 \`\`\`shell
 # 第一步:看 lag(积压量),确定严重程度

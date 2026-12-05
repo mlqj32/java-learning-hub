@@ -438,6 +438,8 @@ screenY = (1 - ndc.y) / 2 * 屏幕高
 
 ## javap:JDK 自带的"透视镜"
 
+**先讲概念：** javap 是 JDK 自带的字节码反汇编器，把 class 文件里的常量池、方法表和指令打印出来。它不还原源码，但能精确看到编译器到底生成了什么。
+
 \`\`\`java
 public class Calc {
     public int add(int a, int b) {
@@ -611,6 +613,8 @@ public class ShellClassLoader extends ClassLoader {
 
 ## APK 就是个 ZIP
 
+**先讲概念：** APK 本质是一个 ZIP 归档，里面按约定放着 classes.dex、资源、清单和签名。解包只是换一种方式看目录结构，不代表已经理解程序逻辑。
+
 \`\`\`shell
 unzip -l app.apk | head -12
 \`\`\`
@@ -678,6 +682,8 @@ YourActivity.smali       ← 可读的汇编文本
 
 ## 实操:定位"金币"逻辑(教学示例)
 
+**先讲概念：** 定位逻辑是静态分析里的“从现象找代码”：先在资源或字符串里找到界面提示，再反查引用它的 Smali 方法，最后确认数值从哪里来。全程只读样本。
+
 \`\`\`shell
 # ① 全局搜索关键词(文案/字段名/接口路径)
 grep -rn "coin" out/smali --include=*.smali | head -5
@@ -703,6 +709,8 @@ out/smali/com/game/ShopActivity.smali:88:    const/4 v1, 0x0        # 0 = 未购
 > 三个高频原因:① **签名变了** —— 有签名校验的 App 会自杀式退出;② 寄存器数不对 —— smali 的 .registers 声明与指令用到的寄存器必须匹配;③ 改了资源 ID 引用 —— arsc 与 R.java 对应关系被破坏。
 
 ## 重打包三件套:build → align → sign
+
+**先讲概念：** 重打包是把修改后的 Smali 重新编译、对齐、签名成可安装的 APK。build 生成未签名包，zipalign 对齐，apksigner 签名，三步缺一不可。
 
 \`\`\`shell
 # ① 重新编译(资源 + smali → apk)

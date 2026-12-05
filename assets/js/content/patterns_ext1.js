@@ -1311,6 +1311,8 @@ public class DecoratorDemo {
 
 ### JDK 里的装饰器:IO 流
 
+**先讲概念：** 装饰器在不改原类的前提下，通过包装对象层层附加行为，每层都实现同一接口。JDK 的 IO 流就是典型：FileInputStream 负责字节源，BufferedInputStream 负责缓冲。
+
 \`\`\`java
 import java.io.BufferedInputStream;
 import java.io.BufferedReader;

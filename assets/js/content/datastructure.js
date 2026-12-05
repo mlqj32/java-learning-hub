@@ -339,6 +339,8 @@ arr[6] 地址 = 0x1018
 
 ### 手撕:反转单链表(迭代 + 递归)
 
+**先讲概念：** 链表每个节点只保存值和下一个节点的引用，改指向就能重排。反转的核心是三个指针：pre 记住已反转部分，cur 是当前节点，next 暂存剩余部分，防止断链。
+
 \`\`\`java ReverseList.java
 public class ReverseList {
     static class Node {
@@ -417,6 +419,8 @@ public class ReverseList {
 
 ### 快慢指针:判环与找环入口
 
+**先讲概念：** 快慢指针让两个指针以不同速度走同一条链表。若存在环，快的终会追上慢的；要找准入口，再利用“从头节点与相遇点同速前进，必在入口相遇”的结论。
+
 \`\`\`java CycleDetect.java
 public class CycleDetect {
     static class Node {
@@ -475,6 +479,8 @@ public class CycleDetect {
 
 ### 手撕:括号匹配
 
+**先讲概念：** 括号匹配利用栈的后进先出：遇到左括号压栈，遇到右括号就弹栈核对。只有每一步都配对成功、最后栈为空，整个串才合法。
+
 \`\`\`java BracketMatch.java
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -510,6 +516,8 @@ public class BracketMatch {
 **思路**:遇到左括号,把“它期待的右括号”压栈;遇到右括号,栈顶必须和它相同,否则不匹配;扫描结束栈必须为空。时间 O(n),空间 O(n)。这个“压期待值”的技巧比“压左括号再判断类型”少一层 if,也更不容易错。
 
 ### 单调栈:下一个更大元素
+
+**先讲概念：** 单调栈维护一个从栈底到栈顶单调的序列，用来找每个元素左右第一个更大或更小的值。每个元素最多进栈、出栈一次，所以整体是线性的。
 
 \`\`\`java NextGreater.java
 import java.util.ArrayDeque;
@@ -615,6 +623,8 @@ public class CircularQueue {
 **双端队列(Deque)** 两端都能进出,==offerFirst / offerLast / pollFirst / pollLast== 四个方法就是它的全部;ArrayDeque 同时实现了 Deque,所以既能当栈也能当队列。**优先队列(PriorityQueue)** 不看入队顺序,每次出队的是优先级最高(或最低)的元素,底层是二叉堆 —— 它属于下一章的“树”,这里先记住结论:**普通排队用 Queue,按优先级出队用 PriorityQueue**。
 
 ### 手撕:用两个栈实现队列
+
+**先讲概念：** 队列先进先出，栈后进先出。用两个栈分工：一个只负责入队，一个只负责出队；出队栈空了，就把入队栈整体倒过去，顺序正好翻正。
 
 \`\`\`java TwoStackQueue.java
 import java.util.ArrayDeque;
@@ -1831,6 +1841,8 @@ pwwkew -> 3
 
 ### 爬楼梯:最简单的 DP
 
+**先讲概念：** 动态规划把大问题拆成重叠子问题，先算小规模，再用地推关系推出大规模。爬楼梯的状态是“到第 n 阶有几种走法”，它只依赖前两阶，所以两个变量就够。
+
 \`\`\`java ClimbStairs.java
 public class ClimbStairs {
     static int climb(int n) {
@@ -1875,6 +1887,8 @@ n=10 共 89 种走法
 以物品 (w,v) = (1,2)、(2,3)、(3,4)、容量 4 为例,最终 dp[4]=6(选 1+3)。倒序遍历时,dp[j-w] 还是“上一轮物品”的状态,不会把当前物品重复计入;正序则会读到本轮刚更新的值,相当于物品无限件。
 
 ### 最长递增子序列:LIS
+
+**先讲概念：** 最长递增子序列不要求连续，只要求相对顺序。定义 dp[i] 为以第 i 个元素结尾的最长长度，就能从所有更小且更靠前的元素转移过来；答案取所有 dp 的最大值。
 
 \`\`\`java Lis.java
 import java.util.Arrays;

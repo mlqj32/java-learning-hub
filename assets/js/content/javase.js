@@ -98,6 +98,8 @@ public class TypeTrap {
 
 ## 运算符:i++、整除与短路
 
+**先讲概念：** 运算符是对值做计算或比较的符号。读表达式先看优先级，再看类型：整数相除会丢掉小数，&& 和 || 还会短路，右边的表达式可能根本不执行。自增写在变量前后，取值时机也不同。
+
 \`\`\`java
 public class OperatorTrap {
     public static void main(String[] args) {
@@ -133,6 +135,8 @@ false
 
 ## 流程控制:switch 的进化
 
+**先讲概念：** switch 是按一个值跳转到对应分支的选择结构，比一长串 if-else 更清楚。老式写法要自己写 break，否则会继续往下穿透；箭头写法不会穿透，还能直接作为表达式返回值。
+
 \`\`\`java
 public class SwitchDemo {
     public static void main(String[] args) {
@@ -155,6 +159,8 @@ public class SwitchDemo {
 传统 switch 的两个考点:① 条件支持 byte/short/char/int、包装类、枚举与 String(**不支持 long/float/boolean**);② 无 break 会**穿透**(fall-through),继续执行下一个 case 的语句体。
 
 ## 数组与排序
+
+**先讲概念：** 数组是长度固定、元素类型相同的一段连续空间，下标从 0 开始。排序就是按比较规则重新排列元素；先想清楚“谁和谁比、什么时候交换”，再看代码怎么写。
 
 \`\`\`java
 import java.util.Arrays;
@@ -420,6 +426,8 @@ public class Account {
 
 ## 继承:初始化顺序(必考默写)
 
+**先讲概念：** 子类对象构造时一定先完成父类的初始化，再轮到自己。顺序是：父类静态成员、子类静态成员、父类实例字段与构造器、子类实例字段与构造器；静态部分只执行一次。
+
 \`\`\`java
 public class InitOrder {
     public static void main(String[] args) {
@@ -458,6 +466,8 @@ class Child extends Parent {
 > Java 只有**单继承**(一个直接父类),横向复用靠接口;String、Integer 等 final 类不可被继承。所有类的祖先都是 ==java.lang.Object==,它定义的 equals/hashCode/toString 等 11 个方法是String 与 API 章的主角。
 
 ## 多态:编译看左,运行看右
+
+**先讲概念：** 多态是同一个父类引用在运行时指向不同子类对象，调用被重写的方法时执行子类版本。口诀“编译看左边，运行看右边”说的就是：能调哪些方法由引用类型决定，真正执行哪份代码由对象类型决定。
 
 \`\`\`java
 public class Polymorphism {
@@ -512,6 +522,8 @@ Animal
 > 同时有 ==call(String)== 与 ==call(Integer)== 时,==call(null)== **编译报错**(二义性);只有 ==call(Object)== 与 ==call(String)== 时,null 匹配**最具体**的 String 版本。重载分派只看**编译期**的参数静态类型,与运行期对象无关。
 
 ## 组合优于继承
+
+**先讲概念：** 组合是“我持有另一个对象，把活交给它做”，继承是“我是一种父类”。组合只暴露需要的能力，耦合更低；只有替换关系真的成立时才用继承，否则优先组合。
 
 \`\`\`java
 import java.util.ArrayList;
@@ -677,6 +689,8 @@ true
 
 ## equals / hashCode:Object 契约(必考)
 
+**先讲概念：** equals 判断两个对象内容是否相等，hashCode 是内容对应的整数摘要。二者必须保持一致：equals 相等则 hashCode 必须相等，否则对象放进 HashMap 会落到不同的桶里，明明相等却找不到。
+
 \`\`\`java
 import java.util.Objects;
 
@@ -800,6 +814,8 @@ public class ConcatDemo {
 结论:**大量循环追加优先使用同一个 StringBuilder;少量单行拼接优先考虑可读性;StringBuffer 的方法带 synchronized,单线程场景通常选 StringBuilder**。正式性能评估需要在目标 JDK 上用 JMH 等工具做预热和多轮测量。
 
 ## 日期时间:java.time(JDK 8+)
+
+**先讲概念：** java.time 用不可变对象表示时间，任何“修改”都会返回新对象。LocalDate 只有日期，LocalDateTime 带时间但没有时区，Instant 是时间轴上的瞬间；格式化和解析交给 DateTimeFormatter。
 
 \`\`\`java
 import java.time.LocalDate;
@@ -1187,6 +1203,8 @@ Throwable
 
 ## finally 执行顺序:两道经典陷阱题
 
+**先讲概念：** finally 是无论是否抛异常都要执行的收尾块，通常用来释放资源。它如果自己 return 或抛异常，会覆盖 try 里的返回值或原异常，这正是陷阱题的考点。
+
 \`\`\`java
 public class FinallyTrap {
     public static void main(String[] args) {
@@ -1259,6 +1277,8 @@ f()=2  g()=1
 
 ## try-with-resources:关闭资源的标准姿势
 
+**先讲概念：** try-with-resources 把关闭资源交给编译器：只要资源实现了 AutoCloseable，离开 try 时就会按创建的逆序自动 close，即使中途抛异常也不会漏。它替代了手写 finally 里的判空与嵌套。
+
 \`\`\`java
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -1289,6 +1309,8 @@ HELLO
 原理:编译器把 try(...) 里的资源生成 ==finally { close(); }== 字节码,并把 close 抛出的异常用 ==addSuppressed== 挂到主异常上,**主异常不被掩盖**(手写 finally 做不到这一点)。要求资源实现 ==AutoCloseable==。
 
 ## 自定义异常实战
+
+**先讲概念：** 自定义异常是用业务语义命名的异常类型，通常继承 RuntimeException，表示调用方不必强制捕获。它把错误码和提示封装在一起，让上层能统一识别和处理某类业务失败。
 
 \`\`\`java
 // 三个文件:BizException.java / OrderService.java / BizDemo.java
@@ -1498,6 +1520,8 @@ Runnable ok = () -> System.out.println(limit); // 正例:声明后不再赋值
 
 ## 枚举:JVM 级单例
 
+**先讲概念：** 枚举是一组固定常量的类型，每个常量都是这个类唯一的实例，由 JVM 保证只创建一次。因此枚举天然适合做状态、类型和单例，还能附带字段与方法。
+
 \`\`\`java
 public enum OrderStatus {
     WAIT_PAY("待支付"),
@@ -1540,6 +1564,8 @@ WAIT_PAY PAID CLOSED
 > 枚举可以 ==implements== 接口,甚至让每个常量各自重写抽象方法(常量级多态,策略模式的极简形态)。枚举做 key 时用 ==EnumMap/EnumSet==:内部就是数组,比 HashMap 快得多也省得多。
 
 ## record:不可变数据载体(JDK 16+)
+
+**先讲概念：** record 是声明只读数据载体的简写：字段、构造器、访问器、equals、hashCode、toString 都由编译器生成。它适合传值，不适合需要可变状态或继承体系的对象。
 
 \`\`\`java
 public record Point(int x, int y) {
@@ -1596,6 +1622,8 @@ record 自动生成:private final 字段、全参构造器、访问器 x()/y()(*
 
 ## 泛型:编译期的契约,运行期的擦除
 
+**先讲概念：** 泛型让容器和方法的类型在编译期就被检查，避免运行时强转出错。它主要靠类型擦除实现：编译后类型参数被替换成上界，所以运行期拿不到具体类型，也不能 new 一个 T。
+
 \`\`\`java
 import java.util.ArrayList;
 import java.util.List;
@@ -1631,6 +1659,8 @@ true
 
 ## 注解:贴在代码上的元数据
 
+**先讲概念：** 注解是贴在类、方法、字段上的元数据，本身不改变程序行为，需要由编译器或框架读取后才生效。先分清“声明注解”和“处理注解”两件事，后者才决定它的实际作用。
+
 \`\`\`java
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
@@ -1657,6 +1687,8 @@ public @interface Route {
 > ==@Override== 是 SOURCE 级,编译完就没了,只帮编译器查错;==@Autowired== 能注入,是因为 Spring 在**运行期用反射读了它**。记住这句话:**注解是标签,反射是扫描仪,业务逻辑全在扫描仪里**——面试说这句,后面所有框架问题都有了统一坐标系。
 
 ## 反射:框架的发动机
+
+**先讲概念：** 反射是在运行时检查并操作类：拿到 Class 对象后，可以创建实例、读字段、调方法。框架靠它实现配置驱动，代价是绕过编译期检查、性能更差，还会让代码更难追踪。
 
 \`\`\`java
 import java.lang.reflect.Field;
@@ -1718,6 +1750,8 @@ AOP:      JDK 动态代理/CGLIB 包一层代理对象,方法调用转发进切�
 SPI(Service Provider Interface)是 JDK 内置的**服务发现机制**,解决"框架定义接口、第三方提供实现,框架如何在运行期找到这些实现类"的问题:实现方只需把实现类全限定名写进 ==META-INF/services/接口全限定名== 的文件,调用方用 **ServiceLoader** 一行代码即可发现并实例化全部实现——**调用方只依赖接口,不依赖任何实现类**,新增实现不用改一行调用代码。
 
 ### 完整可运行示例
+
+**先讲概念：** 把泛型、注解、反射放在一起，就能搭出一个最小的注解驱动流程：扫描类、读注解、按注解创建并调用。下面的示例把这三步连成一条能直接运行的链，重点看每一步交接了什么信息。
 
 \`\`\`java spi/Robot.java
 package spi;
@@ -1945,6 +1979,8 @@ Vector / Hashtable 是 1.0 遗留的**全方法 synchronized** 老古董,锁粒�
 
 ## ArrayList 源码:懒初始化与 1.5 倍扩容
 
+**先讲概念：** ArrayList 底层是一个可以扩容的 Object 数组。它先懒初始化，第一次 add 才分配容量；装不下时按约 1.5 倍扩容并复制旧元素，所以扩容附近的那次插入会明显变慢。
+
 \`\`\`java
 // 源码摘录(JDK 17,教学化简,仅供阅读)
 public class ArrayList<E> {
@@ -1979,6 +2015,8 @@ public class ArrayList<E> {
 
 ## LinkedList:双向链表,随机访问靠折半
 
+**先讲概念：** LinkedList 是双向链表，每个节点记住前驱和后继。按下标访问时它从离目标更近的一端开始走，所以源码里的 node(index) 会先比较 index 与 size 的一半，再决定从头还是从尾找。
+
 \`\`\`java
 // 源码摘录(JDK 17,有删减)
 public class LinkedList<E> {
@@ -2009,6 +2047,8 @@ public class LinkedList<E> {
 ==get(i)== 不是链表的天然能力:JDK 做了**折半优化**(从较近的一端走),但渐进复杂度仍是 O(n)。所谓"LinkedList 查询慢",慢就慢在这。
 
 ## 谁快?跑个分(打破"链表插入快"的迷信)
+
+**先讲概念：** 复杂度只描述增长趋势，常数项和缓存友好度会改变实测结果。链表插入虽说是 O(1)，但先按下标找到位置仍是 O(n)，节点又分散在内存里，顺序遍历通常比数组慢。
 
 \`\`\`java
 import java.util.ArrayList;
@@ -2081,6 +2121,8 @@ public class SetDemo {
 > ==HashSet.add== 先用 ==hashCode== 定桶,再用 ==equals== 判重。只重写 equals 不重写 hashCode(或不重写任一)→ 去重失效,这是String 与 API 章 Object 契约的落地现场。TreeSet 则不用 hashCode,靠 ==compareTo== 判重:**compareTo 返回 0 就当重复**,与 equals 不一致时会出现"对象不相等却加不进去"的诡异现象。
 
 ## fail-fast:迭代时改集合必炸
+
+**先讲概念：** fail-fast 是集合在结构被意外修改时尽快报错的自检机制。迭代器记录一个修改次数，发现它和集合当前值不一致就抛 ConcurrentModificationException，避免继续给出自相矛盾的结果。
 
 \`\`\`java
 import java.util.ArrayList;
@@ -2492,6 +2534,8 @@ HashMap.size=1
 
 ## 为什么容量必须是 2 的幂
 
+**先讲概念：** HashMap 用 hash 与“数组长度减一”做按位与来定位桶，只有长度是 2 的幂，这个与运算才等价于取模并且分布均匀。传入非 2 的幂时，tableSizeFor 会向上取到最近的 2 的幂。
+
 \`\`\`java
 public class PowerOfTwo {
     public static void main(String[] args) {
@@ -2582,6 +2626,8 @@ final V putVal(K key, V value, boolean onlyIfAbsent) {
 > HashMap 允许 null key/value(null 的 hash 固定为 0)。ConcurrentHashMap 禁止是因为**歧义**:get(key) 返回 null,到底是"键不存在"还是"值就是 null"?单线程 HashMap 可以用 ==containsKey== 二次确认,但并发下两次调用之间状态可能已经变了,**null 的语义无法判定**,干脆禁止——这也是"为什么 HashMap 的 key 可以为 null 而 ConcurrentHashMap 不行"的标准答案。
 
 ## 正确的并发写法:复合操作必须原子
+
+**先讲概念：** 复合操作是“先读、再判断、再写”的组合，单步线程安全不等于整体原子。ConcurrentHashMap 的 putIfAbsent、compute 把整段逻辑收进一个原子方法，才能避免两个线程同时通过判断。
 
 \`\`\`java
 import java.util.concurrent.ConcurrentHashMap;
@@ -2693,6 +2739,8 @@ public class CopyDemo {
 
 ## 编码问题:字节与字符的鸿沟
 
+**先讲概念：** 字节是存储和传输的单位，字符是人阅读的单位，编码就是两者之间的映射规则。同一串字节按不同字符集解码会得到不同文字，甚至乱码；读写两端必须约定同一种编码。
+
 \`\`\`java
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -2726,6 +2774,8 @@ true
 > 字符流 Reader 按**编码方案**解码;字节流 InputStream 只管原始字节。==new FileReader("f")== 在 JDK 18 前默认用**系统编码**(Windows 常是 GBK,Linux 是 UTF-8)——同一份代码跨平台乱码。规约:**所有 IO 显式指定 StandardCharsets.UTF_8**(JDK 18+ 默认 UTF-8,但仍建议显式写)。
 
 ## 序列化:三坑一规范
+
+**先讲概念：** 序列化把对象状态写成字节流，反序列化再还原。serialVersionUID 是类的版本指纹，不一致会拒绝还原；transient 字段不参与序列化；反序列化不走构造器，所以不能把外部字节流当成可信输入。
 
 \`\`\`java
 import java.io.Serializable;
@@ -2901,6 +2951,8 @@ BLOCKED
 
 ## 线程创建:三种姿势
 
+**先讲概念：** 线程是程序里独立执行的一条路径。创建线程本质是把一段任务交给 Thread 执行：可以继承 Thread 重写 run，可以实现 Runnable 再交给 Thread，也可以用 FutureTask 包装有返回值的任务。
+
 \`\`\`java
 import java.util.concurrent.FutureTask;
 
@@ -2932,6 +2984,8 @@ Runnable lambda
 
 ## synchronized:三种用法与底层原理
 
+**先讲概念：** synchronized 用对象上的监视器锁保证同一时刻只有一个线程进入临界区，同时建立可见性。修饰实例方法锁的是 this，修饰静态方法锁的是 Class 对象，修饰代码块锁的是括号里的对象。
+
 \`\`\`java
 public class SyncDemo {
     private int count = 0;
@@ -2962,6 +3016,8 @@ public class SyncDemo {
 > ① 无锁 → ② **偏向锁**:只有一个线程访问,Mark Word 记线程 ID,该线程后续免 CAS;→ ③ **轻量级锁**:第二个线程来了,自旋竞争(用户态,开销小);→ ④ 自旋失败/竞争激烈 → **重量级锁**:交给操作系统 mutex,挂起线程,进入内核态。**JDK 6 大幅优化的就是这条路径**;能说出"偏向锁免同步、轻量级自旋避免切换、重量级才进内核"就是满分答案。
 
 ## volatile:可见性、有序性,但不原子
+
+**先讲概念：** volatile 保证一个线程写入后其他线程立刻能看到，并禁止相关指令重排；但它不保证复合操作原子。count++ 是读、加、写三步，多个线程同时执行仍会丢更新。
 
 \`\`\`java
 public class VolatileDemo {
@@ -3331,6 +3387,8 @@ pool-order-1 执行任务5
 
 ## CAS:无锁的原子操作
 
+**先讲概念：** CAS 是一条“比较并交换”的原子指令：只有内存中的值仍等于预期值，才把它改成新值。失败就重试，因此不需要加锁；但它会遇到 ABA 问题，高竞争下自旋还会空耗 CPU。
+
 \`\`\`java
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -3432,6 +3490,8 @@ public class LatchDemo {
 \`\`\`
 
 ## ThreadLocal:线程私有的变量
+
+**先讲概念：** ThreadLocal 给每个线程一份独立副本，读写互不干扰。数据实际存在线程自己的 Map 里，ThreadLocal 只是那把钥匙；用完必须 remove，否则线程池里的线程会一直持有它。
 
 \`\`\`java
 public class TlDemo {
@@ -3663,6 +3723,8 @@ public class OrderTimeoutDemo {
 
 ## BIO:一连接一线程
 
+**先讲概念：** BIO 是阻塞式 IO：每个连接占一个线程，read 没数据时线程就停在那里等。连接数一多，线程数量和上下文切换成本会先成为瓶颈。
+
 \`\`\`java
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -3702,6 +3764,8 @@ BIO 服务端启动 8080
 两大阻塞:==accept== 阻塞等连接、==read== 阻塞等数据;线程"占着资源不干活"是致命伤——**线程数随连接数线性增长**,1 万连接 1 万线程直接 OOM。
 
 ## NIO:Selector 多路复用(Reactor 雏形)
+
+**先讲概念：** NIO 把“等待数据”和“处理数据”分开：Channel 注册到 Selector，由少数线程轮询哪些通道已经就绪，再逐个处理。一个线程因此能管理大量连接，这就是多路复用。
 
 \`\`\`java
 import java.io.IOException;
@@ -3762,6 +3826,8 @@ hello
 
 ## Lambda 与函数式接口
 
+**先讲概念：** 函数式接口是只有一个抽象方法的接口。Lambda 是它的简写，把一段行为当成参数传递；编译器根据目标类型推断参数类型，所以同一个 Lambda 脱离上下文就无法确定类型。
+
 \`\`\`java
 import java.util.Arrays;
 import java.util.List;
@@ -3803,6 +3869,8 @@ Lambda 的本质(背诵版):**函数式接口的匿名内部类语法糖 + invok
 | Supplier<T> | T get() | 无中生有 | 工厂、ThreadLocal.withInitial |
 
 ## Stream API:声明式数据处理
+
+**先讲概念：** Stream 是对集合的声明式处理管线：数据源之后接零到多个中间操作，最后用终止操作触发执行。中间操作是懒的，不遇到终止操作，前面写的 filter、map 一行都不会跑。
 
 \`\`\`java
 import java.util.List;
@@ -3853,6 +3921,8 @@ public class StreamDemo {
 
 ## Optional 与方法引用速览
 
+**先讲概念：** Optional 是一个可能为空的容器，用来在类型上表达“这里可能没有值”，而不是到处返回 null。方法引用是 Lambda 的进一步简写：当 Lambda 只是转调一个已有方法时，可以直接写方法名。
+
 \`\`\`java
 import java.util.Optional;
 
@@ -3885,6 +3955,8 @@ Optional 解决"返回值可能为 null,调用方忘了判空"的**可读性**�
 **一句话**:虚拟线程把"线程"变便宜了,百万并发连接可以直接"一任务一线程"同步阻塞地写。它与 Go goroutine 同属协程家族(有栈协程),区别是**对开发者完全透明**——写的还是普通同步代码,由 JVM 在阻塞点自动让出载体线程,不用任何 async/await 语法改造。
 
 ### 两种创建方式(完整可运行)
+
+**先讲概念：** 虚拟线程是 JVM 管理的轻量线程，阻塞时释放底层平台线程，因此可以创建很多个。创建方式有两种：Thread.ofVirtual 直接启动，或 Executors.newVirtualThreadPerTaskExecutor 把每个任务交给一条虚拟线程。
 
 \`\`\`java VirtualThreadDemo.java
 import java.util.concurrent.Executors;
@@ -3920,6 +3992,8 @@ VirtualThread[#28]/runnable@ForkJoinPool-1-worker-4 task done
 输出格式 ==VirtualThread[编号,名字]/runnable@载体线程== 一眼看清 M:N 关系:几条虚拟线程轮流搭在 ForkJoinPool 的载体线程上。
 
 ### 一百万条虚拟线程
+
+**先讲概念：** 虚拟线程适合大量“等待型”任务：每个任务大部分时间在等 IO，挂起成本很低。下面用倒计时门闩让主线程等到全部结束，观察创建一百万条线程的耗时与内存。
 
 \`\`\`java MillionVirtualThreads.java
 import java.util.concurrent.CountDownLatch;

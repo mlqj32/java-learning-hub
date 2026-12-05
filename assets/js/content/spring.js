@@ -308,6 +308,8 @@ OrderService
 
 ## 配置方式一:XML(维护老项目必备,理解为主)
 
+**先讲概念：** IoC 容器负责创建对象并注入依赖，XML 是最早的声明方式：每个 bean 一行定义，id 是名字，class 是类型，property 或 constructor-arg 描述依赖。它啰嗦但直观，读老项目必须认识。
+
 \`\`\`xml
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
@@ -341,6 +343,8 @@ public class XmlDemo {
 \`\`\`
 
 ## 配置方式二:注解 + Java 配置(SpringBoot 之后的默认形态)
+
+**先讲概念：** 注解配置把 bean 声明搬进 Java 类：@Configuration 标记配置类，@ComponentScan 指定扫描包，@Bean 在方法上声明一个对象。它比 XML 少了文件名与类型的重复。
 
 \`\`\`java
 @Configuration                      // 声明配置类(等价于一个 XML 文件)
@@ -541,6 +545,8 @@ BPP 那边再串一遍完整时序(背熟这条链):
 
 ### 源码视角(简化版,AbstractAutowireCapableBeanFactory#doCreateBean)
 
+**先讲概念：** Bean 的生命周期由容器驱动：实例化、属性填充、Aware 回调、初始化前后处理、使用、销毁。doCreateBean 是这条主线最集中的地方，先记住阶段顺序，再看每步的扩展点。
+
 \`\`\`java
 // 简化后的主线,真实代码远比这复杂,但骨架一致
 protected Object doCreateBean(String beanName, RootBeanDefinition mbd) {
@@ -565,6 +571,8 @@ protected Object doCreateBean(String beanName, RootBeanDefinition mbd) {
 > 代理要包装的是"属性注入完毕的完整对象",实例化刚结束就代理,代理内部的 target 还是半成品。所以 ==AbstractAutoProxyCreator(它就是一个 BeanPostProcessor)== 在 postProcessAfterInitialization 里判断需要代理则返回代理对象 —— 记住这个时机,第 4 章的三级缓存会在这里做文章。
 
 ## 用代码验证回调顺序
+
+**先讲概念：** 把生命周期接口都实现一遍，就能用打印顺序验证容器到底在什么时候调用了谁。顺序比背文字可靠：构造器、属性填充、Aware、初始化前、afterPropertiesSet、初始化后、销毁。
 
 \`\`\`java
 @Component
@@ -690,6 +698,8 @@ singleton 全局一个: true
 
 ### 自定义事件三件套:定义、发布、监听
 
+**先讲概念：** Spring 事件是进程内的发布订阅：事件类携带数据，发布者调用 publishEvent，监听器用 @EventListener 声明兴趣。它把主流程和旁路动作解耦。
+
 \`\`\`java
 // ① 定义事件:继承 ApplicationEvent,携带业务数据(Spring 4.2 后 POJO 也能直接发布)
 public class OrderCreatedEvent extends ApplicationEvent {
@@ -766,6 +776,8 @@ orderService.createOrder(1001L);
 
 ### @Async:把任务丢进线程池
 
+**先讲概念：** 异步执行是把任务交给另一个线程，让调用方立即返回。@EnableAsync 打开开关，@Async 标记方法，底层用线程池执行；要注意异常不会传回调用方，有返回值时要包成 Future。
+
 \`\`\`java
 @Configuration
 @EnableAsync                               // 总开关:开启异步能力
@@ -811,6 +823,8 @@ main 主流程继续,不等通知
 > @Async 由 ==AsyncAnnotationBeanPostProcessor== 生成代理拦截(默认 SimpleAsyncTaskExecutor 每次新建线程,生产必须自定义线程池)。**this 自调用不经过代理,异步直接退化为同步** —— 与第 5 章 AOP/事务失效同根同源;另注意方法要 public、返回值 void 或 Future,类上没开 @EnableAsync 一切白搭。
 
 ### @Scheduled 定时任务 + cron 速查
+
+**先讲概念：** 定时任务由调度器按 cron 或固定间隔触发。cron 六个字段依次是秒、分、时、日、月、周；任务默认在单线程调度器里串行执行，长任务会推迟后面的触发。
 
 \`\`\`java
 @Component
@@ -871,6 +885,8 @@ cron 六位(秒 分 时 日 月 周,日/周互斥用 ? 占位)速查:
 > 甲贷款要乙担保,乙贷款又要甲担保,柜台前两人谁也办不下来;银行先给甲开一张担保意向书,让他把手头手续走完,回头再补正式文件。Spring 三级缓存提前暴露的就是这张意向书,让两个各缺一半的对象先撑住。
 
 ## 三种注入方式
+
+**先讲概念：** 依赖注入是容器把对象需要的协作对象传进来，而不是对象自己 new。构造器注入在创建时一次性给全，字段注入靠反射后填，setter 注入可以后续替换；官方推荐构造器注入。
 
 \`\`\`java
 @Service
@@ -979,6 +995,8 @@ A、B 互相注入的完整时序:
 
 ### 源码简化版(背诵用)
 
+**先讲概念：** Spring 用三级缓存解决单例循环依赖：一级存成品，二级存提前暴露的早期引用，三级存能生成早期引用的工厂。获取 bean 时按一、二、三级的顺序查。
+
 \`\`\`java
 // 简化后的主线(DefaultSingletonBeanRegistry#getSingleton)
 protected Object getSingleton(String beanName, ObjectFactory<?> factory) {
@@ -1003,6 +1021,8 @@ addSingletonFactory(beanName, () -> getEarlyBeanReference(beanName, mbd, bean));
 > 核心矛盾:**Spring 设计上要求 AOP 代理在初始化之后生成**,但循环依赖时对方在初始化完成前就要拿到引用。三级缓存存工厂不存对象,是**延迟决策**:没发生循环依赖 → 按正常时序初始化后才生成代理;发生了 → 通过工厂提前产出代理放二级缓存。若只有二级(直接放对象),则所有 Bean 都必须提前做 AOP,破坏生命周期设计原则 —— 三级是"正常流程"与"提前暴露"的兼容方案。
 
 ## 构造器注入为什么无解
+
+**先讲概念：** 构造器注入要求创建对象时依赖已经就绪。A 的构造器要 B，B 的构造器又要 A，双方都无法先完成构造，所以容器无法用提前引用破解。
 
 \`\`\`java
 @Service
@@ -1097,6 +1117,8 @@ SpringBoot 2.x 起默认 ==proxyTargetClass = true==(优先 CGLIB),即使目标�
 
 ### JDK 动态代理手写一遍(面试手写高频)
 
+**先讲概念：** JDK 动态代理在运行时生成一个实现相同接口的代理类，方法调用先进入 InvocationHandler，再决定是否调用、何时调用目标方法。AOP 的底层就是这层拦截。
+
 \`\`\`java
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
@@ -1138,6 +1160,8 @@ true
 > ==有接口 → JDK 代理,无接口 → CGLIB==;SpringBoot 2.x 后统一默认 CGLIB。追问"为什么默认改 CGLIB":避免"同一个 Bean 有的注入点按接口、有的按类"导致的类型不匹配问题。
 
 ## 切点、切面、通知与执行顺序
+
+**先讲概念：** 切面是横切关注点的模块化：切点定义拦截哪些方法，通知定义什么时候做什么，切面把两者组合起来。多个通知按 Around、Before、After 的顺序织入。
 
 \`\`\`java
 @Aspect
@@ -1199,6 +1223,8 @@ afterReturning(正常返回才走)
 > Spring 5.2.7 之前,@After 与 @AfterReturning 排在 @Around 后半段之前(旧顺序:Around 前半 → Before → After → AfterReturning → Around 后半)。回答时==先报版本再说顺序==,否则面试官拿旧文档挑战你。
 
 ## AOP 失效场景(与事务失效高度重合)
+
+**先讲概念：** AOP 依赖代理对象调用。类内部用 this 调用自己的方法，不经过代理，切面不会生效；同类方法互调、private 方法、final 类也都会让代理失效。
 
 \`\`\`java
 @Service
@@ -1274,6 +1300,8 @@ public class OrderService {
 \`\`\`
 
 ## 编程式 vs 声明式
+
+**先讲概念：** 编程式事务用 TransactionTemplate 或手动 begin、commit 明确圈定边界；声明式用 @Transactional 由代理在方法前后自动开启、提交或回滚。前者精确，后者省事但受代理规则限制。
 
 \`\`\`java
 // ① 编程式事务:手动控制边界,粒度细,适合局部精确控制
@@ -1466,6 +1494,8 @@ deductStock 抛异常        → 方法异常结束
 
 ### 源码骨架(简化版 doDispatch,感受主线)
 
+**先讲概念：** DispatcherServlet 是前端控制器：先查 HandlerMapping 找到处理器，再找适配器执行，处理完得到 ModelAndView，最后交给视图解析器渲染。所有请求都走这条主线。
+
 \`\`\`java
 // 简化后的 DispatcherServlet#doDispatch,真实代码更长但主线一致
 protected void doDispatch(HttpServletRequest request,
@@ -1491,6 +1521,8 @@ protected void doDispatch(HttpServletRequest request,
 > DispatcherServlet 是典型的**前端控制器(Front Controller)模式**:所有请求集中入口,再用九大组件分发协作;组件都是接口 + 默认实现,启动时加载默认配置,随时可替换 —— 这就是"开放封闭原则"在框架层的落地。
 
 ## 参数绑定与返回值
+
+**先讲概念：** SpringMVC 把 HTTP 请求的路径、查询参数、请求体和请求头，按方法参数上的注解绑定成 Java 对象；返回值则按 @ResponseBody 或视图名决定写响应还是渲染页面。
 
 \`\`\`java
 @RestController
@@ -1583,6 +1615,8 @@ GET /api/login → 200(excludePathPatterns 放行)
 ## 全局异常·参数校验与过滤器
 
 ### @RestControllerAdvice:全局异常统一出口
+
+**先讲概念：** @RestControllerAdvice 把多个 Controller 的异常处理集中到一个类，@ExceptionHandler 按异常类型匹配方法。它让错误响应格式统一，业务代码不必到处 try-catch。
 
 \`\`\`java
 // ① 自定义业务异常:携带业务码
@@ -1778,6 +1812,8 @@ Filter 内抛异常   → @RestControllerAdvice 管不到 ✗,
 
 ## 从 @SpringBootApplication 拆开
 
+**先讲概念：** @SpringBootApplication 是三个注解的组合：@SpringBootConfiguration 声明配置类，@EnableAutoConfiguration 打开自动配置，@ComponentScan 扫描当前包及子包。
+
 \`\`\`java
 @SpringBootConfiguration     // 本质是 @Configuration,启动类就是个配置类
 @EnableAutoConfiguration     // 自动配置的总开关(核心)
@@ -1795,6 +1831,8 @@ public @interface EnableAutoConfiguration { }
 关键认知:自动配置类都在第三方 jar 包里,**@ComponentScan 根本扫不到**,它们是靠 ==@Import + ImportSelector== 在配置类解析阶段**主动读清单文件拉进容器**的 —— 这句话是理解分水岭。
 
 ## 清单文件:spring.factories 与 imports 文件
+
+**先讲概念：** 自动配置类要被列在清单文件里，Spring Boot 才会加载。2.7 之前用 spring.factories，3.0 起改用 AutoConfiguration.imports，一行写一个全限定类名。
 
 \`\`\`properties
 # SpringBoot 2.7 之前:META-INF/spring.factories(节选)
@@ -1941,6 +1979,8 @@ Tomcat started on port 8080 (http) with context path ''
 
 ### @ConfigurationProperties:嵌套对象 + @Validated 校验
 
+**先讲概念：** @ConfigurationProperties 把配置文件中同前缀的一组键绑定到对象字段上，支持嵌套对象和类型转换；配合 @Validated 可以在启动时校验配置是否合法。
+
 \`\`\`yml
 # application.yml
 app:
@@ -2035,6 +2075,8 @@ Tomcat started on port [hl]9090[/hl] (http)
 
 ### @PropertySource 与 Environment 读取
 
+**先讲概念：** @PropertySource 用来加载额外的 properties 文件，把它加入 Environment；之后可以用 @Value 或 Environment.getProperty 按 key 读取。
+
 \`\`\`java
 // @PropertySource:加载 SpringBoot 主流程不扫描的自定义 properties 文件
 @Configuration
@@ -2093,6 +2135,8 @@ abc123
 > 双击桌面上的游戏图标,登录器、更新、加载资源、进主界面,进度条一格一格走完,里面的进程你一个都没手动启动过。SpringApplication.run 同样是这一长串动作:准备环境、建容器、启动内嵌 Tomcat、发布事件,最后才轮到你的代码。
 
 ## 一行代码的魔法:SpringApplication.run 全景
+
+**先讲概念：** SpringApplication.run 做四件事：准备环境、创建容器、加载 bean 定义并刷新、最后发布就绪事件。刷新阶段才真正实例化单例并启动内嵌容器。
 
 \`\`\`java App.java
 @SpringBootApplication
@@ -2634,6 +2678,8 @@ docker inspect --format "{{.State.Health.Status}}" demo
 
 ## 生产监控与稳定性
 
+**先讲概念：** Actuator 把应用内部状态暴露成 HTTP 端点：health 看存活，metrics 看指标，prometheus 供采集。生产环境要限制暴露范围并加鉴权，避免泄漏敏感信息。
+
 \`\`\`yml application.yml
 management:
   endpoints.web.exposure.include: health,info,metrics,prometheus,loggers
@@ -2976,6 +3022,8 @@ List<User> safe(String name);
 > **列名/表名/排序字段**这类不能加引号的结构成分,且值必须来自==白名单枚举==(绝不能来自用户输入)时才允许 \${},例如 \`ORDER BY \${column}\` 中 column 只能在 "created_at"/"id" 两个白名单里选。其余一切传值,一律 #{}。
 
 ## 动态 SQL(XML 里的 if/where/foreach)
+
+**先讲概念：** MyBatis 的动态 SQL 是在 XML 里用标签拼 SQL：if 按条件追加，where 自动处理开头的 AND 或 OR，foreach 展开集合。它让一条语句适配多种查询组合。
 
 \`\`\`xml
 <select id="search" resultType="User">

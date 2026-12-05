@@ -15,7 +15,13 @@ for (const match of html.matchAll(/<script src="([^"?]+)/g)) {
   scripts++;
   if (!file.endsWith('/app.js')) vm.runInContext(source, context, { filename: file });
 }
-let chapters = 0, chars = 0, exercises = 0, demoRefs = 0, diagramRefs = 0;
+let chapters = 0, chars = 0, exercises = 0, demoRefs = 0, diagramRefs = 0, sections = 0;
+// A lesson must explain a term before demonstrating it. These languages are executable or configuration
+// material: a section that opens with one of them has skipped the concept for a reader starting from zero.
+const CODE_LANGS = new Set(['java', 'python', 'sql', 'javascript', 'js', 'shell', 'bash', 'sh', 'yaml', 'yml',
+  'json', 'xml', 'html', 'css', 'groovy', 'c', 'cpp', 'go', 'kotlin', 'scala', 'properties', 'ini', 'dockerfile',
+  'toml', 'console']);
+const SKIP_SECTION = /^(本章小结|面试|思考与讨论)/;
 const ids = new Set();
 for (const module of Object.values(context.CONTENT)) {
   for (const chapter of module.chapters) {
@@ -33,6 +39,51 @@ for (const module of Object.values(context.CONTENT)) {
       if (!context.DIAGRAMS[ref[1]]) throw Error('Missing diagram ' + ref[1] + ' in ' + key);
       diagramRefs++;
     }
+    // Chapter preamble (after the intro callouts, before the first heading): a code block may not come first.
+    const lines = chapter.content.split('\n');
+    let openingFence = false, preambleProse = false;
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      if (/^#{2,3} /.test(line)) break;
+      if (line.startsWith('```')) {
+        if (!openingFence) {
+          openingFence = true;
+          const lang = (line.slice(3).trim().split(/\s+/)[0] || '').toLowerCase();
+          if (CODE_LANGS.has(lang) && !preambleProse) {
+            throw Error('Chapter ' + key + ' demonstrates before defining the concept: add a prose paragraph before its first code');
+          }
+        } else openingFence = false;
+        continue;
+      }
+      if (openingFence) continue;
+      if (line.trim().length >= 20) preambleProse = true;
+    }
+    // Section bodies: walk each ##/### heading and inspect the first significant block.
+    let section = null, firstBlock = null, inFence = false;
+    const checkSection = () => {
+      if (!section || SKIP_SECTION.test(section)) return;
+      sections++;
+      if (firstBlock === 'code') {
+        throw Error('Section ' + key + ' / ' + section + ' starts with a code block: explain the concept in prose first');
+      }
+    };
+    for (const line of lines) {
+      if (line.startsWith('```')) {
+        if (!inFence) {
+          inFence = true;
+          if (section && !firstBlock) {
+            const lang = (line.slice(3).trim().split(/\s+/)[0] || '').toLowerCase();
+            firstBlock = CODE_LANGS.has(lang) ? 'code' : 'other';
+          }
+        } else inFence = false;
+        continue;
+      }
+      if (inFence) continue;
+      if (/^#{2,3} /.test(line)) { checkSection(); section = line.replace(/^#{2,3} /, ''); firstBlock = null; continue; }
+      if (!section || !line.trim()) continue;
+      if (!firstBlock) firstBlock = line.startsWith('|') ? 'table' : 'other';
+    }
+    checkSection();
     chapters++;
     chars += chapter.content.length;
     exercises += !!chapter.practice;
@@ -56,7 +107,7 @@ for (const [id, diagram] of Object.entries(context.DIAGRAMS)) {
     if (/\sfill="[^"]*"/.test(tag)) throw Error('Diagram ' + id + ' colours text with an overridden fill attribute: ' + tag);
   }
 }
-const stats = { scripts, modules: Object.keys(context.CONTENT).length, chapters, exercises, chars, demoRefs, diagramRefs,
+const stats = { scripts, modules: Object.keys(context.CONTENT).length, chapters, exercises, chars, sections, demoRefs, diagramRefs,
   registeredDemos: Object.keys(context.DEMOS).length, registeredDiagrams: Object.keys(context.DIAGRAMS).length, diagramTexts };
 console.log(JSON.stringify(stats, null, 2));
 if (process.argv[2]) fs.writeFileSync(process.argv[2], JSON.stringify(context.CONTENT, null, 2));

@@ -215,6 +215,8 @@ Linux 命令两千多个,常用的不到一百,==不要背参数表,要按场景
 
 ## 目录导航与查看:cd / ls / cp / rm
 
+**先讲概念：** Linux 用一棵目录树组织文件，路径分绝对（从根目录开始）和相对（从当前目录开始）。cd 换目录，ls 看内容，cp 复制，rm 删除；动手前先确认自己在哪、要动谁。
+
 \`\`\`shell
 cd /opt/app && pwd          # 进入并确认当前位置
 ls -lht logs                # -l 长格式 -h 人类可读 -t 按时间倒序
@@ -264,6 +266,8 @@ ls -l deploy.sh
 
 ## find:文件检索瑞士军刀
 
+**先讲概念：** find 从指定目录递归遍历，按名称、类型、时间、大小等条件筛选文件，还能对结果执行命令。它直接读目录树，所以比 locate 慢，但结果实时。
+
 \`\`\`shell
 # 经典考题:删 7 天前的日志(-mtime +7 = 修改时间在 7 天以前)
 find /opt/app/logs -name "*.log" -mtime +7 -exec rm -f {} \\;
@@ -291,6 +295,8 @@ find /opt/app -mmin -30 -type f
 
 ## tar:打包与压缩四件套
 
+**先讲概念：** tar 把多个文件打包成一个归档，压缩选项再套一层 gzip 或 xz。打包与压缩是两件事：tar 负责归档结构，gzip 负责减小体积。
+
 \`\`\`shell
 cd /opt/app
 tar -czvf conf-backup.tar.gz conf              # c 创建 z=gzip v 显示 f 文件名
@@ -307,6 +313,8 @@ conf/logback-spring.xml
 记忆:c 创建、x 解压、t 查看,z 走 gzip(v 显示 f 文件名)。解压陌生包前先 ==tar -tzf== 看一眼有没有藏路径穿越,工程习惯加分。
 
 ## ln:软链接与硬链接(必考)
+
+**先讲概念：** 硬链接是同一份数据多一个目录项，删除其中一个不影响数据；软链接是一个指向路径的小文件，目标没了就失效。跨文件系统只能用软链接。
 
 \`\`\`shell
 echo hello > a.txt
@@ -338,6 +346,8 @@ ls -li a.txt b.txt c.txt # -i 显示 inode 号
 
 ### 用户与组:useradd / passwd / id
 
+**先讲概念：** Linux 用用户和组管理权限，每个进程以某个用户身份运行。useradd 建用户，passwd 设密码，id 查看 uid、gid 和所属组。
+
 \`\`\`shell
 useradd -m -s /bin/bash -G docker,app deploy   # -m 建家目录 -s 指定登录 shell -G 附加组
 passwd deploy                                  # 交互式设置密码
@@ -364,6 +374,8 @@ UID 规矩:**0 是 root**;系统服务账号通常 1~999,普通用户从 1000 �
 
 ### which / whereis / history:定位命令与翻旧账
 
+**先讲概念：** which 在当前 PATH 里找可执行文件，whereis 还查手册和源码位置，history 列出当前 shell 执行过的命令。找不到命令时先看 PATH。
+
 \`\`\`shell
 which java               # PATH 中第一个匹配的可执行文件
 whereis java             # 二进制、源码、man 手册的位置
@@ -383,6 +395,8 @@ java is /usr/bin/java
 ==which== 只看 PATH,找不到 shell 内建命令(如 cd)和别名;排查"命令到底走的哪个版本"用 ==type -a==,比 which 更可靠。
 
 ### 环境变量:export 与加载顺序
+
+**先讲概念：** 环境变量是进程启动时继承的一组键值，PATH 决定命令去哪找，JAVA_HOME 告诉工具 JDK 在哪。export 让变量进入子进程，修改后要重新加载配置文件。
 
 \`\`\`shell
 export APP_ENV=prod                 # 当前 shell 及子进程生效
@@ -517,6 +531,8 @@ nginx-1.20.1-10.el7.x86_64
 
 ### 源码编译:仓库里没有的版本与模块
 
+**先讲概念：** 源码编译是把人写的 C 代码变成机器可执行的二进制，通常三步：configure 检查环境并生成 Makefile，make 编译链接，make install 安装。
+
 \`\`\`shell
 # 1) 装编译工具链与依赖(缺一个都会在 configure 阶段报错)
 yum install -y gcc make pcre-devel zlib-devel openssl-devel
@@ -543,6 +559,8 @@ Configuration summary
 为什么有的软件必须编译:① 官方仓库版本太旧,需要新特性或安全补丁;② 需要仓库默认没编进去的模块(如 \`--with-http_ssl_module\`、\`--add-module\` 第三方模块);③ 要指定安装路径、裁剪功能或打补丁。代价是依赖、升级、卸载全得自己管,**能用包管理器就别编译**。
 
 ### 权限补充:umask 与用户组
+
+**先讲概念：** umask 是新建文件和目录时默认去掉的权限位。文件默认 666、目录默认 777，减去 umask 就是实际权限；它只影响新建，不改已有文件。
 
 \`\`\`shell
 umask                          # 0022:新文件 644,新目录 755
@@ -675,6 +693,8 @@ awk '{print $1}' access.log | sort | uniq -c | sort -rn | head -10
 写法一拆解:==ip[$1]++== 以 IP 为下标累加 → END 块遍历输出"次数 IP" → ==sort -rn== 按数值倒序 → ==head -10==。面试官问"为什么写法二要先 sort",标准答案:**uniq 只折叠相邻重复行,不 sort 统计出的是碎片**。
 
 ## sed:流编辑器,改文利器
+
+**先讲概念：** sed 是按行处理的流编辑器：读一行、按地址和模式匹配、执行替换或删除、输出，再读下一行。默认不改原文件，加 -i 才写回。
 
 \`\`\`shell
 sed -n '100,120p' app.log                     # -n 抑制默认输出,p 打印 100-120 行
@@ -876,6 +896,8 @@ find /opt/app/logs -type f -name "*.log.*" -mtime +7 -print0 | xargs -0 rm -f
 
 ## ps:进程快照
 
+**先讲概念：** ps 输出某一时刻的进程快照，常用 -ef 看全部进程及完整命令，aux 按 BSD 风格看资源占用。它只反映采样瞬间。
+
 \`\`\`shell
 ps -ef | grep java                    # 全格式列出再过滤
 ps aux --sort=-%mem | head -5         # 按内存占用降序前 5
@@ -906,6 +928,8 @@ root   987     1  0.0  0.1 ?  Ss Nov09  0:00 /usr/sbin/sshd
 
 ## top:动态仪表盘(字段必考)
 
+**先讲概念：** top 周期性刷新进程与系统资源，重点看 load、CPU 各态占比、内存和 swap。%CPU 是单核百分比，多核机器上可能超过 100。
+
 \`\`\`shell
 top    # 交互键:P 按 CPU 排序 M 按内存排序 1 展开每核 q 退出
 \`\`\`
@@ -928,6 +952,8 @@ MiB Swap:   2048.0 total,   2048.0 free,      0.0 used.   2295.0 avail Mem
 - **%CPU 385.7**:超过 100% 是多核叠加,8 核机器单进程理论最高 800%。
 
 ## CPU 100% 排查 SOP(Java 版,必背四步)
+
+**先讲概念：** Java 进程 CPU 飙高通常是某段代码在死循环或频繁 GC。定位链是：top 找进程，top -Hp 找线程，线程号转十六进制，jstack 搜 nid 看栈。
 
 \`\`\`shell
 # ① top 按 P 找到吃 CPU 的进程(记下 PID,如 1234)
@@ -954,6 +980,8 @@ jstack 1234 | grep -A 30 "nid=0x50a"
 > 先看吃 CPU 的是不是 ==GC 线程==(jstack 里搜 GC task thread):配合 ==jstat -gcutil 1234 1000== 看每秒 GC 情况,FGC 次数一直涨就是内存问题,切到 JVM 排查路线(堆 dump + MAT 分析),别在业务线程里死磕。
 
 ## 内存与磁盘:free / df / du
+
+**先讲概念：** free 看内存和 swap 的使用，df 看文件系统挂载点的容量，du 统计目录实际占用。三者回答不同问题：内存够不够、盘满没满、空间被谁占了。
 
 \`\`\`shell
 free -h                                   # -h 人类可读
@@ -983,6 +1011,8 @@ tmpfs           3.8G     0  3.8G   0% /dev/shm
 
 ## vmstat / iostat:瓶颈在 CPU 还是在 IO
 
+**先讲概念：** vmstat 按行给出 CPU、内存、swap、IO 和上下文切换的汇总，iostat 细看每块磁盘的吞吐与等待。先用它们判断瓶颈在计算还是在 IO。
+
 \`\`\`shell
 vmstat 1 3          # 每 1 秒采样,共 3 次
 iostat -x 1 2       # -x 扩展统计
@@ -1010,6 +1040,8 @@ vda      2.0  88.0   16.0  15600.0  12.5   95.6
 排障第一分钟不需要复杂工具,三条命令回答三个问题:机器忙不忙?有没有进程被系统杀掉?指标在怎么变?
 
 ### uptime:load average 三个数字怎么读
+
+**先讲概念：** load average 是过去 1、5、15 分钟处于可运行和不可中断状态的平均任务数。要结合 CPU 核数看：长期高于核数，说明任务在排队。
 
 \`\`\`shell
 uptime
@@ -1061,6 +1093,8 @@ journalctl -k -b -1 | grep -i "killed process"     # 上一次启动(崩溃那�
 
 ### watch:让指标自己刷新
 
+**先讲概念：** watch 按固定间隔重复执行一条命令并刷新屏幕，适合盯住某个指标的变化趋势；-d 还能高亮差异。
+
 \`\`\`shell
 watch -n 1 uptime                          # 每秒刷新负载
 watch -n 2 'ss -s'                         # 观察连接数变化
@@ -1089,6 +1123,8 @@ top 回答"现在怎么样",但事故往往发生在你登录之前;strace 回�
 
 ### sar:把性能数据留成历史
 
+**先讲概念：** sar 从 sysstat 的历史采样里读取 CPU、内存、IO、网络数据，能回看过去某段时间的性能。要先用 sysstat 开启采集。
+
 \`\`\`shell
 yum install -y sysstat
 systemctl enable --now sysstat
@@ -1113,6 +1149,8 @@ Average:        all     52.15       4.70       4.62      38.53
 
 ### strace:程序到底卡在哪一步
 
+**先讲概念：** strace 跟踪进程发起的系统调用和信号，能看到它在等哪个文件、哪个网络连接、哪个锁。它开销大，适合短时间定位卡点。
+
 \`\`\`shell
 strace -p 1234 -T -tt -e trace=network        # 附加进程,只看网络系统调用
 strace -f -T -tt -o /tmp/app.strace java -jar app.jar   # 从启动跟,含所有线程
@@ -1130,6 +1168,8 @@ strace -c -p 1234                             # 统计各 syscall 次数与总�
 > 它通过 ptrace 让目标进程在每次系统调用时停一下,高并发服务会慢数倍,生产只做**短时定位**。Java 应用先 \`jstack\` 看线程栈,确认是 native/IO 层再上 strace;容器里还需要 \`cap-add SYS_PTRACE\`。
 
 ### perf:CPU 热点与火焰图
+
+**先讲概念：** perf 基于硬件和内核计数器采样，找出 CPU 时间花在哪些函数上；perf record 采样，perf report 查看，火焰图把调用栈聚合成可视化。
 
 \`\`\`shell
 perf top -p 1234                          # 实时看用户态+内核态热点函数
@@ -1188,6 +1228,8 @@ perf report                               # 文本界面看调用链占比
 
 ## 查端口与连接:ss / netstat / lsof
 
+**先讲概念：** ss 查看套接字与连接状态，netstat 是老牌替代，lsof 按进程列出打开的文件和网络句柄。查端口占用先用 ss -lntp。
+
 \`\`\`shell
 ss -tlnp | grep 8080          # t=tcp l=监听 n=数字端口 p=进程(必背)
 lsof -i :8080                 # 谁占着 8080
@@ -1233,6 +1275,8 @@ Connection to 127.0.0.1 6379 port [tcp/*] succeeded!
 curl 那行输出 = 状态码 + 总耗时,健康检查与接口耗时速查两用;==time_total== 接近下游超时阈值就要警惕。
 
 ## 防火墙:firewalld 常用五连
+
+**先讲概念：** firewalld 用区域和规则管理防火墙，放行端口用 --add-port，永久生效要加 --permanent 再 reload。先确认流量方向，再决定开哪扇门。
 
 \`\`\`shell
 firewall-cmd --state                          # 是否运行
@@ -1307,6 +1351,8 @@ systemctl status app
 
 ## 部署后必做三件事
 
+**先讲概念：** 服务部署完要验证三件事：进程在不在、端口通不通、日志有没有报错。按从外到内的顺序排查，能快速区分“没起来”和“起来了但不可用”。
+
 \`\`\`shell
 ss -tlnp | grep 8080                 # ① 确认端口真的起来了
 curl -s http://localhost:8080/actuator/health   # ② 健康检查
@@ -1372,6 +1418,8 @@ rsync -avz --bwlimit=20M --timeout=60 app/ deploy@10.0.0.8:/opt/app/
 
 ### journalctl -u:服务日志实时追踪
 
+**先讲概念：** systemd 把服务日志交给 journald，journalctl -u 按服务名过滤，-f 实时跟随，--since 限定时间。它比翻日志文件更适合查启动失败。
+
 \`\`\`shell
 journalctl -u app -f                                  # 跟踪服务(systemd 单元)
 journalctl -u app --since "10 min ago" -p err         # 最近 10 分钟 error 及以上
@@ -1388,6 +1436,8 @@ Nov 13 21:02:11 host app[3120]: ERROR c.d.s.OrderService - 下单失败 sku=88
 systemd 服务写到 stdout/stderr 的内容会自动进 journal,==-f== 等价 tail -f,==-p err== 按 syslog 级别过滤(0 emerg ~ 7 debug)。注意默认日志在 ==/run/log/journal==,**重启即丢**;要留存必须在 ==/etc/systemd/journald.conf== 设 ==Storage=persistent==,再用 ==journalctl --vacuum-time=7d== 控制占用。
 
 ### tcpdump:抓包定位"到底通没通"
+
+**先讲概念：** tcpdump 在网卡层抓包，用 -i 指定接口、-nn 禁止解析、过滤表达式缩小范围。先抓少量包确认握手和重传，再决定是否深挖。
 
 \`\`\`shell
 tcpdump -i any -nn port 8080                    # 指定网卡与端口,-nn 不解析域名/服务名
@@ -1482,6 +1532,8 @@ http {
 
 ### 改完怎么生效:先校验,再平滑重载
 
+**先讲概念：** 改配置后先做语法校验，再平滑重载，避免把服务改挂。nginx -t、sshd -t 这类命令只检查不生效；reload 让旧进程处理完再退出。
+
 \`\`\`shell
 nginx -t                       # 语法检查,失败绝不 reload
 nginx -s reload                # 平滑重载:旧 worker 处理完存量再退出
@@ -1553,6 +1605,8 @@ X-Real-IP: 127.0.0.1
 
 ## 变量与命令替换
 
+**先讲概念：** Shell 变量保存字符串，赋值时等号两边不能有空格；$VAR 取值，$(命令) 把命令输出嵌进来。双引号保留变量展开，单引号原样输出。
+
 \`\`\`shell
 #!/bin/bash
 app="order-app"                  # 等号两边不能有空格!
@@ -1570,6 +1624,8 @@ now at /opt/app, args: 2 first: dev
 特殊变量速记:==$?== 退出码、==$#== 参数个数、==$1 $2== 位置参数、==$!== 后台进程 PID、==$0== 脚本名。
 
 ## 条件判断与循环
+
+**先讲概念：** Shell 的 if 判断的是命令退出码：0 为真，非 0 为假；test 或方括号把比较表达式变成一个命令。for 遍历列表，while 按条件重复。
 
 \`\`\`shell
 if [ -f /opt/app/app.jar ]; then        # 文件测试
@@ -1619,6 +1675,8 @@ line: 198.51.100.12
 
 ## 函数与脚本骨架
 
+**先讲概念：** Shell 函数把一组命令命名复用，参数用 $1、$2 取，$# 是参数个数。脚本开头写 shebang 和 set -euo pipefail，让错误尽早暴露。
+
 \`\`\`shell
 #!/bin/bash
 set -e                                  # 任何命令失败立即退出(脚本标配)
@@ -1644,6 +1702,8 @@ if [ "$code" = "200" ]; then log "UP $code"; else log "DOWN $code"; fi
 ==curl -w %{http_code}== 只取状态码、==-o /dev/null== 丢弃响应体,是健康检查的标准写法。
 
 ## 案例一:一键部署脚本
+
+**先讲概念：** 部署脚本把“拉代码、构建、停旧进程、启新进程、健康检查”固定成可重复的步骤。关键是失败即停、保留回滚路径，而不是把命令简单堆在一起。
 
 \`\`\`shell deploy.sh
 #!/bin/bash
@@ -1688,6 +1748,8 @@ exit 1
 
 ## 案例二:日志清理脚本 + crontab
 
+**先讲概念：** 日志会无限增长，清理脚本按时间或大小删除旧文件，再用 crontab 定时执行。先 dry-run 打印将删除的文件，确认路径不会误伤。
+
 \`\`\`shell clean-logs.sh
 #!/bin/bash
 LOG_DIR=/opt/app/logs
@@ -1711,6 +1773,8 @@ crontab -l    # 查看已配置的任务
 > 分 时 日 月 周:==0 2 * * *== 每天 02:00;==*/5 * * * *== 每 5 分钟;==0 2 * * 1== 每周一。crontab 的 PATH 很短,脚本里一律用绝对路径;输出必须重定向,否则每次执行的输出都会堆进邮件队列。
 
 ## 案例三:健康检查 + 自动拉起
+
+**先讲概念：** 健康检查定期请求服务的健康端点，连续失败就重启或告警。脚本要设置超时、失败阈值和防抖，避免一次网络抖动引发误杀。
 
 \`\`\`shell health.sh
 #!/bin/bash

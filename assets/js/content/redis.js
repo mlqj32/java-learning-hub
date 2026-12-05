@@ -1327,6 +1327,8 @@ public void updateWithDoubleDelete(String key, Object data) {
 
 ## 第一版:SETNX 的三个漏洞
 
+**先讲概念：** 分布式锁是多个进程共用的一把锁，必须满足互斥、防死锁、只能由持有者释放。SETNX 加 EXPIRE 是朴素做法：两条命令之间可能失败，锁可能永不过期，删除时也无法确认是不是自己加的锁。
+
 \`\`\`shell
 SETNX lock:order:1001 "1"     # 只在不存在时设置,拿到锁返回1
 EXPIRE lock:order:1001 30     # 设置过期时间防死锁
@@ -1340,6 +1342,8 @@ DEL  lock:order:1001          # 释放
 - **锁超时但业务没完**:30 秒过期了业务还没跑完,锁形同虚设。
 
 ## 第二版:一条命令 + 身份校验
+
+**先讲概念：** 把加锁与过期合成一条原子命令，再让每个持有者写入唯一标识，释放前先比对标识，才能做到“谁加锁谁解锁”。下面的 SET 加 NX、PX 就是这一版的核心。
 
 \`\`\`shell
 # 原子加锁:NX(不存在才设) + PX(毫秒过期) 一气呵成
@@ -1420,6 +1424,8 @@ try {
 
 ## 完整实战:防超卖(可直接搬进项目)
 
+**先讲概念：** 防超卖要守住的不变量是“库存不为负”。用锁把查库存、判断、扣减包成一个临界区，再用 finally 释放；数据库侧还要用条件更新兜底，防止锁失效时扣成负数。
+
 \`\`\`java
 public class StockService {
     public boolean deductStock(String productId) {
@@ -1476,6 +1482,8 @@ public class StockService {
 > 手机照片自动传到云端,原机摔坏换新机,登录账号照片全回来,因为数据不止存了一份。公司的服务器同样把主库放在一个机房、副本放在另一个机房,一个机房断电,业务切过去继续跑。副本越多越放心,代价是每次写入都要多等几份确认。
 
 ## 主从复制:第一次同步发生了什么
+
+**先讲概念：** 主从复制是把主库的写命令持续传给从库，让从库保持一份副本。第一次同步分两步：先传全量快照，再把快照期间产生的新写入补上，之后进入持续的命令传播。
 
 \`\`\`shell
 # 5 分钟搭一套主从(面试可演示的实操)
@@ -1579,6 +1587,8 @@ OK
 
 ### 哨兵:客户端问哨兵要主库地址
 
+**先讲概念：** 哨兵是一组独立进程，负责监控主从、投票选出新主，并把当前主库地址告诉客户端。客户端连哨兵而不是写死主库 IP，主库切换后只需重新问一次。
+
 \`\`\`yml
 # application-sentinel.yml
 spring:
@@ -1607,6 +1617,8 @@ INFO replication (在主库上执行)             =>  role:master
 \`\`\`
 
 ### 集群:节点列表 + 槽位重定向
+
+**先讲概念：** Redis Cluster 把数据按哈希槽分散到多个节点，每个节点负责一部分槽。客户端收到 MOVED 重定向后要更新本地槽位表，下次直接访问正确的节点。
 
 \`\`\`yml
 # application-cluster.yml
@@ -1647,6 +1659,8 @@ spring:
 关键认知:**Lettuce 是非阻塞客户端,普通 GET/SET 共用一条 native 连接**(Netty channel 多路复用),连接池只在事务(MULTI/EXEC)、阻塞命令(BLPOP)等场景才真正取连接。所以 ==max-active== 调大并不会提升普通读写吞吐,反而增加服务端连接数。==shareNativeConnection== 是 ==LettuceConnectionFactory== 的属性,不是 yml 里的 pool 参数;要用 pool,记得引 ==commons-pool2== 依赖,否则 pool 配置被静默忽略。
 
 ### 读写分离:客户端一行指定
+
+**先讲概念：** 读写分离把写请求送主库、读请求分摊到从库，用复制延迟换读吞吐。客户端要显式选择读策略：主库优先、从库优先，还是就近读。
 
 \`\`\`java
 import io.lettuce.core.ReadFrom;
@@ -1809,6 +1823,8 @@ hot key found 'seckill:1001' with score 98231
 
 ### 慢日志:找出拖垮单线程的元凶
 
+**先讲概念：** Redis 用单线程执行命令，一条慢命令会堵住后面所有请求。慢日志记录超过阈值的命令及其耗时，用来找出拖垮实例的元凶；阈值要按业务的延迟预算来设。
+
 \`\`\`shell
 redis-cli config set slowlog-log-slower-than 10000   # 超 10ms 记录
 redis-cli config set slowlog-max-len 256
@@ -1851,6 +1867,8 @@ System.out.println("遍历完成,共 " + total + " 个 key,全程无阻塞");
 \`\`\`
 
 ### 内存碎片:mem_fragmentation_ratio
+
+**先讲概念：** 内存碎片率是操作系统实际分配给 Redis 的内存，与 Redis 认为自己已用内存的比值。大于 1.5 通常说明频繁增删留下了空洞，可以开启主动碎片整理；小于 1 则要警惕发生了 swap。
 
 \`\`\`shell
 redis-cli info memory | grep -E "fragmentation|used"
@@ -1959,6 +1977,8 @@ Java 项目里 90% 的"Redis 里怎么是一堆乱码"都出在序列化器上�
 
 ### 可直接抄的 RedisConfig
 
+**先讲概念：** 序列化决定对象写进 Redis 后是什么字节。默认的 JDK 序列化体积大、可读性差，项目里通常换成 JSON，并写入类型信息，保证反序列化能还原成正确的对象。
+
 \`\`\`java
 package com.example.config;
 
@@ -2016,6 +2036,8 @@ public class RedisConfig {
 \`\`\`
 
 ### 用起来:存对象与读回来
+
+**先讲概念：** 存对象前先确认它能被所选序列化器正确处理：字段要有可访问的读写方式，时间类型要注册对应模块。读回来时按同样的类型取，避免把 JSON 反序列化成 LinkedHashMap。
 
 \`\`\`java
 package com.example.domain;
